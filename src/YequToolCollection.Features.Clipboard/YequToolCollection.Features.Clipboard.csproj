@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Version>0.1.0</Version>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+    <ProjectReference Include="../YequToolCollection.Contracts/YequToolCollection.Contracts.csproj" />
+    <ProjectReference Include="../YequToolCollection.UI/YequToolCollection.UI.csproj" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.13" />
+    <PackageReference Include="QRCoder" Version="1.7.0" />
+    <InternalsVisibleTo Include="YequToolCollection.Clipboard.Tests" />
+    <EmbeddedResource Include="Core/Pinyin.txt" LogicalName="YequToolCollection.Features.Clipboard.Core.Pinyin" />
+    <EmbeddedResource Include="Infrastructure/Sounds/*.wav" />
+    <EmbeddedResource Include="Infrastructure/LanWeb/*" />
+  </ItemGroup>
+</Project>

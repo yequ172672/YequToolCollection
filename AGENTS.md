@@ -1,0 +1,13 @@
+# YequToolCollection
+
+Build and test the root `YequToolCollection.sln` on Windows using the .NET 10 SDK. Shared framework, language and nullable settings live in `Directory.Build.props`.
+
+- `src/YequToolCollection.Contracts` defines the module lifecycle and service interfaces. Keep it independent of feature implementations.
+- `src/YequToolCollection.UI` owns shared WPF resources, localization, window chrome and backdrop handling.
+- `src/YequToolCollection.Windows` owns native windows, input arbitration, hotkeys, foreground tracking and activation transport.
+- `src/YequToolCollection.Host` builds `YequToolCollection.exe`, composes the services and modules, and owns the application, settings window, profile, tray icon and per-user installation. Use `publish.ps1` for the framework-dependent distribution, including `Uninstall.exe`.
+- `src/YequToolCollection.Features.Clipboard` owns clipboard history and its profile. `src/YequToolCollection.Features.StartMenu` owns the Start menu and builds its x64 shell integration from `native/`.
+- The Host owns product update checks and references both features. The root solution also runs their suites in `tests/YequToolCollection.Clipboard.Tests` and `tests/YequToolCollection.StartMenu.Tests`.
+- `tests/YequToolCollection.Tests` exercises the shared layers and Host installation. Use disposable profiles, private test pipe names, disposable registry subkeys and temporary shortcut directories for integration checks.
+
+Treat ClipboardPlus, TileStart and Tier as read-only reference repositories. Keep upstream attributions in NOTICE and package the corresponding LICENSES texts with the Host. Module integration and activation contracts are described in [README.md](README.md).

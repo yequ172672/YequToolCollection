@@ -1,0 +1,15 @@
+:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; }
+body { margin: 0; background: Canvas; color: CanvasText; }
+main { max-width: 44rem; padding: 1.25rem; margin: auto; }
+header { border-bottom: 1px solid GrayText; margin-bottom: 1.25rem; }
+h1 { margin: 0; font-size: 1.5rem; }
+#status { margin: .25rem 0 1rem; }
+#messages { padding: 0; max-height: 45vh; overflow: auto; display: grid; gap: .75rem; }
+li { list-style: none; background: color-mix(in srgb, CanvasText 8%, Canvas); padding: .75rem 1rem; border-radius: .5rem; overflow-wrap: anywhere; }
+li p { white-space: pre-wrap; margin: .25rem 0 0; }
+form { display: grid; gap: .5rem; margin-top: 1rem; }
+textarea, button, input { font: inherit; }
+textarea { padding: .65rem; resize: vertical; }
+button { justify-self: start; padding: .5rem .85rem; cursor: pointer; }
+button:disabled { cursor: default; }
+#feedback { min-height: 1.5em; }

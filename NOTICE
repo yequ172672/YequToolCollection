@@ -1,0 +1,26 @@
+YequToolCollection
+
+Tier — Copyright (C) 2026 LongDz. GNU General Public License version 3.
+ClipboardPlus derives from Tier. YequToolCollection adapts its WPF palettes,
+control styles, settings chrome, base translations, DWM integration and app icon.
+See LICENSE and LICENSES/GPL-3.0.txt.
+
+TileStart
+Copyright 2026 Narylr350
+
+TileStart is licensed under Apache License 2.0 (LICENSES/Apache-2.0.txt).
+YequToolCollection adapts its Start Menu UI, layout, native shell integration
+and activation protocol as a Host module. See StartMenu/NOTICE in the Host output.
+The upstream asset notice follows.
+
+AcrylicNoise.png uses Microsoft's MIT-licensed WinUI Acrylic NoiseAsset_256X256_PNG.png from microsoft/microsoft-ui-xaml commit 188f602b27cdb47572b28c380e9c087b02e1ccee.
+See LICENSE.AcrylicNoise in the Host's About & Licenses page.
+
+Clipboard module asset credits from the reference project
+
+Pinyin.txt — mozillazg/pinyin-data 0.15.0, MIT. See LICENSES/Pinyin.txt.
+lan-crypto.js — Tier/TieZ LAN transfer bundle including @noble/ciphers.
+See LICENSES/lan-crypto.LICENSE.txt for the MIT license and authors.
+Kenney Interface Sounds — click_002.ogg and drop_002.ogg, converted by Tier
+to mono PCM WAV. CC0 1.0. https://kenney.nl/assets/interface-sounds
+https://creativecommons.org/publicdomain/zero/1.0/

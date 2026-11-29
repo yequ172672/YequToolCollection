@@ -1,0 +1,28 @@
+<Window x:Class="YequToolCollection.Features.Clipboard.App.StickerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Style="{StaticResource ShellWindow}" Title="{DynamicResource StickerTitle}"
+        Width="455" Height="300" MinWidth="320" MinHeight="170" Topmost="True" ShowInTaskbar="False"
+        WindowStartupLocation="CenterScreen" ResizeMode="CanResizeWithGrip"
+        PreviewKeyDown="HandleKey" PreviewMouseWheel="HandleWheel" MouseDoubleClick="HandleDoubleClick">
+    <Border Margin="9" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}"
+            BorderThickness="1" CornerRadius="7" Padding="8">
+        <DockPanel>
+            <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,6">
+                <Button x:Name="PinWindow" Click="TogglePinned" Margin="0,0,5,3"/>
+                <Button x:Name="CloseWindow" Content="{DynamicResource Close}" Click="CloseClick" Margin="0,0,5,3"/>
+                <Button x:Name="Rotate" Click="RotateClick" Visibility="Collapsed" Margin="0,0,5,3"/>
+                <Button x:Name="Flip" Click="FlipClick" Visibility="Collapsed" Margin="0,0,5,3"/>
+                <Button x:Name="CopyImage" Click="CopyClick" Visibility="Collapsed" Margin="0,0,5,3"/>
+                <Button x:Name="SaveImage" Click="SaveClick" Visibility="Collapsed" Margin="0,0,5,3"/>
+            </WrapPanel>
+            <DockPanel DockPanel.Dock="Bottom" x:Name="ZoomBar" Visibility="Collapsed" Margin="0,7,0,0">
+                <Button DockPanel.Dock="Right" x:Name="Reset" Padding="8,2" Click="ResetClick" Margin="6,0,0,0"/>
+                <TextBlock x:Name="ZoomLevel" DockPanel.Dock="Right" MinWidth="43" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                <Slider x:Name="Zoom" Minimum="0.25" Maximum="4" Value="1" TickFrequency="0.25"
+                        VerticalAlignment="Center" ValueChanged="ZoomChanged"/>
+            </DockPanel>
+            <ContentControl x:Name="Body" VerticalContentAlignment="Stretch" HorizontalContentAlignment="Stretch"/>
+        </DockPanel>
+    </Border>
+</Window>

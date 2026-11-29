@@ -1,0 +1,867 @@
+<ui:ShellWindow xmlns:ui="clr-namespace:YequToolCollection.UI;assembly=YequToolCollection.UI" x:Class="YequToolCollection.Features.StartMenu.Tiles.Settings.TileSettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:YequToolCollection.Features.StartMenu"
+        xmlns:utilities="clr-namespace:YequToolCollection.Features.StartMenu.Utilities"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        xmlns:gif="http://wpfanimatedgif.codeplex.com"
+        Title="{DynamicResource StartMenu.TileSettings}"
+        Width="920"
+        Height="740"
+        MinWidth="560"
+        MinHeight="420"
+        ResizeMode="CanResize"
+        WindowStartupLocation="CenterOwner"
+        WindowStyle="None">
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="42"
+                            CornerRadius="{DynamicResource TileStartOverlayCornerRadius}"
+                            GlassFrameThickness="0"
+                            ResizeBorderThickness="6"
+                            UseAeroCaptionButtons="False" />
+    </shell:WindowChrome.WindowChrome>
+
+    <ui:ShellWindow.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/YequToolCollection.Features.StartMenu;component/Themes/ModuleStyles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        <Style x:Key="SectionTitleStyle" TargetType="TextBlock">
+            <Setter Property="Margin" Value="0,0,0,12" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{DynamicResource Ink}" />
+        </Style>
+
+        <Style x:Key="FieldLabelStyle" TargetType="TextBlock">
+            <Setter Property="Margin" Value="0,0,0,5" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="Normal" />
+            <Setter Property="Foreground" Value="{DynamicResource Ink}" />
+        </Style>
+
+        <Style x:Key="FieldHintStyle" TargetType="TextBlock">
+            <Setter Property="Margin" Value="0,5,0,0" />
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="Foreground" Value="{DynamicResource Muted}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+
+        <Style x:Key="SettingsCardStyle" TargetType="Border">
+            <Setter Property="Margin" Value="0,0,0,14" />
+            <Setter Property="Padding" Value="16" />
+            <Setter Property="Background" Value="{DynamicResource Surface}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource Line}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="{StaticResource TileStartOverlayCornerRadius}" />
+        </Style>
+
+        <Style x:Key="SettingsExpanderStyle"
+               TargetType="Expander"
+               BasedOn="{StaticResource TileStartDarkExpanderStyle}">
+            <Setter Property="Margin" Value="0,0,0,14" />
+        </Style>
+
+        <Style TargetType="TextBox" BasedOn="{StaticResource TileStartTextBoxStyle}">
+            <Setter Property="Padding" Value="9,0" />
+        </Style>
+
+        <Style x:Key="DialogButtonStyle"
+               TargetType="Button"
+               BasedOn="{StaticResource TileStartButtonStyle}">
+            <Setter Property="MinWidth" Value="72" />
+            <Setter Property="FontSize" Value="12" />
+        </Style>
+
+        <Style x:Key="PrimaryButtonStyle"
+               TargetType="Button"
+               BasedOn="{StaticResource TileStartPrimaryButtonStyle}">
+            <Setter Property="MinWidth" Value="72" />
+        </Style>
+
+        <Style x:Key="DangerButtonStyle" TargetType="Button" BasedOn="{StaticResource DialogButtonStyle}">
+            <Setter Property="Foreground" Value="{DynamicResource Warning}" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource Active}" />
+                    <Setter Property="BorderBrush" Value="{DynamicResource Warning}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="CheckBox" BasedOn="{StaticResource TileStartCheckBoxStyle}">
+            <Setter Property="Foreground" Value="{DynamicResource Ink}" />
+            <Setter Property="FontSize" Value="12" />
+        </Style>
+
+        <Style TargetType="ComboBoxItem" BasedOn="{StaticResource TileStartComboBoxItemStyle}" />
+
+        <Style TargetType="ComboBox" BasedOn="{StaticResource TileStartComboBoxStyle}" />
+
+        <Style TargetType="Slider">
+            <Setter Property="Height" Value="24" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Slider">
+                        <Grid>
+                            <Track x:Name="PART_Track" VerticalAlignment="Center">
+                                <Track.DecreaseRepeatButton>
+                                    <RepeatButton Command="{x:Static Slider.DecreaseLarge}">
+                                        <RepeatButton.Template>
+                                            <ControlTemplate TargetType="RepeatButton">
+                                                 <Border Height="3" VerticalAlignment="Center"
+                                                         Background="{DynamicResource Accent}"
+                                                         CornerRadius="2" />
+                                            </ControlTemplate>
+                                        </RepeatButton.Template>
+                                    </RepeatButton>
+                                </Track.DecreaseRepeatButton>
+                                <Track.Thumb>
+                                    <Thumb Width="12"
+                                           Height="20"
+                                           Background="{DynamicResource Accent}">
+                                        <Thumb.Template>
+                                            <ControlTemplate TargetType="Thumb">
+                                                <Border Background="{TemplateBinding Background}"
+                                                        BorderBrush="{DynamicResource Accent}"
+                                                        BorderThickness="1"
+                                                        CornerRadius="6" />
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Track.Thumb>
+                                <Track.IncreaseRepeatButton>
+                                    <RepeatButton Command="{x:Static Slider.IncreaseLarge}">
+                                        <RepeatButton.Template>
+                                            <ControlTemplate TargetType="RepeatButton">
+                                                <Border Height="3" VerticalAlignment="Center"
+                                                        Background="{DynamicResource Accent}"
+                                                        CornerRadius="2" />
+                                            </ControlTemplate>
+                                        </RepeatButton.Template>
+                                    </RepeatButton>
+                                </Track.IncreaseRepeatButton>
+                            </Track>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="DialogVerticalScrollBarStyle"
+               TargetType="ScrollBar"
+               BasedOn="{StaticResource TileStartDialogScrollBarStyle}" />
+        </ResourceDictionary>
+    </ui:ShellWindow.Resources>
+
+    <Border Style="{StaticResource TileStartDialogSurfaceStyle}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="42" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="58" />
+            </Grid.RowDefinitions>
+
+            <Grid Background="{DynamicResource Surface}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Margin="14,0,0,0" VerticalAlignment="Center" Orientation="Horizontal">
+                    <TextBlock Margin="0,0,9,0"
+                               VerticalAlignment="Center"
+                               FontFamily="Segoe MDL2 Assets"
+                               FontSize="14"
+                               Text="&#xE713;" />
+                    <TextBlock x:Name="HeaderTitleText"
+                               VerticalAlignment="Center"
+                               FontSize="12"
+                               FontWeight="SemiBold"
+                               Text="{DynamicResource StartMenu.TileSettings}" />
+                </StackPanel>
+                <Button Grid.Column="1"
+                        Style="{StaticResource TileStartTitleBarCloseButtonStyle}"
+                        shell:WindowChrome.IsHitTestVisibleInChrome="True"
+                        IsCancel="True"
+                        Content="&#xE8BB;" />
+            </Grid>
+
+            <ScrollViewer Grid.Row="1"
+                          HorizontalScrollBarVisibility="Disabled"
+                          VerticalContentAlignment="Stretch"
+                          VerticalScrollBarVisibility="Disabled">
+            <Grid MinWidth="540">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*" MinWidth="220" MaxWidth="300" />
+                    <ColumnDefinition Width="4*" MinWidth="320" />
+                </Grid.ColumnDefinitions>
+
+                <Border Padding="22"
+                        Background="{DynamicResource Surface}"
+                        BorderBrush="{DynamicResource Line}"
+                        BorderThickness="0,0,1,0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <StackPanel>
+                            <TextBlock FontSize="15"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource Ink}"
+                                       Text="{DynamicResource StartMenu.LivePreview}" />
+                            <TextBlock x:Name="PreviewSizeText"
+                                       Margin="0,5,0,0"
+                                       Foreground="{DynamicResource Muted}"
+                                       FontSize="11"
+                                       Text="{DynamicResource StartMenu.Medium144144DIP}" />
+                        </StackPanel>
+
+                        <Grid Grid.Row="1" Margin="0,20,0,20">
+                            <Border Background="{DynamicResource Canvas}"
+                                    BorderBrush="{DynamicResource Line}"
+                                    BorderThickness="1"
+                                    CornerRadius="{StaticResource TileStartOverlayCornerRadius}">
+                                <Grid Margin="16">
+                                    <Viewbox Stretch="Uniform"
+                                             StretchDirection="DownOnly">
+                                        <Border Width="{Binding PixelWidth}"
+                                                Height="{Binding PixelHeight}"
+                                                Background="{Binding BackgroundBrush}"
+                                                DataContext="{Binding PreviewTile}"
+                                                SnapsToDevicePixels="True">
+                                            <Grid ClipToBounds="True">
+                                                <Image RenderOptions.BitmapScalingMode="HighQuality"
+                                                    RenderTransformOrigin="0.5,0.5"
+                                                    Stretch="UniformToFill">
+                                                    <Image.RenderTransform>
+                                                        <ScaleTransform ScaleX="{Binding BackgroundImageScale}"
+                                                                        ScaleY="{Binding BackgroundImageScale}" />
+                                                    </Image.RenderTransform>
+                                                    <Image.Source>
+                                                        <MultiBinding
+                                                            Converter="{StaticResource NonGifImageSourceConverter}">
+                                                            <Binding Path="BackgroundImage" />
+                                                            <Binding Path="BackgroundImagePath" />
+                                                        </MultiBinding>
+                                                    </Image.Source>
+                                                </Image>
+                                                <Image
+                                                    gif:ImageBehavior.AnimatedSource="{Binding BackgroundImagePath, Converter={StaticResource GifImageSourceConverter}}"
+                                                    gif:ImageBehavior.RepeatBehavior="Forever"
+                                                    RenderOptions.BitmapScalingMode="HighQuality"
+                                                    RenderTransformOrigin="0.5,0.5"
+                                                    Stretch="UniformToFill">
+                                                    <Image.RenderTransform>
+                                                        <ScaleTransform ScaleX="{Binding BackgroundImageScale}"
+                                                                        ScaleY="{Binding BackgroundImageScale}" />
+                                                    </Image.RenderTransform>
+                                                </Image>
+                                                <TextBlock Text="{Binding Initial}"
+                                                           HorizontalAlignment="Center"
+                                                           VerticalAlignment="Center"
+                                                           FontSize="24"
+                                                           FontWeight="SemiBold">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock">
+                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                            <Setter Property="Foreground"
+                                                                    Value="{Binding ForegroundBrush}" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding Icon}" Value="{x:Null}">
+                                                                    <Setter Property="Visibility" Value="Visible" />
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding IsTileFolder}"
+                                                                             Value="True">
+                                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                                <Image RenderOptions.BitmapScalingMode="HighQuality">
+                                                    <Image.Source>
+                                                        <MultiBinding
+                                                            Converter="{StaticResource NonGifImageSourceConverter}">
+                                                            <Binding Path="Icon" />
+                                                            <Binding Path="IconPath" />
+                                                        </MultiBinding>
+                                                    </Image.Source>
+                                                    <Image.Style>
+                                                        <Style TargetType="Image">
+                                                            <Setter Property="Width" Value="{Binding IconSize}" />
+                                                            <Setter Property="Height" Value="{Binding IconSize}" />
+                                                            <Setter Property="HorizontalAlignment" Value="Center" />
+                                                            <Setter Property="VerticalAlignment" Value="Center" />
+                                                            <Setter Property="Stretch" Value="Uniform" />
+                                                            <Setter Property="RenderTransform">
+                                                                <Setter.Value>
+                                                                    <TranslateTransform Y="-2" />
+                                                                </Setter.Value>
+                                                            </Setter>
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding IsTileFolder}"
+                                                                             Value="True">
+                                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding UsesFullTileLogo}"
+                                                                             Value="True">
+                                                                    <Setter Property="Width" Value="Auto" />
+                                                                    <Setter Property="Height" Value="Auto" />
+                                                                    <Setter Property="Margin" Value="0" />
+                                                                    <Setter Property="Stretch" Value="Fill" />
+                                                                    <Setter Property="RenderTransform">
+                                                                        <Setter.Value>
+                                                                            <TranslateTransform Y="0" />
+                                                                        </Setter.Value>
+                                                                    </Setter>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding IconPosition}"
+                                                                             Value="TopLeft">
+                                                                    <Setter Property="HorizontalAlignment" Value="Left" />
+                                                                    <Setter Property="VerticalAlignment" Value="Top" />
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding IconPosition}"
+                                                                             Value="TopRight">
+                                                                    <Setter Property="HorizontalAlignment"
+                                                                            Value="Right" />
+                                                                    <Setter Property="VerticalAlignment" Value="Top" />
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding IconPosition}"
+                                                                             Value="BottomLeft">
+                                                                    <Setter Property="HorizontalAlignment" Value="Left" />
+                                                                    <Setter Property="VerticalAlignment" Value="Bottom" />
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding IconPosition}"
+                                                                             Value="BottomRight">
+                                                                    <Setter Property="HorizontalAlignment"
+                                                                            Value="Right" />
+                                                                    <Setter Property="VerticalAlignment" Value="Bottom" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Image.Style>
+                                                </Image>
+                                                <Image
+                                                    gif:ImageBehavior.AnimatedSource="{Binding IconPath, Converter={StaticResource GifImageSourceConverter}}"
+                                                    gif:ImageBehavior.RepeatBehavior="Forever"
+                                                    RenderOptions.BitmapScalingMode="HighQuality">
+                                                    <Image.Style>
+                                                        <Style TargetType="Image">
+                                                            <Setter Property="Width" Value="{Binding IconSize}" />
+                                                            <Setter Property="Height" Value="{Binding IconSize}" />
+                                                            <Setter Property="HorizontalAlignment" Value="Center" />
+                                                            <Setter Property="VerticalAlignment" Value="Center" />
+                                                            <Setter Property="Stretch" Value="Uniform" />
+                                                            <Setter Property="RenderTransform">
+                                                                <Setter.Value>
+                                                                    <TranslateTransform Y="-2" />
+                                                                </Setter.Value>
+                                                            </Setter>
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding IsTileFolder}"
+                                                                             Value="True">
+                                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding IconPosition}"
+                                                                             Value="TopLeft">
+                                                                    <Setter Property="HorizontalAlignment" Value="Left" />
+                                                                    <Setter Property="VerticalAlignment" Value="Top" />
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding IconPosition}"
+                                                                             Value="TopRight">
+                                                                    <Setter Property="HorizontalAlignment" Value="Right" />
+                                                                    <Setter Property="VerticalAlignment" Value="Top" />
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding IconPosition}"
+                                                                             Value="BottomLeft">
+                                                                    <Setter Property="HorizontalAlignment" Value="Left" />
+                                                                    <Setter Property="VerticalAlignment" Value="Bottom" />
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding IconPosition}"
+                                                                             Value="BottomRight">
+                                                                    <Setter Property="HorizontalAlignment" Value="Right" />
+                                                                    <Setter Property="VerticalAlignment" Value="Bottom" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Image.Style>
+                                                </Image>
+                                                <ItemsControl Width="52"
+                                                              Height="52"
+                                                              HorizontalAlignment="Center"
+                                                              VerticalAlignment="Center"
+                                                              ClipToBounds="True"
+                                                              ItemsSource="{Binding FolderTiles}">
+                                                    <ItemsControl.Style>
+                                                        <Style TargetType="ItemsControl">
+                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding IsTileFolder}"
+                                                                             Value="True">
+                                                                    <Setter Property="Visibility" Value="Visible" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </ItemsControl.Style>
+                                                    <ItemsControl.ItemsPanel>
+                                                        <ItemsPanelTemplate>
+                                                            <UniformGrid Columns="2" />
+                                                        </ItemsPanelTemplate>
+                                                    </ItemsControl.ItemsPanel>
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <Border Margin="1" Background="{Binding BackgroundBrush}">
+                                                                <Grid Margin="3">
+                                                                    <Image RenderOptions.BitmapScalingMode="HighQuality"
+                                                                           Stretch="Uniform">
+                                                                        <Image.Source>
+                                                                            <MultiBinding
+                                                                                Converter="{StaticResource NonGifImageSourceConverter}">
+                                                                                <Binding Path="Icon" />
+                                                                                <Binding Path="IconPath" />
+                                                                            </MultiBinding>
+                                                                        </Image.Source>
+                                                                    </Image>
+                                                                    <Image
+                                                                        gif:ImageBehavior.AnimatedSource="{Binding IconPath, Converter={StaticResource GifImageSourceConverter}}"
+                                                                        gif:ImageBehavior.RepeatBehavior="Forever"
+                                                                        RenderOptions.BitmapScalingMode="HighQuality"
+                                                                        Stretch="Uniform" />
+                                                                </Grid>
+                                                            </Border>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+                                                <Grid Height="28"
+                                                      Style="{StaticResource TileStartTileTitleContainerStyle}">
+                                                    <TextBlock Foreground="{Binding ForegroundBrush}"
+                                                               FontSize="12"
+                                                               FontWeight="SemiBold"
+                                                               Text="{Binding Name}"
+                                                               TextTrimming="CharacterEllipsis">
+                                                        <TextBlock.Style>
+                                                            <Style TargetType="TextBlock"
+                                                                   BasedOn="{StaticResource TileStartTileTitleTextStyle}">
+                                                                <Setter Property="Visibility" Value="Visible" />
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding ShowTitle}"
+                                                                            Value="False">
+                                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                                    </DataTrigger>
+                                                                    <DataTrigger Binding="{Binding Size}" Value="Small">
+                                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
+                                                </Grid>
+                                            </Grid>
+                                        </Border>
+                                    </Viewbox>
+                                </Grid>
+                            </Border>
+                        </Grid>
+
+                        <StackPanel Grid.Row="2">
+                            <TextBlock Foreground="{DynamicResource Muted}"
+                                       FontSize="11"
+                                       Text="{DynamicResource StartMenu.ThePreviewUsesTheSameDimensionsColorsAndIconPositioningAsTheStart}"
+                                       TextWrapping="Wrap" />
+                            <Button Margin="0,14,0,0"
+                                    Height="34"
+                                    Style="{StaticResource DialogButtonStyle}"
+                                    Content="{DynamicResource StartMenu.ResetAppearance}"
+                                    Click="RestoreDefaultAppearance_Click" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <ScrollViewer Grid.Column="1"
+                              Margin="26,20,18,20"
+                              HorizontalScrollBarVisibility="Disabled"
+                              PanningMode="VerticalOnly"
+                              utilities:SmoothScroll.IsEnabled="True"
+                              VerticalScrollBarVisibility="Auto">
+                    <ScrollViewer.Resources>
+                        <Style TargetType="ScrollBar" BasedOn="{StaticResource DialogVerticalScrollBarStyle}" />
+                    </ScrollViewer.Resources>
+                    <StackPanel Margin="0,0,10,0">
+                        <Border Style="{StaticResource SettingsCardStyle}">
+                            <StackPanel>
+                                <TextBlock x:Name="InformationSectionTitle"
+                                           Style="{StaticResource SectionTitleStyle}"
+                                           Text="{DynamicResource StartMenu.TileDetails}" />
+                                <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{DynamicResource StartMenu.Name}" />
+                                <TextBox x:Name="NameBox" TextChanged="PreviewTextBox_TextChanged" />
+                            </StackPanel>
+                        </Border>
+
+                        <Expander x:Name="LaunchSection"
+                                  Style="{StaticResource SettingsExpanderStyle}"
+                                  Header="{DynamicResource StartMenu.LaunchOptions}">
+                            <StackPanel>
+                                <StackPanel x:Name="TargetPanel">
+                                    <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{DynamicResource StartMenu.LaunchTarget}" />
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox x:Name="TargetBox" />
+                                        <Button x:Name="BrowseTargetButton"
+                                                Grid.Column="1"
+                                                Width="76"
+                                                Margin="10,0,0,0"
+                                                Style="{StaticResource DialogButtonStyle}"
+                                                Content="{DynamicResource StartMenu.Browse}"
+                                                Click="BrowseTarget_Click" />
+                                    </Grid>
+                                    <TextBlock x:Name="TargetHint"
+                                               Style="{StaticResource FieldHintStyle}"
+                                               Text="{DynamicResource StartMenu.PinnedTilesRetainTheirLaunchTargetYouCanEditTheTargetOfACustomTil}"
+                                               Visibility="Collapsed" />
+                                </StackPanel>
+
+                                <TextBlock Margin="0,14,0,5" Style="{StaticResource FieldLabelStyle}" Text="{DynamicResource StartMenu.Arguments}" />
+                                <TextBox x:Name="ArgumentsBox" />
+
+                                <Grid Margin="0,14,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{DynamicResource StartMenu.WorkingDirectory}" />
+                                        <TextBox x:Name="WorkingDirectoryBox" />
+                                    </StackPanel>
+                                    <Button Grid.Column="1"
+                                            Width="76"
+                                            Margin="10,17,0,0"
+                                            Style="{StaticResource DialogButtonStyle}"
+                                            Content="{DynamicResource StartMenu.Browse}"
+                                            Click="BrowseWorkingDirectory_Click" />
+                                </Grid>
+
+                                <Grid Margin="0,16,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <CheckBox x:Name="RunAsAdministratorBox"
+                                              VerticalAlignment="Center"
+                                              Content="{DynamicResource StartMenu.RunAsAdministrator}" />
+                                    <Button Grid.Column="1"
+                                            Width="92"
+                                            Height="32"
+                                            Style="{StaticResource DialogButtonStyle}"
+                                            Content="{DynamicResource StartMenu.TestLaunch}"
+                                            Click="TestLaunch_Click" />
+                                </Grid>
+                            </StackPanel>
+                        </Expander>
+
+                        <Border x:Name="IconSection" Style="{StaticResource SettingsCardStyle}">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{DynamicResource StartMenu.Icon}" />
+                                <Border Margin="0,0,0,10"
+                                 Padding="10"
+                                 Background="{DynamicResource Surface}"
+                                 BorderBrush="{DynamicResource Line}"
+                                 BorderThickness="1"
+                                 CornerRadius="{StaticResource TileStartControlCornerRadius}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="42" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Border Width="34"
+                                                Height="34"
+                                                HorizontalAlignment="Left"
+                                                Background="{DynamicResource Canvas}"
+                                                BorderBrush="{DynamicResource Line}"
+                                                BorderThickness="1"
+                                                CornerRadius="{StaticResource TileStartControlCornerRadius}">
+                                            <Grid Margin="4">
+                                                <Image RenderOptions.BitmapScalingMode="HighQuality"
+                                                       Stretch="Uniform">
+                                                    <Image.Source>
+                                                        <MultiBinding
+                                                            Converter="{StaticResource NonGifImageSourceConverter}">
+                                                            <Binding Path="PreviewTile.Icon" />
+                                                            <Binding Path="PreviewTile.IconPath" />
+                                                        </MultiBinding>
+                                                    </Image.Source>
+                                                </Image>
+                                                <Image
+                                                    gif:ImageBehavior.AnimatedSource="{Binding PreviewTile.IconPath, Converter={StaticResource GifImageSourceConverter}}"
+                                                    gif:ImageBehavior.RepeatBehavior="Forever"
+                                                    RenderOptions.BitmapScalingMode="HighQuality"
+                                                    Stretch="Uniform" />
+                                            </Grid>
+                                        </Border>
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                            <TextBlock Foreground="{DynamicResource Ink}"
+                                                       FontSize="12" Text="{DynamicResource StartMenu.CurrentIcon}" />
+                                            <TextBlock x:Name="IconSourceText"
+                                                       Margin="0,3,0,0"
+                                                       Foreground="{DynamicResource Muted}"
+                                                       FontSize="11"
+                                                       Text="{DynamicResource StartMenu.DefaultAppIcon}"
+                                                       TextTrimming="CharacterEllipsis" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                                <StackPanel>
+                                    <TextBox x:Name="IconPathBox"
+                                             IsReadOnly="True"
+                                             Visibility="Collapsed"
+                                             TextChanged="PreviewTextBox_TextChanged" />
+                                    <WrapPanel Margin="0,8,0,0">
+                                        <Button Width="88"
+                                                Margin="0,0,8,0"
+                                                Style="{StaticResource DialogButtonStyle}"
+                                                Content="{DynamicResource StartMenu.ChooseLocalFile}"
+                                                Click="BrowseIcon_Click" />
+                                        <Button Width="88"
+                                                Margin="0,0,8,0"
+                                                Style="{StaticResource DialogButtonStyle}"
+                                                Content="{DynamicResource StartMenu.OnlineIcon2}"
+                                                Click="ChooseNetworkIcon_Click" />
+                                        <Button Width="76"
+                                                Margin="0,0,8,0"
+                                                Style="{StaticResource DialogButtonStyle}"
+                                                Content="SVG…"
+                                                Click="ChooseSvgIcon_Click" />
+                                        <Button Width="88"
+                                                Style="{StaticResource DialogButtonStyle}"
+                                                Content="{DynamicResource StartMenu.UseDefault}"
+                                                Click="ClearIcon_Click" />
+                                    </WrapPanel>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <Expander Style="{StaticResource SettingsExpanderStyle}"
+                                  Header="{DynamicResource StartMenu.BackgroundAndColors}">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{DynamicResource StartMenu.BackgroundImage}" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="BackgroundImagePathBox"
+                                             TextChanged="PreviewTextBox_TextChanged" />
+                                    <Button Grid.Column="1"
+                                            Width="76"
+                                            Margin="10,0,0,0"
+                                            Style="{StaticResource DialogButtonStyle}"
+                                            Content="{DynamicResource StartMenu.Browse}"
+                                            Click="BrowseBackgroundImage_Click" />
+                                    <Button Grid.Column="2"
+                                            Width="58"
+                                            Margin="8,0,0,0"
+                                            Style="{StaticResource DialogButtonStyle}"
+                                            Content="{DynamicResource StartMenu.Clear}"
+                                            Click="ClearBackgroundImage_Click" />
+                                </Grid>
+
+                                <Grid Margin="0,14,0,5">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{DynamicResource StartMenu.BackgroundScale}" />
+                                    <TextBlock Grid.Column="1"
+                                               Foreground="{DynamicResource Muted}"
+                                               Text="{Binding Value, ElementName=BackgroundImageScaleBox, StringFormat={}{0:P0}}" />
+                                </Grid>
+                                <Slider x:Name="BackgroundImageScaleBox"
+                                        Minimum="0.5"
+                                        Maximum="3"
+                                        TickFrequency="0.05"
+                                        ValueChanged="PreviewSlider_ValueChanged" />
+
+                                <TextBlock Margin="0,14,0,5" Style="{StaticResource FieldLabelStyle}" Text="{DynamicResource StartMenu.BackgroundColor}" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="24" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Border x:Name="BackgroundColorPreview"
+                                            Width="18"
+                                            Height="18"
+                                            HorizontalAlignment="Left"
+                                            VerticalAlignment="Center"
+                                            BorderBrush="{DynamicResource Line}"
+                                            BorderThickness="1" />
+                                    <TextBox x:Name="BackgroundColorBox"
+                                             Grid.Column="1"
+                                             TextChanged="BackgroundColorBox_TextChanged" />
+                                    <Button Grid.Column="2"
+                                            Width="76"
+                                            Margin="10,0,0,0"
+                                            Style="{StaticResource DialogButtonStyle}"
+                                            Content="{DynamicResource StartMenu.Choose}"
+                                            Click="ChooseBackgroundColor_Click" />
+                                </Grid>
+
+                                <TextBlock Margin="0,14,0,5" Style="{StaticResource FieldLabelStyle}" Text="{DynamicResource StartMenu.TextColor}" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="24" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Border x:Name="ForegroundColorPreview"
+                                            Width="18"
+                                            Height="18"
+                                            HorizontalAlignment="Left"
+                                            VerticalAlignment="Center"
+                                            BorderBrush="{DynamicResource Line}"
+                                            BorderThickness="1" />
+                                    <TextBox x:Name="ForegroundColorBox"
+                                             Grid.Column="1"
+                                             TextChanged="ForegroundColorBox_TextChanged" />
+                                    <Button Grid.Column="2"
+                                            Width="76"
+                                            Margin="10,0,0,0"
+                                            Style="{StaticResource DialogButtonStyle}"
+                                            Content="{DynamicResource StartMenu.Choose}"
+                                            Click="ChooseForegroundColor_Click" />
+                                </Grid>
+                            </StackPanel>
+                        </Expander>
+
+                        <Border Style="{StaticResource SettingsCardStyle}">
+                            <StackPanel>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock x:Name="LayoutSectionTitle"
+                                               Style="{StaticResource SectionTitleStyle}"
+                                               Text="{DynamicResource StartMenu.Layout}" />
+                                    <CheckBox x:Name="ShowTitleBox"
+                                              Grid.Column="1"
+                                              VerticalAlignment="Top"
+                                              Content="{DynamicResource StartMenu.ShowTitle}"
+                                              Checked="PreviewOption_Changed"
+                                              Unchecked="PreviewOption_Changed" />
+                                </Grid>
+
+                                <StackPanel Margin="0,0,0,16">
+                                    <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{DynamicResource StartMenu.TitlePosition}" />
+                                    <ComboBox x:Name="TitlePositionBox"
+                                              SelectedValuePath="Tag"
+                                              SelectionChanged="PreviewSelection_Changed">
+                                        <ComboBoxItem Content="{DynamicResource StartMenu.BottomLeftDefault}" Tag="BottomLeft" />
+                                        <ComboBoxItem Content="{DynamicResource StartMenu.BottomCenter}" Tag="BottomCenter" />
+                                        <ComboBoxItem Content="{DynamicResource StartMenu.BottomRight}" Tag="BottomRight" />
+                                        <ComboBoxItem Content="{DynamicResource StartMenu.TopLeft}" Tag="TopLeft" />
+                                        <ComboBoxItem Content="{DynamicResource StartMenu.TopCenter}" Tag="TopCenter" />
+                                        <ComboBoxItem Content="{DynamicResource StartMenu.TopRight}" Tag="TopRight" />
+                                    </ComboBox>
+                                </StackPanel>
+
+                                <StackPanel x:Name="TileLayoutFields">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="16" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{DynamicResource StartMenu.TileSize}" />
+                                        <ComboBox x:Name="SizeBox"
+                                                  SelectedValuePath="Tag"
+                                                  SelectionChanged="PreviewSelection_Changed">
+                                            <ComboBoxItem Content="{DynamicResource StartMenu.Small11}" Tag="Small" />
+                                            <ComboBoxItem Content="{DynamicResource StartMenu.Medium22}" Tag="Medium" />
+                                            <ComboBoxItem Content="{DynamicResource StartMenu.Wide42}" Tag="Wide" />
+                                            <ComboBoxItem Content="{DynamicResource StartMenu.Large44}" Tag="Large" />
+                                        </ComboBox>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{DynamicResource StartMenu.IconPosition}" />
+                                        <ComboBox x:Name="IconPositionBox"
+                                                  SelectedValuePath="Tag"
+                                                  SelectionChanged="PreviewSelection_Changed">
+                                            <ComboBoxItem Content="{DynamicResource StartMenu.Center}" Tag="Center" />
+                                            <ComboBoxItem Content="{DynamicResource StartMenu.TopLeft}" Tag="TopLeft" />
+                                            <ComboBoxItem Content="{DynamicResource StartMenu.TopRight}" Tag="TopRight" />
+                                            <ComboBoxItem Content="{DynamicResource StartMenu.BottomLeft}" Tag="BottomLeft" />
+                                            <ComboBoxItem Content="{DynamicResource StartMenu.BottomRight}" Tag="BottomRight" />
+                                        </ComboBox>
+                                    </StackPanel>
+                                </Grid>
+
+                                <Grid Margin="0,16,0,5">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{DynamicResource StartMenu.IconSize}" />
+                                    <TextBlock Grid.Column="1"
+                                               Foreground="{DynamicResource Muted}"
+                                               Text="{Binding Value, ElementName=IconSizeBox, StringFormat={}{0:0} DIP}" />
+                                </Grid>
+                                <Slider x:Name="IconSizeBox"
+                                        Minimum="16"
+                                        Maximum="204"
+                                        TickFrequency="1"
+                                        IsSnapToTickEnabled="True"
+                                        ValueChanged="PreviewSlider_ValueChanged" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+            </ScrollViewer>
+
+            <Border Grid.Row="2"
+                    Padding="20,12"
+                    Background="{DynamicResource Surface}"
+                    BorderBrush="{DynamicResource Line}"
+                    BorderThickness="0,1,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Button x:Name="UnpinButton"
+                            MinWidth="92"
+                            Style="{StaticResource DangerButtonStyle}"
+                            Content="{DynamicResource StartMenu.Unpin}"
+                            Click="Unpin_Click" />
+                    <StackPanel Grid.Column="2" Orientation="Horizontal">
+                        <Button Width="76"
+                                Margin="0,0,10,0"
+                                Style="{StaticResource DialogButtonStyle}"
+                                IsCancel="True"
+                                Content="{DynamicResource StartMenu.Cancel}" />
+                        <Button x:Name="ApplyButton"
+                                Width="76"
+                                Margin="0,0,10,0"
+                                Style="{StaticResource DialogButtonStyle}"
+                                Content="{DynamicResource StartMenu.Apply}"
+                                Click="Apply_Click" />
+                        <Button Width="100"
+                                Style="{StaticResource PrimaryButtonStyle}"
+                                IsDefault="True"
+                                Content="{DynamicResource StartMenu.SaveAndClose}"
+                                Click="Save_Click" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</ui:ShellWindow>

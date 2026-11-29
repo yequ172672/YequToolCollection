@@ -1,0 +1,14 @@
+<UserControl x:Class="YequToolCollection.Features.Clipboard.App.ClipboardSettingsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <TabControl x:Name="Pages" TabStripPlacement="Top"
+                    BorderBrush="{DynamicResource Line}" Background="{DynamicResource Surface}"/>
+        <TextBlock x:Name="ErrorText" Grid.Row="1" Margin="0,8,0,0" TextWrapping="Wrap"
+                   Foreground="{DynamicResource Warning}"/>
+    </Grid>
+</UserControl>

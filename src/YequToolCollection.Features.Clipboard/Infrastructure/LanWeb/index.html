@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClipboardPlus LAN Transfer</title>
+  <link rel="stylesheet" href="/lan.css">
+  <script src="/lan-crypto.js" defer></script>
+  <script src="/lan.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>ClipboardPlus</h1>
+      <p id="status" role="status">Pairing…</p>
+    </header>
+    <ol id="messages" aria-label="Conversation" role="log"></ol>
+    <form id="chat">
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="3" placeholder="Write a message" required disabled></textarea>
+      <button id="send" type="submit" disabled>Send message</button>
+    </form>
+    <form id="transfer">
+      <label for="files">Files</label>
+      <input id="files" type="file" multiple required disabled>
+      <button id="upload" type="submit" disabled>Send files</button>
+    </form>
+    <p id="feedback" role="status"></p>
+  </main>
+</body>
+</html>
