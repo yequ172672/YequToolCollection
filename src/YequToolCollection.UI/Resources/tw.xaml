@@ -413,4 +413,12 @@
     <sys:String x:Key="HostUpdateUnconfigured">請輸入發行儲存庫以檢查更新。</sys:String>
     <sys:String x:Key="HostUpdateFailed">無法檢查或開啟更新。</sys:String>
     <sys:String x:Key="HostUpdateRepositoryInvalid">請輸入有效的 GitHub 擁有者/儲存庫名稱。</sys:String>
+    <sys:String x:Key="Screenshot">螢幕擷取</sys:String>
+    <sys:String x:Key="ScreenshotRegion">擷取區域</sys:String>
+    <sys:String x:Key="ScreenshotMonitor">擷取目前顯示器</sys:String>
+    <sys:String x:Key="ScreenshotDelayed">延遲擷取</sys:String>
+    <sys:String x:Key="ScreenshotScroll">捲動擷取</sys:String>
+    <sys:String x:Key="ScreenshotPending">擷取工具開發中。</sys:String>
+    <sys:String x:Key="ScreenshotHotkeyBusy">無法使用 Ctrl+Shift+A 快速鍵。</sys:String>
+    <sys:String x:Key="ScreenshotDelaySeconds">擷取延遲（秒）</sys:String>
 </ResourceDictionary>

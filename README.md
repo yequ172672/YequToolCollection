@@ -1,6 +1,6 @@
 # YequToolCollection
 
-YequToolCollection hosts clipboard history and a Start menu in one Windows desktop process. Both modules share the Host's tray icon, settings window and keyboard arbitrator.
+YequToolCollection hosts clipboard history, a Start menu and the Screenshot module scaffold in one Windows desktop process. Modules share the Host's tray icon, settings window and input services.
 
 ## Build and run
 
@@ -37,12 +37,12 @@ The current-user message pipe is named `YequToolCollection.{SID}.{SessionId}`. S
 
 ## Adding a feature
 
-1. Implement `IUtilityModule` in the feature assembly and reference Contracts. Return an instance from `BuiltInModules.Create()` in the Host composition root. Use the IDs `clipboard` and `startmenu` and the command `open` for the built-in tray entries.
+1. Implement `IUtilityModule` in the feature assembly and reference Contracts. Return an instance from `BuiltInModules.Create()` in the Host composition root. Built-in module IDs are `clipboard`, `startmenu` and `screenshot`. Each supports `open`.
 2. Keep `ModuleContext` from initialization. Acquire keyboard bindings and other subscriptions in `StartAsync` and release them in `StopAsync`. Pause and resume call these same methods. Register bare Win and Win+V through `IKeyboardArbitrator.Bind` and suspend arbitration while recording a shortcut. Use `IHotkeyService.RegisterBatch` for ordinary chords.
 3. Implement `ISettingsPageProvider` for settings sections and their Apply callbacks. Use globally unique section IDs. Implement `ITrayMenuContribution` for status and action entries. The Host supplies a pause toggle for each registered module.
 4. Use the shared `ShellWindow` style, `ProductIcon` resource and `UsePresentation(context.Theme)` for module windows. Freeze the foreground target before opening a popup and call `IsValid` again before using it. Register internal editable WPF controls or native child HWNDs explicitly and dispose their registrations on teardown.
 
-The dispatcher owns the message-only HWND for hotkeys and clipboard notifications, and a hidden top-level HWND receives Explorer broadcasts. Clipboard notifications signal the feature to enqueue work on its STA worker. The Clipboard module owns its clipboard-owner HWND and data access. The Host profile keeps module data in the `clipboard` and `startmenu` subdirectories alongside Host settings and diagnostics.
+The dispatcher owns the message-only HWND for hotkeys and clipboard notifications, and a hidden top-level HWND receives Explorer broadcasts. Clipboard notifications signal the feature to enqueue work on its STA worker. The Clipboard module owns its clipboard-owner HWND and data access. The Host profile keeps module data in the `clipboard`, `startmenu` and `screenshot` subdirectories alongside Host settings and diagnostics.
 
 ## Licensing
 

@@ -1,0 +1,16 @@
+# Screenshot module
+
+The Host constructs `ScreenshotModule` on its dispatcher. Pass a `ScreenshotWorkflow` to connect the capture request to the selector and editor. The parameterless scaffold opens Screenshot settings for recognized commands. `open` aliases region selection and `capture-fullscreen` selects the current monitor. Freeze the cursor in desktop pixels on workflow entry, before opening a selector or waiting for the delay. Resolve the focused-window mode from the frozen foreground target and revalidate its handle before capture.
+
+| Owner | Directory | Behavior and Snow Shot source reference |
+| --- | --- | --- |
+| Implementer-Core | `Capture/` | Select a region from a desktop frame, cycle window/UI-element snap, inspect magnified pixels and copy RGB/HEX. Support focused window, current monitor and delayed selection. See `presentation/selector`, `capture/directcaptureworkflow.cpp` and `services/screenshotcolorpickercontroller.cpp`. |
+| Implementer-Core | `Scrolling/` | Select the viewport and axis, collect overlapping frames, discard duplicates, align and append newly revealed pixels, preview and finish or cancel. See `capture/screenshotscrollingpipeline.cpp`. |
+| Implementer-Core | `Pin/` | Create independent topmost borderless pins, zoom by wheel, change opacity and shadow, lock or enable click-through, copy/save/close and restore persisted pins. See `presentation/pinned/screenshotpinnedwindow.cpp`. |
+| Implementer-Editor-OCR | `Annotation/`, `Views/` | Edit the frozen capture using shapes, strokes, text, numbered steps and mosaic/blur. Undo and redo edits including crop and resize. Render once for clipboard, PNG/JPEG or pin. See `snow_draw_engine_qt/include` canvas types, `src/rendering/snow_canvas_export.cpp` and `presentation/selection`. |
+| Implementer-Editor-OCR | `Ocr/` | Read word and line boxes locally and decode QR from bitmap pixels. See `presentation/ocr` recognition services. WinRT types come from the versioned Windows TFM. Microsoft documents package identity as a desktop requirement for Windows.Media.Ocr. Check availability in the shipped unpackaged Host and surface an unavailable state. |
+| Implementer-Editor-OCR | `Translation/` | Group OCR lines into paragraphs in reading order, batch text through a free HTTP, OpenAI-compatible or DeepL provider, bound concurrency and retain input/output correspondence. Sample the background and fill each source box, fit a readable font, then expose original/translated toggle and copy text. See `app/translationservice.cpp` for upstream job creation. |
+
+The Snow Shot paths under `presentation` and `app` are relative to `snow_shot/src`. Shared types live in `Models/` and `Services/`. Publish frozen WPF bitmaps. Snap and capture coordinates are physical virtual-desktop pixels. OCR, annotation, QR and translation bounds are pixels local to the bitmap. Convert to WPF DIPs at the view boundary. Use the shared ShellWindow style, ProductIcon and UsePresentation(context.Theme) for module windows. Store settings and pin data beneath the Host profile's `screenshot/` directory. Exercise persistence with a temporary profile.
+
+[Windows.Media.Ocr desktop support](https://learn.microsoft.com/en-us/uwp/api/windows.media.ocr)

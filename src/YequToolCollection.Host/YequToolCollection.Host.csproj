@@ -1,5 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
     <UseWPF>true</UseWPF>
     <UseWindowsForms>true</UseWindowsForms>
     <OutputType>WinExe</OutputType>
@@ -19,6 +20,7 @@
   <ItemGroup>
     <ProjectReference Include="../YequToolCollection.Contracts/YequToolCollection.Contracts.csproj" />
     <ProjectReference Include="../YequToolCollection.Features.Clipboard/YequToolCollection.Features.Clipboard.csproj" />
+    <ProjectReference Include="../YequToolCollection.Features.Screenshot/YequToolCollection.Features.Screenshot.csproj" />
     <ProjectReference Include="../YequToolCollection.Features.StartMenu/YequToolCollection.Features.StartMenu.csproj" />
     <ProjectReference Include="../YequToolCollection.UI/YequToolCollection.UI.csproj" />
     <ProjectReference Include="../YequToolCollection.Windows/YequToolCollection.Windows.csproj" />

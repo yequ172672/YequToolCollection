@@ -413,4 +413,12 @@
     <sys:String x:Key="HostUpdateUnconfigured">Enter the release repository to check for updates.</sys:String>
     <sys:String x:Key="HostUpdateFailed">Could not check for or open the update.</sys:String>
     <sys:String x:Key="HostUpdateRepositoryInvalid">Enter a valid GitHub owner/repository.</sys:String>
+    <sys:String x:Key="Screenshot">Screenshot</sys:String>
+    <sys:String x:Key="ScreenshotRegion">Capture region</sys:String>
+    <sys:String x:Key="ScreenshotMonitor">Capture current monitor</sys:String>
+    <sys:String x:Key="ScreenshotDelayed">Delayed capture</sys:String>
+    <sys:String x:Key="ScreenshotScroll">Scrolling capture</sys:String>
+    <sys:String x:Key="ScreenshotPending">Capture tools are under development.</sys:String>
+    <sys:String x:Key="ScreenshotHotkeyBusy">Ctrl+Shift+A is unavailable.</sys:String>
+    <sys:String x:Key="ScreenshotDelaySeconds">Capture delay (seconds)</sys:String>
 </ResourceDictionary>

@@ -3,6 +3,7 @@ using System.IO;
 using System.Windows;
 using YequToolCollection.Contracts;
 using YequToolCollection.Features.Clipboard;
+using YequToolCollection.Features.Screenshot;
 using YequToolCollection.Features.StartMenu;
 using YequToolCollection.UI;
 using YequToolCollection.Windows;
@@ -236,5 +237,5 @@ public partial class App : Application, IHostLifecycle, ISettingsNavigator
 
 internal static class BuiltInModules
 {
-    public static IEnumerable<IUtilityModule> Create() => [new ClipboardModule(), new StartMenuModule()];
+    public static IEnumerable<IUtilityModule> Create() => [new ClipboardModule(), new StartMenuModule(), new ScreenshotModule()];
 }
