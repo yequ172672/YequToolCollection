@@ -1,4 +1,3 @@
-using System.Windows;
 using YequToolCollection.Features.Screenshot.Models;
 
 namespace YequToolCollection.Features.Screenshot.Services;
@@ -6,6 +5,6 @@ namespace YequToolCollection.Features.Screenshot.Services;
 public interface IScrollingCaptureService
 {
     // Capture the selected viewport until the user finishes. Cancellation discards the session.
-    Task<CaptureResult> CaptureAsync(Int32Rect desktopViewport, ScrollAxis axis,
+    Task<CaptureResult> CaptureAsync(PixelRect desktopViewport, ScrollAxis axis,
         CancellationToken cancellationToken);
 }

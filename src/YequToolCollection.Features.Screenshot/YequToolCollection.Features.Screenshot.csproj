@@ -1,12 +1,22 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
-    <UseWPF>true</UseWPF>
+    <BuildScreenshotNative Condition="'$(BuildScreenshotNative)' == '' and '$(OS)' == 'Windows_NT'">true</BuildScreenshotNative>
+    <NativeConfiguration Condition="'$(Configuration)' == 'Debug'">Debug</NativeConfiguration>
+    <NativeConfiguration Condition="'$(NativeConfiguration)' == ''">Release</NativeConfiguration>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../YequToolCollection.Contracts/YequToolCollection.Contracts.csproj" />
-    <ProjectReference Include="../YequToolCollection.UI/YequToolCollection.UI.csproj" />
-    <ProjectReference Include="../YequToolCollection.Windows/YequToolCollection.Windows.csproj" />
     <PackageReference Include="ZXing.Net" Version="0.16.11" />
+    <PackageReference Include="SkiaSharp" Version="3.119.4" />
+    <PackageReference Include="SkiaSharp.HarfBuzz" Version="3.119.4" />
   </ItemGroup>
+  <ItemGroup Condition="'$(BuildScreenshotNative)' == 'true'">
+    <Content Include="obj/native/$(NativeConfiguration)/x64/Screenshot.Native.dll"
+             Link="Screenshot/native/Screenshot.Native.dll" CopyToOutputDirectory="PreserveNewest"
+             CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+  </ItemGroup>
+  <Target Name="BuildScreenshotNativeRuntime" BeforeTargets="AssignTargetPaths"
+          Condition="'$(BuildScreenshotNative)' == 'true' and '$(DesignTimeBuild)' != 'true'">
+    <Exec Command="powershell.exe -NoProfile -File &quot;$(MSBuildThisFileDirectory)native\Build-ScreenshotNative.ps1&quot; -Configuration $(NativeConfiguration)" />
+  </Target>
 </Project>

@@ -66,7 +66,7 @@ public sealed class WindowSizeStore(string directoryPath)
         return columns is < StartWindowSizing.MinimumGroupColumns or > StartWindowSizing.LegacyMaximumGroupColumns
             ? null
             : new WindowSizePreference(StartWindowSizing.WidthForColumns(columns), size.Height,
-                Win10VisualMetrics.AllAppsWidth, false);
+                260, false);
     }
 
     internal static string Serialize(WindowSizePreference size) => JsonSerializer.Serialize(new SavedSize
@@ -104,7 +104,7 @@ public sealed class WindowSizeStore(string directoryPath)
 
     internal static double MigrateWidth(double width, int version) =>
         version < 1
-            ? width + Win10VisualMetrics.TileScrollBarLayoutWidth
+            ? width + 14
             : width;
 
     private sealed class SavedSize

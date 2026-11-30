@@ -1,0 +1,2346 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="ProductName" xml:space="preserve">
+    <value>YequToolCollection</value>
+  </data>
+  <data name="SettingsTitle" xml:space="preserve">
+    <value>YequToolCollection · 设置</value>
+  </data>
+  <data name="History" xml:space="preserve">
+    <value>剪贴板记录</value>
+  </data>
+  <data name="ShowHistory" xml:space="preserve">
+    <value>显示记录</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>搜索</value>
+  </data>
+  <data name="SearchHint" xml:space="preserve">
+    <value>搜索内容、tag: 或 note:</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="Exit" xml:space="preserve">
+    <value>退出</value>
+  </data>
+  <data name="Hide" xml:space="preserve">
+    <value>隐藏</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>暂停捕获</value>
+  </data>
+  <data name="Resume" xml:space="preserve">
+    <value>继续捕获</value>
+  </data>
+  <data name="Paused" xml:space="preserve">
+    <value>剪贴板捕获已暂停。</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="Text" xml:space="preserve">
+    <value>文本</value>
+  </data>
+  <data name="Image" xml:space="preserve">
+    <value>图片</value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>文件</value>
+  </data>
+  <data name="Url" xml:space="preserve">
+    <value>链接</value>
+  </data>
+  <data name="Code" xml:space="preserve">
+    <value>代码</value>
+  </data>
+  <data name="Video" xml:space="preserve">
+    <value>视频</value>
+  </data>
+  <data name="RichText" xml:space="preserve">
+    <value>富文本</value>
+  </data>
+  <data name="AllTags" xml:space="preserve">
+    <value>全部标签</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value>预览</value>
+  </data>
+  <data name="EmptyHistory" xml:space="preserve">
+    <value>没有符合条件的记录</value>
+  </data>
+  <data name="SelectClip" xml:space="preserve">
+    <value>选择一条记录以预览。</value>
+  </data>
+  <data name="Sensitive" xml:space="preserve">
+    <value>敏感记录</value>
+  </data>
+  <data name="Reveal" xml:space="preserve">
+    <value>显示内容</value>
+  </data>
+  <data name="Unavailable" xml:space="preserve">
+    <value>这条记录无法读取。</value>
+  </data>
+  <data name="Missing" xml:space="preserve">
+    <value>文件不存在</value>
+  </data>
+  <data name="OpenFile" xml:space="preserve">
+    <value>打开</value>
+  </data>
+  <data name="RevealFile" xml:space="preserve">
+    <value>在资源管理器中显示</value>
+  </data>
+  <data name="SaveAs" xml:space="preserve">
+    <value>另存为…</value>
+  </data>
+  <data name="AllFiles" xml:space="preserve">
+    <value>所有文件</value>
+  </data>
+  <data name="Note" xml:space="preserve">
+    <value>备注</value>
+  </data>
+  <data name="Tags" xml:space="preserve">
+    <value>标签</value>
+  </data>
+  <data name="TagHint" xml:space="preserve">
+    <value>用逗号分隔标签</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>应用</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="Pin" xml:space="preserve">
+    <value>固定</value>
+  </data>
+  <data name="Unpin" xml:space="preserve">
+    <value>取消固定</value>
+  </data>
+  <data name="Paste" xml:space="preserve">
+    <value>粘贴</value>
+  </data>
+  <data name="PlainPaste" xml:space="preserve">
+    <value>粘贴纯文本</value>
+  </data>
+  <data name="CopyOnly" xml:space="preserve">
+    <value>仅复制</value>
+  </data>
+  <data name="Sticker" xml:space="preserve">
+    <value>弹出贴纸</value>
+  </data>
+  <data name="StickerTitle" xml:space="preserve">
+    <value>剪贴板++ · 剪贴板贴纸</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="ZoomOut" xml:space="preserve">
+    <value>缩小</value>
+  </data>
+  <data name="ZoomIn" xml:space="preserve">
+    <value>放大</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>常规</value>
+  </data>
+  <data name="Clipboard" xml:space="preserve">
+    <value>剪贴板</value>
+  </data>
+  <data name="Hotkeys" xml:space="preserve">
+    <value>快捷键</value>
+  </data>
+  <data name="Appearance" xml:space="preserve">
+    <value>外观</value>
+  </data>
+  <data name="Data" xml:space="preserve">
+    <value>数据与保留</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="Autostart" xml:space="preserve">
+    <value>开机启动</value>
+  </data>
+  <data name="Silent" xml:space="preserve">
+    <value>后台启动</value>
+  </data>
+  <data name="CaptureRich" xml:space="preserve">
+    <value>捕获富文本</value>
+  </data>
+  <data name="CaptureFiles" xml:space="preserve">
+    <value>捕获文件</value>
+  </data>
+  <data name="MousePaste" xml:space="preserve">
+    <value>鼠标粘贴方式</value>
+  </data>
+  <data name="Formatted" xml:space="preserve">
+    <value>保留格式</value>
+  </data>
+  <data name="Plain" xml:space="preserve">
+    <value>纯文本</value>
+  </data>
+  <data name="MoveTop" xml:space="preserve">
+    <value>粘贴后置顶</value>
+  </data>
+  <data name="DeleteAfter" xml:space="preserve">
+    <value>粘贴后删除未固定且无标签的记录</value>
+  </data>
+  <data name="SequentialPaste" xml:space="preserve">
+    <value>顺序粘贴</value>
+  </data>
+  <data name="QueueMode" xml:space="preserve">
+    <value>捕获时将记录加入顺序粘贴队列</value>
+  </data>
+  <data name="Queued" xml:space="preserve">
+    <value>队列中有 {0} 项</value>
+  </data>
+  <data name="Enqueue" xml:space="preserve">
+    <value>加入粘贴队列</value>
+  </data>
+  <data name="ResetQueue" xml:space="preserve">
+    <value>清空队列</value>
+  </data>
+  <data name="EmptyQueue" xml:space="preserve">
+    <value>粘贴队列为空。</value>
+  </data>
+  <data name="QuickPaste" xml:space="preserve">
+    <value>数字粘贴</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>主题</value>
+  </data>
+  <data name="Light" xml:space="preserve">
+    <value>浅色</value>
+  </data>
+  <data name="Dark" xml:space="preserve">
+    <value>深色</value>
+  </data>
+  <data name="System" xml:space="preserve">
+    <value>跟随系统</value>
+  </data>
+  <data name="Translucency" xml:space="preserve">
+    <value>毛玻璃半透明</value>
+  </data>
+  <data name="Opacity" xml:space="preserve">
+    <value>毛玻璃底色不透明度 (%)</value>
+  </data>
+  <data name="Compact" xml:space="preserve">
+    <value>紧凑列表</value>
+  </data>
+  <data name="Placement" xml:space="preserve">
+    <value>窗口位置</value>
+  </data>
+  <data name="Cursor" xml:space="preserve">
+    <value>跟随鼠标</value>
+  </data>
+  <data name="Remembered" xml:space="preserve">
+    <value>记住位置</value>
+  </data>
+  <data name="DockLeft" xml:space="preserve">
+    <value>停靠左侧</value>
+  </data>
+  <data name="DockRight" xml:space="preserve">
+    <value>停靠右侧</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>数据库位置</value>
+  </data>
+  <data name="Persistent" xml:space="preserve">
+    <value>退出后保留记录</value>
+  </data>
+  <data name="LimitEnabled" xml:space="preserve">
+    <value>限制记录数量</value>
+  </data>
+  <data name="MaxItems" xml:space="preserve">
+    <value>最大可清理记录数</value>
+  </data>
+  <data name="KeepImages" xml:space="preserve">
+    <value>永久保留图片</value>
+  </data>
+  <data name="ImageHours" xml:space="preserve">
+    <value>图片保留时间（小时）</value>
+  </data>
+  <data name="ClearHistory" xml:space="preserve">
+    <value>清空记录…</value>
+  </data>
+  <data name="ClearConfirm" xml:space="preserve">
+    <value>删除全部未固定且无标签的剪贴板记录？</value>
+  </data>
+  <data name="OpenFolder" xml:space="preserve">
+    <value>打开数据文件夹</value>
+  </data>
+  <data name="ChooseProfile" xml:space="preserve">
+    <value>选择剪贴板资料目录</value>
+  </data>
+  <data name="ChooseProfileHint" xml:space="preserve">
+    <value>选择 ClipboardPlus 保存记录和设置的位置。</value>
+  </data>
+  <data name="OwnProfile" xml:space="preserve">
+    <value>使用 ClipboardPlus 资料</value>
+  </data>
+  <data name="TierProfile" xml:space="preserve">
+    <value>使用 TieZ 资料</value>
+  </data>
+  <data name="TierConflict" xml:space="preserve">
+    <value>TieZ 正在使用此资料。ClipboardPlus 已暂停访问。请退出 TieZ 后重试，或切换到 ClipboardPlus 资料。</value>
+  </data>
+  <data name="Retry" xml:space="preserve">
+    <value>重试</value>
+  </data>
+  <data name="StartupError" xml:space="preserve">
+    <value>ClipboardPlus 无法打开资料。</value>
+  </data>
+  <data name="HistoryError" xml:space="preserve">
+    <value>无法加载剪贴板记录。</value>
+  </data>
+  <data name="ActionError" xml:space="preserve">
+    <value>无法完成此操作。</value>
+  </data>
+  <data name="SettingsError" xml:space="preserve">
+    <value>无法应用设置，已恢复之前的值。</value>
+  </data>
+  <data name="RollbackError" xml:space="preserve">
+    <value>部分系统设置未能恢复。</value>
+  </data>
+  <data name="InvalidValue" xml:space="preserve">
+    <value>请输入有效的值。</value>
+  </data>
+  <data name="HotkeyConflict" xml:space="preserve">
+    <value>此快捷键已被占用或由 Windows 保留。</value>
+  </data>
+  <data name="HotkeyHint" xml:space="preserve">
+    <value>点击后按下单键或组合键，按 Esc 取消。</value>
+  </data>
+  <data name="RecordModifier" xml:space="preserve"><value>请按下 Ctrl、Alt、Shift 或 Win…</value></data>
+  <data name="RecordHotkey" xml:space="preserve">
+    <value>请按下单键或组合键…</value>
+  </data>
+  <data name="NoHotkey" xml:space="preserve">
+    <value>未设置</value>
+  </data>
+  <data name="ClearHotkey" xml:space="preserve">
+    <value>清除快捷键</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>已复制到剪贴板。</value>
+  </data>
+  <data name="PasteRejected" xml:space="preserve">
+    <value>已复制到剪贴板，请在目标应用中手动粘贴。</value>
+  </data>
+  <data name="LoadMore" xml:space="preserve">
+    <value>加载更多</value>
+  </data>
+  <data name="Loading" xml:space="preserve">
+    <value>加载中…</value>
+  </data>
+  <data name="ElevatedAutostart" xml:space="preserve">
+    <value>以管理员身份开机启动</value>
+  </data>
+  <data name="RestartAdmin" xml:space="preserve">
+    <value>以管理员身份重启</value>
+  </data>
+  <data name="AdminRequired" xml:space="preserve">
+    <value>请以管理员身份重启后启用此选项。</value>
+  </data>
+  <data name="AlreadyAdmin" xml:space="preserve">
+    <value>ClipboardPlus 已拥有管理员权限。</value>
+  </data>
+  <data name="RestartCancelled" xml:space="preserve">
+    <value>已取消管理员重启。</value>
+  </data>
+  <data name="HideTray" xml:space="preserve">
+    <value>隐藏托盘图标</value>
+  </data>
+  <data name="CopySound" xml:space="preserve">
+    <value>剪贴板提示音</value>
+  </data>
+  <data name="PasteSound" xml:space="preserve">
+    <value>粘贴时播放提示音</value>
+  </data>
+  <data name="SoundVolume" xml:space="preserve">
+    <value>提示音音量（%）</value>
+  </data>
+  <data name="ShowSearchBox" xml:space="preserve">
+    <value>显示搜索栏</value>
+  </data>
+  <data name="ShowBackToTop" xml:space="preserve">
+    <value>显示返回顶部按钮</value>
+  </data>
+  <data name="EnableEmoji" xml:space="preserve">
+    <value>启用表情面板</value>
+  </data>
+  <data name="EnableTagManager" xml:space="preserve">
+    <value>启用标签管理器</value>
+  </data>
+  <data name="ArrowSelection" xml:space="preserve">
+    <value>用方向键选择条目</value>
+  </data>
+  <data name="IdleLightMode" xml:space="preserve">
+    <value>闲置时释放隐藏的历史窗口</value>
+  </data>
+  <data name="IdleMinutes" xml:space="preserve">
+    <value>窗口隐藏时限（分钟）</value>
+  </data>
+  <data name="ResetDefaults" xml:space="preserve">
+    <value>恢复默认设置</value>
+  </data>
+  <data name="ResetConfirm" xml:space="preserve">
+    <value>将这些页面的偏好和连接设置恢复为默认值？剪贴板历史和已保存的 AI 配置会保留。</value>
+  </data>
+  <data name="DefaultsRestored" xml:space="preserve">
+    <value>已恢复默认设置。</value>
+  </data>
+  <data name="Deduplicate" xml:space="preserve">
+    <value>为剪贴板条目去重</value>
+  </data>
+  <data name="PasteMethod" xml:space="preserve">
+    <value>粘贴方式</value>
+  </data>
+  <data name="Automatic" xml:space="preserve">
+    <value>自动</value>
+  </data>
+  <data name="GamePaste" xml:space="preserve">
+    <value>游戏模式</value>
+  </data>
+  <data name="LeftRich" xml:space="preserve">
+    <value>左键格式化，右键纯文本</value>
+  </data>
+  <data name="LeftPlain" xml:space="preserve">
+    <value>左键纯文本，右键格式化</value>
+  </data>
+  <data name="TransientPaste" xml:space="preserve">
+    <value>粘贴后还原剪贴板</value>
+  </data>
+  <data name="RichSnapshot" xml:space="preserve">
+    <value>富文本快照预览</value>
+  </data>
+  <data name="PrivacyProtection" xml:space="preserve">
+    <value>遮盖历史中的敏感条目</value>
+  </data>
+  <data name="AutoTagSensitive" xml:space="preserve">
+    <value>自动标记敏感条目</value>
+  </data>
+  <data name="SensitiveKinds" xml:space="preserve">
+    <value>敏感内容匹配类型</value>
+  </data>
+  <data name="SensitiveRules" xml:space="preserve">
+    <value>自定义敏感匹配规则</value>
+  </data>
+  <data name="SensitiveSyntax" xml:space="preserve">
+    <value>每行输入一个正则表达式。匹配类型用英文逗号分隔，例如 phone,idcard,email,secret。</value>
+  </data>
+  <data name="MaskPrefix" xml:space="preserve">
+    <value>开头可见字符数</value>
+  </data>
+  <data name="MaskSuffix" xml:space="preserve">
+    <value>末尾可见字符数</value>
+  </data>
+  <data name="MaskEmailDomain" xml:space="preserve">
+    <value>遮盖邮箱域名</value>
+  </data>
+  <data name="GlobalCleanup" xml:space="preserve">
+    <value>全局捕获规则</value>
+  </data>
+  <data name="CleanupSyntax" xml:space="preserve">
+    <value>每行输入一条“正则表达式 =&gt; 替换文本”。在规则上一行写 # action: ignore 可在匹配时跳过捕获。</value>
+  </data>
+  <data name="PerAppRules" xml:space="preserve">
+    <value>按应用设置捕获规则</value>
+  </data>
+  <data name="AddRule" xml:space="preserve">
+    <value>添加规则</value>
+  </data>
+  <data name="EditRule" xml:space="preserve">
+    <value>编辑规则</value>
+  </data>
+  <data name="RemoveRule" xml:space="preserve">
+    <value>移除规则</value>
+  </data>
+  <data name="InvalidRules" xml:space="preserve">
+    <value>无法读取已保存的应用规则。</value>
+  </data>
+  <data name="Enabled" xml:space="preserve">
+    <value>启用</value>
+  </data>
+  <data name="AppName" xml:space="preserve">
+    <value>应用名称</value>
+  </data>
+  <data name="AppPath" xml:space="preserve">
+    <value>可执行文件路径</value>
+  </data>
+  <data name="RuleAction" xml:space="preserve">
+    <value>规则操作</value>
+  </data>
+  <data name="Replace" xml:space="preserve">
+    <value>替换匹配文本</value>
+  </data>
+  <data name="Ignore" xml:space="preserve">
+    <value>忽略捕获</value>
+  </data>
+  <data name="AppRuleTargetRequired" xml:space="preserve">
+    <value>请输入应用名称或可执行文件路径。</value>
+  </data>
+  <data name="SelectContentType" xml:space="preserve">
+    <value>请至少选择一种内容类型。</value>
+  </data>
+  <data name="WinVTakeover" xml:space="preserve">
+    <value>接管 Win+V 快捷键</value>
+  </data>
+  <data name="ItemShortcuts" xml:space="preserve">
+    <value>条目与分组快捷键</value>
+  </data>
+  <data name="ItemShortcutsHint" xml:space="preserve">
+    <value>查找已保存的条目，为它设置粘贴快捷键或将其用作分组快捷键的目标。</value>
+  </data>
+  <data name="FindClips" xml:space="preserve">
+    <value>查找条目</value>
+  </data>
+  <data name="AssignedShortcuts" xml:space="preserve">
+    <value>显示已分配快捷键</value>
+  </data>
+  <data name="EditItemShortcuts" xml:space="preserve">
+    <value>编辑快捷键</value>
+  </data>
+  <data name="ItemPasteShortcut" xml:space="preserve">
+    <value>粘贴此条目</value>
+  </data>
+  <data name="GlobalItemShortcut" xml:space="preserve">
+    <value>全局粘贴快捷键</value>
+  </data>
+  <data name="GroupShortcut" xml:space="preserve">
+    <value>移动到分组</value>
+  </data>
+  <data name="GroupDestination" xml:space="preserve">
+    <value>目标标签</value>
+  </data>
+  <data name="GlobalGroupShortcut" xml:space="preserve">
+    <value>全局分组快捷键</value>
+  </data>
+  <data name="GroupTagRequired" xml:space="preserve">
+    <value>请先为条目添加普通标签，再设置分组快捷键。</value>
+  </data>
+  <data name="ItemChordHint" xml:space="preserve">
+    <value>输入 Ctrl+Alt+J 之类的快捷键。局部快捷键可使用单键，留空即可清除。</value>
+  </data>
+  <data name="ShortcutsSaved" xml:space="preserve">
+    <value>已保存快捷键。</value>
+  </data>
+  <data name="ListBorder" xml:space="preserve">
+    <value>显示列表边框</value>
+  </data>
+  <data name="SourceIcons" xml:space="preserve">
+    <value>显示来源应用图标</value>
+  </data>
+  <data name="HideInactiveActions" xml:space="preserve">
+    <value>隐藏未选中条目的操作按钮</value>
+  </data>
+  <data name="CompactTime" xml:space="preserve">
+    <value>紧凑模式下显示时间</value>
+  </data>
+  <data name="SplitView" xml:space="preserve">
+    <value>并排显示列表和详情</value>
+  </data>
+  <data name="BodyFontSize" xml:space="preserve">
+    <value>条目正文字号</value>
+  </data>
+  <data name="TagFontSize" xml:space="preserve">
+    <value>标签字号</value>
+  </data>
+  <data name="DefaultApps" xml:space="preserve">
+    <value>打开方式</value>
+  </data>
+  <data name="DefaultAppsHint" xml:space="preserve">
+    <value>为各内容类型选择可执行文件。留空时使用默认方式。</value>
+  </data>
+  <data name="Browse" xml:space="preserve">
+    <value>浏览…</value>
+  </data>
+  <data name="ExecutableFilter" xml:space="preserve">
+    <value>Windows 应用程序</value>
+  </data>
+  <data name="BackupProfile" xml:space="preserve">
+    <value>备份资料</value>
+  </data>
+  <data name="BackupComplete" xml:space="preserve">
+    <value>已保存资料备份。</value>
+  </data>
+  <data name="MoveProfile" xml:space="preserve">
+    <value>迁移数据目录</value>
+  </data>
+  <data name="MoveProfileHint" xml:space="preserve">
+    <value>将当前资料复制到选定目录，并切换 ClipboardPlus 的数据位置？原目录会保留。</value>
+  </data>
+  <data name="RestoreProfile" xml:space="preserve">
+    <value>恢复备份</value>
+  </data>
+  <data name="SelectBackup" xml:space="preserve">
+    <value>选择备份目录</value>
+  </data>
+  <data name="SelectRestoreTarget" xml:space="preserve">
+    <value>选择新资料目录</value>
+  </data>
+  <data name="RestoreProfileHint" xml:space="preserve">
+    <value>将备份恢复到选定目录并切换到该目录？当前资料会保留。</value>
+  </data>
+  <data name="InvalidProfileDirectory" xml:space="preserve">
+    <value>请选择与当前资料和贴汁目录独立的数据目录。</value>
+  </data>
+  <data name="DataImportExport" xml:space="preserve">
+    <value>导入与导出</value>
+  </data>
+  <data name="ImportDitto" xml:space="preserve">
+    <value>导入 Ditto 数据库</value>
+  </data>
+  <data name="DittoFilter" xml:space="preserve">
+    <value>Ditto 数据库和导出文件（*.db、*.db3、*.dto）</value>
+  </data>
+  <data name="DittoComplete" xml:space="preserve">
+    <value>已导入 {0} 条，重复 {1} 条，不支持 {2} 条。</value>
+  </data>
+  <data name="ImportTiezx" xml:space="preserve">
+    <value>导入 .tiezx</value>
+  </data>
+  <data name="ExportTiezx" xml:space="preserve">
+    <value>导出 .tiezx</value>
+  </data>
+  <data name="TiezxFilter" xml:space="preserve">
+    <value>贴汁加密归档</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>密码</value>
+  </data>
+  <data name="RepeatPassword" xml:space="preserve">
+    <value>确认密码</value>
+  </data>
+  <data name="PasswordRequired" xml:space="preserve">
+    <value>请输入密码。</value>
+  </data>
+  <data name="PasswordMismatch" xml:space="preserve">
+    <value>两次输入的密码不一致。</value>
+  </data>
+  <data name="ImportPlaintextHint" xml:space="preserve">
+    <value>普通导入条目将以可读文本存储在目标数据库中。</value>
+  </data>
+  <data name="ChooseNewFile" xml:space="preserve">
+    <value>请为归档选择新的文件名。</value>
+  </data>
+  <data name="TransferComplete" xml:space="preserve">
+    <value>已传输 {0} 条，排除 {1} 条。</value>
+  </data>
+  <data name="ContentType" xml:space="preserve">
+    <value>内容类型</value>
+  </data>
+  <data name="FilterTag" xml:space="preserve">
+    <value>标签（留空匹配无标签条目）</value>
+  </data>
+  <data name="FilterAge" xml:space="preserve">
+    <value>早于（天）</value>
+  </data>
+  <data name="ClearFilterHint" xml:space="preserve">
+    <value>置顶或无法读取的条目会保留。天数留空时不限日期。</value>
+  </data>
+  <data name="ClearFilteredConfirm" xml:space="preserve">
+    <value>永久清除符合条件的未置顶条目？</value>
+  </data>
+  <data name="ClearComplete" xml:space="preserve">
+    <value>已清除 {0} 条。</value>
+  </data>
+  <data name="SyncTransfer" xml:space="preserve">
+    <value>同步与互传</value>
+  </data>
+  <data name="MqttSync" xml:space="preserve">
+    <value>MQTT 验证码同步</value>
+  </data>
+  <data name="MqttEnabled" xml:space="preserve">
+    <value>接收验证码</value>
+  </data>
+  <data name="MqttServer" xml:space="preserve">
+    <value>代理服务器地址</value>
+  </data>
+  <data name="MqttProtocol" xml:space="preserve">
+    <value>协议</value>
+  </data>
+  <data name="Port" xml:space="preserve">
+    <value>端口</value>
+  </data>
+  <data name="MqttPath" xml:space="preserve">
+    <value>WebSocket 路径</value>
+  </data>
+  <data name="MqttTopic" xml:space="preserve">
+    <value>MQTT 主题</value>
+  </data>
+  <data name="Username" xml:space="preserve">
+    <value>用户名</value>
+  </data>
+  <data name="MqttNotify" xml:space="preserve">
+    <value>收到验证码时提示</value>
+  </data>
+  <data name="MqttReceived" xml:space="preserve">
+    <value>验证码已复制到剪贴板。</value>
+  </data>
+  <data name="MqttError" xml:space="preserve">
+    <value>MQTT 无法启动，请检查服务器和凭据。</value>
+  </data>
+  <data name="WebDav" xml:space="preserve">
+    <value>WebDAV 云同步</value>
+  </data>
+  <data name="WebDavEnabled" xml:space="preserve">
+    <value>启用 WebDAV 同步</value>
+  </data>
+  <data name="SyncAutomatic" xml:space="preserve">
+    <value>自动同步</value>
+  </data>
+  <data name="SyncInterval" xml:space="preserve">
+    <value>同步间隔（秒）</value>
+  </data>
+  <data name="WebDavUrl" xml:space="preserve">
+    <value>WebDAV 服务器 URL</value>
+  </data>
+  <data name="WebDavBasePath" xml:space="preserve">
+    <value>远程目录</value>
+  </data>
+  <data name="E2eKey" xml:space="preserve">
+    <value>端到端加密密钥</value>
+  </data>
+  <data name="GenerateE2e" xml:space="preserve">
+    <value>生成或更换密钥</value>
+  </data>
+  <data name="ReplaceE2e" xml:space="preserve">
+    <value>生成替换密钥？使用旧密钥的设备需要新密钥才能读取之后的同步数据。</value>
+  </data>
+  <data name="CopyE2e" xml:space="preserve">
+    <value>复制密钥</value>
+  </data>
+  <data name="SyncNow" xml:space="preserve">
+    <value>立即同步</value>
+  </data>
+  <data name="SyncDisabled" xml:space="preserve">
+    <value>请先启用 WebDAV 同步。</value>
+  </data>
+  <data name="SyncComplete" xml:space="preserve">
+    <value>已上传 {0} 条，应用 {1} 条，无法读取 {2} 条。</value>
+  </data>
+  <data name="LanTransfer" xml:space="preserve">
+    <value>局域网互传</value>
+  </data>
+  <data name="LanEnabled" xml:space="preserve">
+    <value>启用局域网服务</value>
+  </data>
+  <data name="LanInterface" xml:space="preserve">
+    <value>网络接口</value>
+  </data>
+  <data name="LanSavePath" xml:space="preserve">
+    <value>接收文件保存目录</value>
+  </data>
+  <data name="LanError" xml:space="preserve">
+    <value>局域网服务无法启动，请检查端口和保存目录。</value>
+  </data>
+  <data name="LanInterfaceUnavailable" xml:space="preserve">
+    <value>请选择可用的局域网地址。</value>
+  </data>
+  <data name="LanDisabled" xml:space="preserve">
+    <value>请先启用局域网服务。</value>
+  </data>
+  <data name="QrPayload" xml:space="preserve">
+    <value>配对二维码内容</value>
+  </data>
+  <data name="CopyPairing" xml:space="preserve">
+    <value>复制配对链接</value>
+  </data>
+  <data name="LanPeers" xml:space="preserve">
+    <value>已连接设备（{0}）{1}</value>
+  </data>
+  <data name="LanChat" xml:space="preserve">
+    <value>局域网聊天</value>
+  </data>
+  <data name="LanMessage" xml:space="preserve">
+    <value>发给已连接设备的消息</value>
+  </data>
+  <data name="SendMessage" xml:space="preserve">
+    <value>发送消息</value>
+  </data>
+  <data name="SendFiles" xml:space="preserve">
+    <value>发送文件</value>
+  </data>
+  <data name="SharedFiles" xml:space="preserve">
+    <value>ClipboardPlus 文件</value>
+  </data>
+  <data name="AboutUpdates" xml:space="preserve">
+    <value>关于与更新</value>
+  </data>
+  <data name="About" xml:space="preserve">
+    <value>关于</value>
+  </data>
+  <data name="AboutReserved" xml:space="preserve">
+    <value>Windows 剪贴板历史、置顶记录与设备传输。</value>
+  </data>
+  <data name="UpdateCheck" xml:space="preserve">
+    <value>检查更新</value>
+  </data>
+  <data name="GitHubOwner" xml:space="preserve">
+    <value>GitHub 所有者</value>
+  </data>
+  <data name="GitHubRepo" xml:space="preserve">
+    <value>GitHub 仓库</value>
+  </data>
+  <data name="UpdateChannel" xml:space="preserve">
+    <value>更新频道</value>
+  </data>
+  <data name="Stable" xml:space="preserve">
+    <value>稳定版</value>
+  </data>
+  <data name="Beta" xml:space="preserve">
+    <value>测试版</value>
+  </data>
+  <data name="IdleAutoUpdate" xml:space="preserve">
+    <value>闲置时自动检查更新</value>
+  </data>
+  <data name="UpdateRepoHint" xml:space="preserve">
+    <value>填写 GitHub Releases 的所有者和仓库。发布仓库可用前请留空。</value>
+  </data>
+  <data name="CheckNow" xml:space="preserve">
+    <value>立即检查</value>
+  </data>
+  <data name="ReleasePage" xml:space="preserve">
+    <value>打开发行页面</value>
+  </data>
+  <data name="UpToDate" xml:space="preserve">
+    <value>ClipboardPlus 已是最新版本。</value>
+  </data>
+  <data name="NoRelease" xml:space="preserve">
+    <value>此频道暂无发行版本。</value>
+  </data>
+  <data name="UpdateUnconfigured" xml:space="preserve">
+    <value>请设置 GitHub 所有者和仓库以检查更新。</value>
+  </data>
+  <data name="UpdateAvailable" xml:space="preserve">
+    <value>ClipboardPlus 有可用更新。</value>
+  </data>
+  <data name="UpdateAvailableVersion" xml:space="preserve">
+    <value>版本 {0} 已发布。</value>
+  </data>
+  <data name="MigrationSourceRequired" xml:space="preserve">
+    <value>请选择要复制到 ClipboardPlus 的贴汁资料。</value>
+  </data>
+  <data name="FilePreviewTruncated" xml:space="preserve">
+    <value>显示前 32,768 个字符。</value>
+  </data>
+  <data name="ReorderPinnedClip" xml:space="preserve">
+    <value>拖动调整置顶条目顺序</value>
+  </data>
+  <data name="SortHistory" xml:space="preserve">
+    <value>排序历史</value>
+  </data>
+  <data name="SortActivity" xml:space="preserve">
+    <value>最近活动</value>
+  </data>
+  <data name="SortCreated" xml:space="preserve">
+    <value>创建时间</value>
+  </data>
+  <data name="SortLastUsed" xml:space="preserve">
+    <value>上次使用</value>
+  </data>
+  <data name="SortUsage" xml:space="preserve">
+    <value>使用次数</value>
+  </data>
+  <data name="SortManual" xml:space="preserve">
+    <value>手动排序</value>
+  </data>
+  <data name="KeepWindowOpen" xml:space="preserve">
+    <value>保持置顶</value>
+  </data>
+  <data name="KeepWindowOpenHint" xml:space="preserve">
+    <value>其他窗口处于活动状态时保持历史窗口可见。</value>
+  </data>
+  <data name="NewClip" xml:space="preserve">
+    <value>新建条目</value>
+  </data>
+  <data name="TagManager" xml:space="preserve">
+    <value>管理标签</value>
+  </data>
+  <data name="EmojiPanel" xml:space="preserve">
+    <value>表情</value>
+  </data>
+  <data name="ScrollToTop" xml:space="preserve">
+    <value>返回顶部</value>
+  </data>
+  <data name="EditClip" xml:space="preserve">
+    <value>编辑条目</value>
+  </data>
+  <data name="OpenDefault" xml:space="preserve">
+    <value>用默认应用打开</value>
+  </data>
+  <data name="SaveEmojiFavorite" xml:space="preserve">
+    <value>添加到表情收藏</value>
+  </data>
+  <data name="ClipboardAi" xml:space="preserve">
+    <value>AI 操作</value>
+  </data>
+  <data name="AiTranslate" xml:space="preserve">
+    <value>翻译</value>
+  </data>
+  <data name="AiSolve" xml:space="preserve">
+    <value>解答</value>
+  </data>
+  <data name="AiReply" xml:space="preserve">
+    <value>起草回复</value>
+  </data>
+  <data name="EmojiFavoriteSaved" xml:space="preserve">
+    <value>已添加到表情收藏。</value>
+  </data>
+  <data name="StickerRotate" xml:space="preserve">
+    <value>旋转</value>
+  </data>
+  <data name="StickerFlip" xml:space="preserve">
+    <value>翻转</value>
+  </data>
+  <data name="StickerResetZoom" xml:space="preserve">
+    <value>重置缩放</value>
+  </data>
+  <data name="StickerZoom" xml:space="preserve">
+    <value>缩放</value>
+  </data>
+  <data name="StickerUnpin" xml:space="preserve">
+    <value>取消窗口置顶</value>
+  </data>
+  <data name="StickerPin" xml:space="preserve">
+    <value>置顶窗口</value>
+  </data>
+  <data name="MqttClientId" xml:space="preserve">
+    <value>MQTT 客户端 ID（可选）</value>
+  </data>
+  <data name="ClearHistoryScope" xml:space="preserve">
+    <value>清空「{0}」的记录…</value>
+  </data>
+  <data name="ClearToolbarConfirm" xml:space="preserve">
+    <value>永久删除当前类型范围内未固定、无标签且无备注的记录？</value>
+  </data>
+  <data name="ForceClearHistory" xml:space="preserve">
+    <value>强制删除标签记录</value>
+  </data>
+  <data name="ForceClearTagConfirm" xml:space="preserve">
+    <value>永久删除此标签及当前类型范围内的所有未固定记录，包括有备注或其他标签的记录？固定记录会保留。</value>
+  </data>
+  <data name="ClearToolbarResult" xml:space="preserve">
+    <value>已删除 {0:N0} 条记录。</value>
+  </data>
+  <data name="FindTags" xml:space="preserve">
+    <value>查找标签</value>
+  </data>
+  <data name="ClearTagSearch" xml:space="preserve">
+    <value>清空搜索</value>
+  </data>
+  <data name="NoTags" xml:space="preserve">
+    <value>暂无标签</value>
+  </data>
+  <data name="NoMatchingTags" xml:space="preserve">
+    <value>没有匹配的标签</value>
+  </data>
+  <data name="SelectTag" xml:space="preserve">
+    <value>选择左侧标签，查看和整理记录。</value>
+  </data>
+  <data name="TagEmptyItems" xml:space="preserve">
+    <value>此标签下暂无记录</value>
+  </data>
+  <data name="TagName" xml:space="preserve">
+    <value>标签名</value>
+  </data>
+  <data name="CreateTag" xml:space="preserve">
+    <value>新建标签</value>
+  </data>
+  <data name="RenameTag" xml:space="preserve">
+    <value>标签改名</value>
+  </data>
+  <data name="MergeTag" xml:space="preserve">
+    <value>合并标签</value>
+  </data>
+  <data name="MergeDestination" xml:space="preserve">
+    <value>合并到</value>
+  </data>
+  <data name="DeleteTag" xml:space="preserve">
+    <value>删除标签</value>
+  </data>
+  <data name="TagActions" xml:space="preserve">
+    <value>标签操作</value>
+  </data>
+  <data name="TagColor" xml:space="preserve">
+    <value>标签颜色</value>
+  </data>
+  <data name="TagCustomColor" xml:space="preserve">
+    <value>自定义…</value>
+  </data>
+  <data name="TagResetColor" xml:space="preserve">
+    <value>重置颜色</value>
+  </data>
+  <data name="ConfirmMergeTag" xml:space="preserve">
+    <value>将此标签的记录合并到目标标签，并移除原标签？</value>
+  </data>
+  <data name="ConfirmDeleteTag" xml:space="preserve">
+    <value>从所有记录中移除此标签？记录会保留。</value>
+  </data>
+  <data name="TagNameRequired" xml:space="preserve">
+    <value>请输入未使用的标签名。</value>
+  </data>
+  <data name="TagAddItem" xml:space="preserve">
+    <value>添加记录</value>
+  </data>
+  <data name="TagManageItems" xml:space="preserve">
+    <value>管理记录</value>
+  </data>
+  <data name="TagSortUsage" xml:space="preserve">
+    <value>按使用次数</value>
+  </data>
+  <data name="TagGridView" xml:space="preserve">
+    <value>卡片视图</value>
+  </data>
+  <data name="TagCopySelected" xml:space="preserve">
+    <value>复制所选</value>
+  </data>
+  <data name="TagDeleteItemsConfirm" xml:space="preserve">
+    <value>永久删除所选记录？</value>
+  </data>
+  <data name="Confirm" xml:space="preserve">
+    <value>确认</value>
+  </data>
+  <data name="Tag" xml:space="preserve">
+    <value>标签</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>复制</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>编辑</value>
+  </data>
+  <data name="Translate" xml:space="preserve">
+    <value>翻译</value>
+  </data>
+  <data name="Translating" xml:space="preserve">
+    <value>正在翻译…</value>
+  </data>
+  <data name="Translation" xml:space="preserve">
+    <value>译文</value>
+  </data>
+  <data name="CopyTranslation" xml:space="preserve">
+    <value>复制译文</value>
+  </data>
+  <data name="CloseTranslation" xml:space="preserve">
+    <value>关闭译文</value>
+  </data>
+  <data name="TranslationFailed" xml:space="preserve">
+    <value>翻译失败，请重试。</value>
+  </data>
+  <data name="TranslationError" xml:space="preserve">
+    <value>翻译失败，请重试。</value>
+  </data>
+  <data name="TranslateTargetLanguage" xml:space="preserve">
+    <value>Google 翻译目标语言</value>
+  </data>
+  <data name="TrayHelpAbout" xml:space="preserve">
+    <value>帮助与关于</value>
+  </data>
+  <data name="TrayCheckUpdates" xml:space="preserve">
+    <value>检查更新</value>
+  </data>
+  <data name="AutostartElevationCancelled" xml:space="preserve">
+    <value>已取消 Windows 管理员授权。</value>
+  </data>
+  <data name="AcknowledgePlaintext" xml:space="preserve">
+    <value>我了解导入的普通剪贴记录将以明文保存。</value>
+  </data>
+  <data name="PlaintextConfirmationRequired" xml:space="preserve">
+    <value>请先确认明文存储，再导入。</value>
+  </data>
+  <data name="MqttSsl" xml:space="preserve">
+    <value>TLS 加密</value>
+  </data>
+  <data name="MqttDisabledStatus" xml:space="preserve">
+    <value>MQTT 未启用</value>
+  </data>
+  <data name="MqttConnectingStatus" xml:space="preserve">
+    <value>正在连接 MQTT…</value>
+  </data>
+  <data name="MqttConnectedStatus" xml:space="preserve">
+    <value>MQTT 已连接</value>
+  </data>
+  <data name="MqttReconnectingStatus" xml:space="preserve">
+    <value>MQTT 已断开，正在重连…</value>
+  </data>
+  <data name="SyncReady" xml:space="preserve">
+    <value>WebDAV 已就绪，可手动同步。</value>
+  </data>
+  <data name="SyncRunning" xml:space="preserve">
+    <value>正在通过 WebDAV 同步…</value>
+  </data>
+  <data name="SyncStatusComplete" xml:space="preserve">
+    <value>上次同步 · 已上传 {0} 条，已应用 {1} 条，无法读取 {2} 条</value>
+  </data>
+  <data name="SyncHttpError" xml:space="preserve">
+    <value>WebDAV 返回 HTTP {0}。</value>
+  </data>
+  <data name="SyncTimedOut" xml:space="preserve">
+    <value>WebDAV 同步超时。</value>
+  </data>
+  <data name="SyncDataError" xml:space="preserve">
+    <value>请检查 WebDAV 配置和加密密钥。</value>
+  </data>
+  <data name="SyncFailed" xml:space="preserve">
+    <value>WebDAV 同步失败，请检查连接。</value>
+  </data>
+  <data name="E2eFingerprint" xml:space="preserve">
+    <value>密钥指纹</value>
+  </data>
+  <data name="E2eUnavailable" xml:space="preserve">
+    <value>无有效密钥</value>
+  </data>
+  <data name="DisableE2e" xml:space="preserve">
+    <value>停用加密</value>
+  </data>
+  <data name="DisableE2eConfirm" xml:space="preserve">
+    <value>停用后续同步数据的端到端加密吗？</value>
+  </data>
+  <data name="OpenWebChat" xml:space="preserve">
+    <value>打开网页聊天</value>
+  </data>
+  <data name="JoinLan" xml:space="preserve">
+    <value>加入其他设备</value>
+  </data>
+  <data name="LeaveLan" xml:space="preserve">
+    <value>断开连接</value>
+  </data>
+  <data name="LanDeviceName" xml:space="preserve">
+    <value>设备名称</value>
+  </data>
+  <data name="LanInvalidPairing" xml:space="preserve">
+    <value>请输入有效的局域网配对链接。</value>
+  </data>
+  <data name="LanJoinFailed" xml:space="preserve">
+    <value>无法连接对方设备，请检查配对链接和网络。</value>
+  </data>
+  <data name="LanJoined" xml:space="preserve">
+    <value>已连接对方设备</value>
+  </data>
+  <data name="LanConnectionLost" xml:space="preserve">
+    <value>连接中断</value>
+  </data>
+  <data name="DownloadLanFile" xml:space="preserve">
+    <value>下载所选文件</value>
+  </data>
+  <data name="QuickPasteHint" xml:space="preserve">
+    <value>按住所选修饰键，再按 1–9 粘贴对应的置顶记录。</value>
+  </data>
+  <data name="GoogleDriveSync" xml:space="preserve">
+    <value>Google Drive 云同步（测试版）</value>
+  </data>
+  <data name="GoogleDriveEnabled" xml:space="preserve">
+    <value>启用 Google Drive 同步</value>
+  </data>
+  <data name="GoogleClientId" xml:space="preserve">
+    <value>Google OAuth 客户端 ID</value>
+  </data>
+  <data name="GoogleClientSecret" xml:space="preserve">
+    <value>Google OAuth 客户端密钥（可选）</value>
+  </data>
+  <data name="GoogleDriveHint" xml:space="preserve">
+    <value>同步使用上方的端到端加密密钥。请在各设备使用同一密钥、OAuth 客户端及 Google 账号。</value>
+  </data>
+  <data name="GoogleSignIn" xml:space="preserve">
+    <value>登录 Google 账号</value>
+  </data>
+  <data name="GoogleSignOut" xml:space="preserve">
+    <value>退出登录</value>
+  </data>
+  <data name="GoogleSignedInEmail" xml:space="preserve">
+    <value>已登录 {0}</value>
+  </data>
+  <data name="GoogleSignedOut" xml:space="preserve">
+    <value>未登录 Google 账号</value>
+  </data>
+  <data name="GoogleClientIdRequired" xml:space="preserve">
+    <value>请输入 Google 桌面应用的 OAuth 客户端 ID。</value>
+  </data>
+  <data name="GoogleSignInRequired" xml:space="preserve">
+    <value>请先登录 Google 账号再同步。</value>
+  </data>
+  <data name="GoogleAccessDenied" xml:space="preserve">
+    <value>Google 授权已拒绝。</value>
+  </data>
+  <data name="GoogleCallbackTimeout" xml:space="preserve">
+    <value>Google 登录已超时，请重新登录。</value>
+  </data>
+  <data name="GoogleRequestFailed" xml:space="preserve">
+    <value>Google 请求失败，请检查桌面 OAuth 凭据、Drive API 设置和网络连接。</value>
+  </data>
+  <data name="GoogleDriveKeyRequired" xml:space="preserve">
+    <value>请设置上方的端到端加密密钥。如果 Drive 已有同步数据，请使用原密钥。</value>
+  </data>
+  <data name="StartMenu" xml:space="preserve">
+    <value>开始菜单</value>
+  </data>
+  <data name="PauseModule" xml:space="preserve">
+    <value>暂停{0}</value>
+  </data>
+  <data name="AboutLicenses" xml:space="preserve">
+    <value>关于与许可证</value>
+  </data>
+  <data name="StartupRun" xml:space="preserve">
+    <value>注册表启动项</value>
+  </data>
+  <data name="StartupTask" xml:space="preserve">
+    <value>计划任务</value>
+  </data>
+  <data name="HostUpdates" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="HostUpdateRepository" xml:space="preserve">
+    <value>GitHub 仓库（所有者/仓库名）</value>
+  </data>
+  <data name="HostUpdatePrereleases" xml:space="preserve">
+    <value>包含预发布版本</value>
+  </data>
+  <data name="HostUpdateCheck" xml:space="preserve">
+    <value>检查更新</value>
+  </data>
+  <data name="HostUpdateOpen" xml:space="preserve">
+    <value>打开发行页面</value>
+  </data>
+  <data name="HostUpdateChecking" xml:space="preserve">
+    <value>正在检查更新…</value>
+  </data>
+  <data name="HostUpdateAvailable" xml:space="preserve">
+    <value>有新版本可用。</value>
+  </data>
+  <data name="HostUpdateUpToDate" xml:space="preserve">
+    <value>当前已是最新版本。</value>
+  </data>
+  <data name="HostUpdateNoRelease" xml:space="preserve">
+    <value>未找到匹配的发行版本。</value>
+  </data>
+  <data name="HostUpdateUnconfigured" xml:space="preserve">
+    <value>请输入发行仓库以检查更新。</value>
+  </data>
+  <data name="HostUpdateFailed" xml:space="preserve">
+    <value>无法检查或打开更新。</value>
+  </data>
+  <data name="HostUpdateRepositoryInvalid" xml:space="preserve">
+    <value>请输入有效的 GitHub 所有者/仓库名。</value>
+  </data>
+  <data name="Screenshot" xml:space="preserve">
+    <value>截图</value>
+  </data>
+  <data name="ScreenshotRegion" xml:space="preserve">
+    <value>区域截图</value>
+  </data>
+  <data name="ScreenshotMonitor" xml:space="preserve">
+    <value>截取当前显示器</value>
+  </data>
+  <data name="ScreenshotDelayed" xml:space="preserve">
+    <value>延时截图</value>
+  </data>
+  <data name="ScreenshotScroll" xml:space="preserve">
+    <value>滚动截图</value>
+  </data>
+  <data name="ScreenshotPending" xml:space="preserve">
+    <value>截图工具正在开发中。</value>
+  </data>
+  <data name="ScreenshotHotkeyBusy" xml:space="preserve">
+    <value>所选快捷键已被占用。</value>
+  </data>
+  <data name="ScreenshotDelaySeconds" xml:space="preserve">
+    <value>截图延时（秒）</value>
+  </data>
+  <data name="StartMenu_AccountSettings" xml:space="preserve">
+    <value>账户设置</value>
+  </data>
+  <data name="StartMenu_AddToCurrentContents" xml:space="preserve">
+    <value>添加到当前内容</value>
+  </data>
+  <data name="StartMenu_Apply" xml:space="preserve">
+    <value>应用</value>
+  </data>
+  <data name="StartMenu_Arguments" xml:space="preserve">
+    <value>启动参数</value>
+  </data>
+  <data name="StartMenu_AutoLegacyGroups" xml:space="preserve">
+    <value>自动（兼容旧组）</value>
+  </data>
+  <data name="StartMenu_Available" xml:space="preserve">
+    <value>可添加</value>
+  </data>
+  <data name="StartMenu_BackgroundAndColors" xml:space="preserve">
+    <value>背景与颜色</value>
+  </data>
+  <data name="StartMenu_BackgroundColor" xml:space="preserve">
+    <value>背景颜色</value>
+  </data>
+  <data name="StartMenu_BackgroundImage" xml:space="preserve">
+    <value>背景图片</value>
+  </data>
+  <data name="StartMenu_BackgroundScale" xml:space="preserve">
+    <value>背景缩放</value>
+  </data>
+  <data name="StartMenu_BackingUp" xml:space="preserve">
+    <value>正在创建备份…</value>
+  </data>
+  <data name="StartMenu_BackupApps" xml:space="preserve">
+    <value>自定义应用</value>
+  </data>
+  <data name="StartMenu_BackupFailed" xml:space="preserve">
+    <value>无法创建备份。</value>
+  </data>
+  <data name="StartMenu_BackupFilter" xml:space="preserve">
+    <value>TileStart 备份 (*.tilestartbackup)|*.tilestartbackup</value>
+  </data>
+  <data name="StartMenu_BackupFormatVersion0IsUnsupported" xml:space="preserve">
+    <value>不支持的备份格式版本：{0}。</value>
+  </data>
+  <data name="StartMenu_BackupIcons" xml:space="preserve">
+    <value>受管图标</value>
+  </data>
+  <data name="StartMenu_BackupLayout" xml:space="preserve">
+    <value>磁贴布局</value>
+  </data>
+  <data name="StartMenu_BackupPreferences" xml:space="preserve">
+    <value>窗口、导航与外观偏好</value>
+  </data>
+  <data name="StartMenu_BackupSelected" xml:space="preserve">
+    <value>备份所选内容</value>
+  </data>
+  <data name="StartMenu_BackupShortcuts" xml:space="preserve">
+    <value>任务栏辅助快捷方式</value>
+  </data>
+  <data name="StartMenu_BackupSucceeded" xml:space="preserve">
+    <value>备份已保存。</value>
+  </data>
+  <data name="StartMenu_BackupTitle" xml:space="preserve">
+    <value>备份与恢复</value>
+  </data>
+  <data name="StartMenu_BackupVisibility" xml:space="preserve">
+    <value>应用可见性</value>
+  </data>
+  <data name="StartMenu_BackupVisuals" xml:space="preserve">
+    <value>外部图标与背景</value>
+  </data>
+  <data name="StartMenu_BottomCenter" xml:space="preserve">
+    <value>居下</value>
+  </data>
+  <data name="StartMenu_BottomLeft" xml:space="preserve">
+    <value>左下</value>
+  </data>
+  <data name="StartMenu_BottomLeftDefault" xml:space="preserve">
+    <value>左下（默认）</value>
+  </data>
+  <data name="StartMenu_BottomRight" xml:space="preserve">
+    <value>右下</value>
+  </data>
+  <data name="StartMenu_Browse" xml:space="preserve">
+    <value>浏览…</value>
+  </data>
+  <data name="StartMenu_Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="StartMenu_Center" xml:space="preserve">
+    <value>居中</value>
+  </data>
+  <data name="StartMenu_ChangeAccountSettings" xml:space="preserve">
+    <value>更改账户设置</value>
+  </data>
+  <data name="StartMenu_CheckTheTargetArgumentsAndWorkingDirectory" xml:space="preserve">
+    <value>请检查目标、参数和工作目录。</value>
+  </data>
+  <data name="StartMenu_Choose" xml:space="preserve">
+    <value>选择…</value>
+  </data>
+  <data name="StartMenu_ChooseAColor" xml:space="preserve">
+    <value>选择颜色</value>
+  </data>
+  <data name="StartMenu_ChooseAWorkingDirectory" xml:space="preserve">
+    <value>选择工作目录</value>
+  </data>
+  <data name="StartMenu_ChooseLocalFile" xml:space="preserve">
+    <value>选择本地…</value>
+  </data>
+  <data name="StartMenu_Clear" xml:space="preserve">
+    <value>清除</value>
+  </data>
+  <data name="StartMenu_ClearAll" xml:space="preserve">
+    <value>清空</value>
+  </data>
+  <data name="StartMenu_Close" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="StartMenu_Collapse" xml:space="preserve">
+    <value>折叠</value>
+  </data>
+  <data name="StartMenu_Collapse2" xml:space="preserve">
+    <value>收起</value>
+  </data>
+  <data name="StartMenu_Continue" xml:space="preserve">
+    <value>继续</value>
+  </data>
+  <data name="StartMenu_CouldNotApplyTheGroupLayout" xml:space="preserve">
+    <value>无法应用组布局</value>
+  </data>
+  <data name="StartMenu_CouldNotCreateFolder" xml:space="preserve">
+    <value>无法新建文件夹</value>
+  </data>
+  <data name="StartMenu_CouldNotOpenGroupSettings" xml:space="preserve">
+    <value>无法打开组设置</value>
+  </data>
+  <data name="StartMenu_CouldNotPinToTaskbar" xml:space="preserve">
+    <value>无法固定到任务栏</value>
+  </data>
+  <data name="StartMenu_CouldNotSaveTheTileLayout" xml:space="preserve">
+    <value>无法保存磁贴布局。</value>
+  </data>
+  <data name="StartMenu_CouldNotSaveTile" xml:space="preserve">
+    <value>无法保存磁贴</value>
+  </data>
+  <data name="StartMenu_CouldNotTestLaunch" xml:space="preserve">
+    <value>无法测试启动</value>
+  </data>
+  <data name="StartMenu_CreateBackup" xml:space="preserve">
+    <value>创建备份</value>
+  </data>
+  <data name="StartMenu_CurrentContents" xml:space="preserve">
+    <value>当前内容</value>
+  </data>
+  <data name="StartMenu_CurrentIcon" xml:space="preserve">
+    <value>当前图标</value>
+  </data>
+  <data name="StartMenu_CustomBackup" xml:space="preserve">
+    <value>选择备份或恢复内容</value>
+  </data>
+  <data name="StartMenu_CustomGroup" xml:space="preserve">
+    <value>自定义组</value>
+  </data>
+  <data name="StartMenu_DefaultAppIcon" xml:space="preserve">
+    <value>应用默认图标</value>
+  </data>
+  <data name="StartMenu_DeleteGroup" xml:space="preserve">
+    <value>删除组</value>
+  </data>
+  <data name="StartMenu_DeletingThisGroupUnpinsEveryTileInItContinue" xml:space="preserve">
+    <value>删除该组会同时取消固定其中的全部磁贴。是否继续？</value>
+  </data>
+  <data name="StartMenu_DetailsWereWrittenToTheDiagnosticTrace" xml:space="preserve">
+    <value>错误已写入 TileStart 日志。</value>
+  </data>
+  <data name="StartMenu_DissolveFolder" xml:space="preserve">
+    <value>解散文件夹</value>
+  </data>
+  <data name="StartMenu_Documents" xml:space="preserve">
+    <value>文档</value>
+  </data>
+  <data name="StartMenu_DownloadAndPreview" xml:space="preserve">
+    <value>下载并预览</value>
+  </data>
+  <data name="StartMenu_DownloadingIcon" xml:space="preserve">
+    <value>正在下载图标…</value>
+  </data>
+  <data name="StartMenu_Downloads" xml:space="preserve">
+    <value>下载</value>
+  </data>
+  <data name="StartMenu_DragToResizeTheAppList" xml:space="preserve">
+    <value>拖动以调整应用列表宽度</value>
+  </data>
+  <data name="StartMenu_EnableTakeover" xml:space="preserve">
+    <value>接管 Windows 开始菜单</value>
+  </data>
+  <data name="StartMenu_EnterACommandOrExecutable" xml:space="preserve">
+    <value>命令或可执行文件不能为空。</value>
+  </data>
+  <data name="StartMenu_EnterALaunchTargetFirst" xml:space="preserve">
+    <value>请先填写启动目标。</value>
+  </data>
+  <data name="StartMenu_EnterARRGGBBOrAARRGGBBHexValueOrAWPFColorName" xml:space="preserve">
+    <value>颜色必须是 #RRGGBB、#AARRGGBB 或 WPF 颜色名称。</value>
+  </data>
+  <data name="StartMenu_EnterATileName" xml:space="preserve">
+    <value>磁贴名称不能为空。</value>
+  </data>
+  <data name="StartMenu_EnterAValidHTTPOrHTTPSImageURL" xml:space="preserve">
+    <value>请输入有效的 HTTP 或 HTTPS 图片地址。</value>
+  </data>
+  <data name="StartMenu_EnterSVGCode" xml:space="preserve">
+    <value>SVG 代码不能为空。</value>
+  </data>
+  <data name="StartMenu_Expand" xml:space="preserve">
+    <value>展开</value>
+  </data>
+  <data name="StartMenu_FileExplorer" xml:space="preserve">
+    <value>文件资源管理器</value>
+  </data>
+  <data name="StartMenu_Folder" xml:space="preserve">
+    <value>文件夹</value>
+  </data>
+  <data name="StartMenu_FolderContents" xml:space="preserve">
+    <value>文件夹内容…</value>
+  </data>
+  <data name="StartMenu_FolderContents2" xml:space="preserve">
+    <value>文件夹内容</value>
+  </data>
+  <data name="StartMenu_FolderDetails" xml:space="preserve">
+    <value>文件夹信息</value>
+  </data>
+  <data name="StartMenu_FolderSettings" xml:space="preserve">
+    <value>文件夹设置…</value>
+  </data>
+  <data name="StartMenu_FolderSettings2" xml:space="preserve">
+    <value>文件夹设置</value>
+  </data>
+  <data name="StartMenu_GetAnIconFromTheWeb" xml:space="preserve">
+    <value>从网络获取图标</value>
+  </data>
+  <data name="StartMenu_GroupProperties" xml:space="preserve">
+    <value>组属性</value>
+  </data>
+  <data name="StartMenu_GroupSettings" xml:space="preserve">
+    <value>TileStart 组设置…</value>
+  </data>
+  <data name="StartMenu_GroupSettings2" xml:space="preserve">
+    <value>组设置</value>
+  </data>
+  <data name="StartMenu_Height" xml:space="preserve">
+    <value>高度</value>
+  </data>
+  <data name="StartMenu_Hexadecimal" xml:space="preserve">
+    <value>十六进制</value>
+  </data>
+  <data name="StartMenu_Icon" xml:space="preserve">
+    <value>图标</value>
+  </data>
+  <data name="StartMenu_IconPosition" xml:space="preserve">
+    <value>图标位置</value>
+  </data>
+  <data name="StartMenu_IconSize" xml:space="preserve">
+    <value>图标大小</value>
+  </data>
+  <data name="StartMenu_IconSources" xml:space="preserve">
+    <value>图标来源|*.ico;*.exe;*.dll;*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.svg|所有文件|*.*</value>
+  </data>
+  <data name="StartMenu_ImageURL" xml:space="preserve">
+    <value>图片地址</value>
+  </data>
+  <data name="StartMenu_Images" xml:space="preserve">
+    <value>图片|*.png;*.jpg;*.jpeg;*.bmp;*.gif|所有文件|*.*</value>
+  </data>
+  <data name="StartMenu_ImportFailed" xml:space="preserve">
+    <value>无法导入开始菜单固定项。</value>
+  </data>
+  <data name="StartMenu_ImportPins" xml:space="preserve">
+    <value>导入 Windows 11 开始菜单固定项</value>
+  </data>
+  <data name="StartMenu_ImportResult" xml:space="preserve">
+    <value>已添加 {0} 项，已有 {1} 项，不可用 {2} 项。</value>
+  </data>
+  <data name="StartMenu_Importing" xml:space="preserve">
+    <value>正在导入开始菜单固定项…</value>
+  </data>
+  <data name="StartMenu_Large" xml:space="preserve">
+    <value>大</value>
+  </data>
+  <data name="StartMenu_Large44" xml:space="preserve">
+    <value>大（4×4）</value>
+  </data>
+  <data name="StartMenu_LaunchFailed" xml:space="preserve">
+    <value>启动失败</value>
+  </data>
+  <data name="StartMenu_LaunchOptions" xml:space="preserve">
+    <value>启动选项</value>
+  </data>
+  <data name="StartMenu_LaunchTarget" xml:space="preserve">
+    <value>启动目标</value>
+  </data>
+  <data name="StartMenu_LaunchableItems" xml:space="preserve">
+    <value>可启动项目|*.exe;*.lnk;*.appref-ms;*.bat;*.cmd;*.ps1;*.url|所有文件|*.*</value>
+  </data>
+  <data name="StartMenu_Layout" xml:space="preserve">
+    <value>布局</value>
+  </data>
+  <data name="StartMenu_LayoutPreview" xml:space="preserve">
+    <value>布局预览</value>
+  </data>
+  <data name="StartMenu_LivePreview" xml:space="preserve">
+    <value>实时预览</value>
+  </data>
+  <data name="StartMenu_Local0" xml:space="preserve">
+    <value>本地 · {0}</value>
+  </data>
+  <data name="StartMenu_Lock" xml:space="preserve">
+    <value>锁定</value>
+  </data>
+  <data name="StartMenu_Medium" xml:space="preserve">
+    <value>中</value>
+  </data>
+  <data name="StartMenu_Medium144144DIP" xml:space="preserve">
+    <value>中 · 144 × 144 DIP</value>
+  </data>
+  <data name="StartMenu_Medium22" xml:space="preserve">
+    <value>中（2×2）</value>
+  </data>
+  <data name="StartMenu_MissingBackupAsset0" xml:space="preserve">
+    <value>备份资源缺失：{0}</value>
+  </data>
+  <data name="StartMenu_More" xml:space="preserve">
+    <value>更多</value>
+  </data>
+  <data name="StartMenu_MoveDown" xml:space="preserve">
+    <value>下移</value>
+  </data>
+  <data name="StartMenu_MoveUp" xml:space="preserve">
+    <value>上移</value>
+  </data>
+  <data name="StartMenu_Music" xml:space="preserve">
+    <value>音乐</value>
+  </data>
+  <data name="StartMenu_Name" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="StartMenu_NameGroup" xml:space="preserve">
+    <value>命名组</value>
+  </data>
+  <data name="StartMenu_Network" xml:space="preserve">
+    <value>网络</value>
+  </data>
+  <data name="StartMenu_NewCustomTile" xml:space="preserve">
+    <value>新建自定义磁贴…</value>
+  </data>
+  <data name="StartMenu_NewFolder" xml:space="preserve">
+    <value>新建文件夹…</value>
+  </data>
+  <data name="StartMenu_NewTile" xml:space="preserve">
+    <value>新磁贴</value>
+  </data>
+  <data name="StartMenu_NoMatchingComponents" xml:space="preserve">
+    <value>备份不包含所选内容。</value>
+  </data>
+  <data name="StartMenu_OK" xml:space="preserve">
+    <value>确定</value>
+  </data>
+  <data name="StartMenu_Online0" xml:space="preserve">
+    <value>网络 · {0}</value>
+  </data>
+  <data name="StartMenu_OnlineIcon" xml:space="preserve">
+    <value>网络图标</value>
+  </data>
+  <data name="StartMenu_OnlineIcon2" xml:space="preserve">
+    <value>网络图标…</value>
+  </data>
+  <data name="StartMenu_OpenFileLocation" xml:space="preserve">
+    <value>打开文件所在的位置</value>
+  </data>
+  <data name="StartMenu_PNGJPEGBMPGIFICOAndSVGUpTo5MB" xml:space="preserve">
+    <value>支持 PNG、JPEG、BMP、GIF、ICO 和 SVG，最大 5 MB。</value>
+  </data>
+  <data name="StartMenu_PauseAction" xml:space="preserve">
+    <value>暂停接管</value>
+  </data>
+  <data name="StartMenu_Pictures" xml:space="preserve">
+    <value>图片</value>
+  </data>
+  <data name="StartMenu_PinToStartTiles" xml:space="preserve">
+    <value>固定到 TileStart 磁贴区</value>
+  </data>
+  <data name="StartMenu_PinToTaskbar" xml:space="preserve">
+    <value>固定到任务栏</value>
+  </data>
+  <data name="StartMenu_PinnedTilesRetainTheirLaunchTargetYouCanEditTheTargetOfACustomTil" xml:space="preserve">
+    <value>固定来源的启动目标为只读；新建命令磁贴可以直接修改。</value>
+  </data>
+  <data name="StartMenu_Power" xml:space="preserve">
+    <value>电源</value>
+  </data>
+  <data name="StartMenu_PowerWindowsUpdateRequiresARestart" xml:space="preserve">
+    <value>电源（Windows 更新需要重启）</value>
+  </data>
+  <data name="StartMenu_PresetColors" xml:space="preserve">
+    <value>常用颜色</value>
+  </data>
+  <data name="StartMenu_Preview" xml:space="preserve">
+    <value>预览</value>
+  </data>
+  <data name="StartMenu_ReadingWindowsStartPinsTimedOut" xml:space="preserve">
+    <value>读取 Windows 固定项超时。</value>
+  </data>
+  <data name="StartMenu_RecentlyAdded" xml:space="preserve">
+    <value>最近添加</value>
+  </data>
+  <data name="StartMenu_RemoveFromCurrentContents" xml:space="preserve">
+    <value>从当前内容移除</value>
+  </data>
+  <data name="StartMenu_RemoveFromTheAppList" xml:space="preserve">
+    <value>从应用列表取消固定</value>
+  </data>
+  <data name="StartMenu_ResetAppearance" xml:space="preserve">
+    <value>恢复默认外观</value>
+  </data>
+  <data name="StartMenu_Resize" xml:space="preserve">
+    <value>调整大小</value>
+  </data>
+  <data name="StartMenu_ResizeAppList" xml:space="preserve">
+    <value>调整应用列表宽度</value>
+  </data>
+  <data name="StartMenu_Restart" xml:space="preserve">
+    <value>重启</value>
+  </data>
+  <data name="StartMenu_Restore" xml:space="preserve">
+    <value>恢复</value>
+  </data>
+  <data name="StartMenu_RestoreBackup" xml:space="preserve">
+    <value>从备份恢复</value>
+  </data>
+  <data name="StartMenu_RestoreFailed" xml:space="preserve">
+    <value>无法恢复备份。</value>
+  </data>
+  <data name="StartMenu_RestorePrompt" xml:space="preserve">
+    <value>要从 {0:g} 创建的备份中恢复所选内容吗？当前配置将先备份。</value>
+  </data>
+  <data name="StartMenu_RestoreSelected" xml:space="preserve">
+    <value>恢复所选内容</value>
+  </data>
+  <data name="StartMenu_RestoreSucceeded" xml:space="preserve">
+    <value>开始菜单已恢复。</value>
+  </data>
+  <data name="StartMenu_Restoring" xml:space="preserve">
+    <value>正在恢复备份…</value>
+  </data>
+  <data name="StartMenu_Resume" xml:space="preserve">
+    <value>恢复接管</value>
+  </data>
+  <data name="StartMenu_RoundedCorners" xml:space="preserve">
+    <value>Windows 11（4 DIP 圆角）</value>
+  </data>
+  <data name="StartMenu_RunAsAdministrator" xml:space="preserve">
+    <value>以管理员身份运行</value>
+  </data>
+  <data name="StartMenu_SVGCannotContainScriptsOrEmbeddedWebContent" xml:space="preserve">
+    <value>SVG 不能包含脚本或嵌入式网页内容。</value>
+  </data>
+  <data name="StartMenu_SVGCannotReferenceExternalResources" xml:space="preserve">
+    <value>SVG 不能包含外部资源引用。</value>
+  </data>
+  <data name="StartMenu_SVGCode" xml:space="preserve">
+    <value>SVG 代码</value>
+  </data>
+  <data name="StartMenu_SVGCodeMustBe512KBOrSmaller" xml:space="preserve">
+    <value>SVG 代码不能超过 512 KB。</value>
+  </data>
+  <data name="StartMenu_SVGIcon" xml:space="preserve">
+    <value>SVG 图标</value>
+  </data>
+  <data name="StartMenu_SVGSourceIcon" xml:space="preserve">
+    <value>SVG 源码图标</value>
+  </data>
+  <data name="StartMenu_SaveAndClose" xml:space="preserve">
+    <value>保存并关闭</value>
+  </data>
+  <data name="StartMenu_SaveChanges" xml:space="preserve">
+    <value>保存更改</value>
+  </data>
+  <data name="StartMenu_SearchAppsAndTiles" xml:space="preserve">
+    <value>搜索应用和磁贴</value>
+  </data>
+  <data name="StartMenu_SelectAtLeastOneComponentToBackUp" xml:space="preserve">
+    <value>请至少选择一项备份内容。</value>
+  </data>
+  <data name="StartMenu_SelectAtLeastOneComponentToRestore" xml:space="preserve">
+    <value>请至少选择一项恢复内容。</value>
+  </data>
+  <data name="StartMenu_SelectComponents" xml:space="preserve">
+    <value>请至少选择一项内容。</value>
+  </data>
+  <data name="StartMenu_Settings" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="StartMenu_ShowTitle" xml:space="preserve">
+    <value>显示标题</value>
+  </data>
+  <data name="StartMenu_ShutDown" xml:space="preserve">
+    <value>关机</value>
+  </data>
+  <data name="StartMenu_SignOut" xml:space="preserve">
+    <value>注销</value>
+  </data>
+  <data name="StartMenu_Sleep" xml:space="preserve">
+    <value>睡眠</value>
+  </data>
+  <data name="StartMenu_Small" xml:space="preserve">
+    <value>小</value>
+  </data>
+  <data name="StartMenu_Small11" xml:space="preserve">
+    <value>小（1×1）</value>
+  </data>
+  <data name="StartMenu_SquareCorners" xml:space="preserve">
+    <value>Windows 10（直角）</value>
+  </data>
+  <data name="StartMenu_Start" xml:space="preserve">
+    <value>开始</value>
+  </data>
+  <data name="StartMenu_StartMenuSettings" xml:space="preserve">
+    <value>TileStart 设置…</value>
+  </data>
+  <data name="StartMenu_SystemStart" xml:space="preserve">
+    <value>打开系统开始菜单</value>
+  </data>
+  <data name="StartMenu_TakeoverDescription" xml:space="preserve">
+    <value>点击开始按钮或单独按下 Win 键时打开此菜单。</value>
+  </data>
+  <data name="StartMenu_TestLaunch" xml:space="preserve">
+    <value>测试启动</value>
+  </data>
+  <data name="StartMenu_TestTile" xml:space="preserve">
+    <value>测试磁贴</value>
+  </data>
+  <data name="StartMenu_TextColor" xml:space="preserve">
+    <value>文字颜色</value>
+  </data>
+  <data name="StartMenu_TheBackgroundImageDoesNotExist" xml:space="preserve">
+    <value>背景图片不存在。</value>
+  </data>
+  <data name="StartMenu_TheBackupContainsAnInvalidTileLayout" xml:space="preserve">
+    <value>备份中的磁贴布局无效。</value>
+  </data>
+  <data name="StartMenu_TheBackupContainsAnUnsafeFilePath" xml:space="preserve">
+    <value>备份包含不安全的文件路径。</value>
+  </data>
+  <data name="StartMenu_TheBackupDoesNotContainTheSelectedComponents" xml:space="preserve">
+    <value>备份中不包含所选内容。</value>
+  </data>
+  <data name="StartMenu_TheBackupExceedsTheFileCountOrSizeLimit" xml:space="preserve">
+    <value>备份文件过大或包含过多文件。</value>
+  </data>
+  <data name="StartMenu_TheBackupManifestIsInvalid" xml:space="preserve">
+    <value>备份清单无效。</value>
+  </data>
+  <data name="StartMenu_TheCurrentTileLayoutCouldNotBeReadTheBackupWasCancelled" xml:space="preserve">
+    <value>当前磁贴布局无法读取，备份已取消。</value>
+  </data>
+  <data name="StartMenu_TheDownloadIsNotASupportedImageOrSVG" xml:space="preserve">
+    <value>下载内容不是受支持的图片或 SVG。</value>
+  </data>
+  <data name="StartMenu_TheIconCannotBePreviewed" xml:space="preserve">
+    <value>图标无法预览。</value>
+  </data>
+  <data name="StartMenu_TheIconIsCachedAndReadyToUse" xml:space="preserve">
+    <value>图标已缓存，可以使用。</value>
+  </data>
+  <data name="StartMenu_TheIconSourceDoesNotExist" xml:space="preserve">
+    <value>图标来源不存在。</value>
+  </data>
+  <data name="StartMenu_TheImageMustBe5MBOrSmaller" xml:space="preserve">
+    <value>图片不能超过 5 MB。</value>
+  </data>
+  <data name="StartMenu_ThePreviewUsesTheSameDimensionsColorsAndIconPositioningAsTheStart" xml:space="preserve">
+    <value>预览使用与开始菜单一致的尺寸、颜色和图标布局参数。</value>
+  </data>
+  <data name="StartMenu_TheRootElementMustBeSVG" xml:space="preserve">
+    <value>代码根元素必须是 SVG。</value>
+  </data>
+  <data name="StartMenu_TheSVGCouldNotBeRenderedCheckTheSource" xml:space="preserve">
+    <value>SVG 无法渲染，请检查代码内容。</value>
+  </data>
+  <data name="StartMenu_TheSVGIsValidAndReadyToUse" xml:space="preserve">
+    <value>SVG 有效，可以使用。</value>
+  </data>
+  <data name="StartMenu_TheSelectedTilesDoNotFitInA01GroupIncreaseItsSizeOrRemoveTiles" xml:space="preserve">
+    <value>所选磁贴无法放入 {0}×{1} 的组，请增大尺寸或减少磁贴。</value>
+  </data>
+  <data name="StartMenu_TheTilesDidNotFitThePreviousLayoutWasRestored" xml:space="preserve">
+    <value>组内容无法放入所选尺寸，原布局已恢复。</value>
+  </data>
+  <data name="StartMenu_TheWindowsStartLayoutHasNoPinnedList" xml:space="preserve">
+    <value>Windows 返回的开始菜单布局没有固定列表。</value>
+  </data>
+  <data name="StartMenu_TheWorkingDirectoryDoesNotExist" xml:space="preserve">
+    <value>工作目录不存在。</value>
+  </data>
+  <data name="StartMenu_ThereIsNoRoomForANewFolderInTheCurrentLayout" xml:space="preserve">
+    <value>当前布局没有可容纳新文件夹的空间。</value>
+  </data>
+  <data name="StartMenu_ThisFileIsNotAValidTileStartBackup" xml:space="preserve">
+    <value>这不是有效的 TileStart 备份。</value>
+  </data>
+  <data name="StartMenu_TileCorners" xml:space="preserve">
+    <value>磁贴圆角</value>
+  </data>
+  <data name="StartMenu_TileDetails" xml:space="preserve">
+    <value>磁贴信息</value>
+  </data>
+  <data name="StartMenu_TileName" xml:space="preserve">
+    <value>磁贴名称</value>
+  </data>
+  <data name="StartMenu_TileSettings" xml:space="preserve">
+    <value>磁贴设置</value>
+  </data>
+  <data name="StartMenu_TileSize" xml:space="preserve">
+    <value>磁贴尺寸</value>
+  </data>
+  <data name="StartMenu_Title" xml:space="preserve">
+    <value>开始菜单</value>
+  </data>
+  <data name="StartMenu_Title2" xml:space="preserve">
+    <value>标题</value>
+  </data>
+  <data name="StartMenu_TitlePosition" xml:space="preserve">
+    <value>标题位置</value>
+  </data>
+  <data name="StartMenu_Toggle" xml:space="preserve">
+    <value>打开或关闭开始菜单</value>
+  </data>
+  <data name="StartMenu_TopCenter" xml:space="preserve">
+    <value>居上</value>
+  </data>
+  <data name="StartMenu_TopLeft" xml:space="preserve">
+    <value>左上</value>
+  </data>
+  <data name="StartMenu_TopRight" xml:space="preserve">
+    <value>右上</value>
+  </data>
+  <data name="StartMenu_Uninstall" xml:space="preserve">
+    <value>卸载</value>
+  </data>
+  <data name="StartMenu_Unpin" xml:space="preserve">
+    <value>取消固定</value>
+  </data>
+  <data name="StartMenu_UnpinFromStartTiles" xml:space="preserve">
+    <value>从 TileStart 磁贴区取消固定</value>
+  </data>
+  <data name="StartMenu_UnpinGroupFromStart" xml:space="preserve">
+    <value>从“开始”屏幕取消固定组</value>
+  </data>
+  <data name="StartMenu_UpdateAndRestart" xml:space="preserve">
+    <value>更新并重启</value>
+  </data>
+  <data name="StartMenu_UpdateAndShutDown" xml:space="preserve">
+    <value>更新并关机</value>
+  </data>
+  <data name="StartMenu_Use" xml:space="preserve">
+    <value>使用</value>
+  </data>
+  <data name="StartMenu_UseASingleSVGRootElementScriptsDOCTYPEAndExternalResourcesAreUnsu" xml:space="preserve">
+    <value>仅允许单个 SVG 根元素，不允许脚本、DOCTYPE 或外部资源。</value>
+  </data>
+  <data name="StartMenu_UseDefault" xml:space="preserve">
+    <value>使用默认</value>
+  </data>
+  <data name="StartMenu_UseTheFolderTileSMenuToUnpinOrDissolveIt" xml:space="preserve">
+    <value>文件夹请通过磁贴右键菜单取消固定或解散</value>
+  </data>
+  <data name="StartMenu_User" xml:space="preserve">
+    <value>用户</value>
+  </data>
+  <data name="StartMenu_ValidateAndPreview" xml:space="preserve">
+    <value>验证并预览</value>
+  </data>
+  <data name="StartMenu_Value0Auto10DIPWide" xml:space="preserve">
+    <value>{0}×自动 · {1:0} DIP 宽</value>
+  </data>
+  <data name="StartMenu_Value0Items" xml:space="preserve">
+    <value>{0} 项</value>
+  </data>
+  <data name="StartMenu_Value1Column" xml:space="preserve">
+    <value>1 列</value>
+  </data>
+  <data name="StartMenu_Value1Row" xml:space="preserve">
+    <value>1 行</value>
+  </data>
+  <data name="StartMenu_Value2Columns" xml:space="preserve">
+    <value>2 列</value>
+  </data>
+  <data name="StartMenu_Value2Rows" xml:space="preserve">
+    <value>2 行</value>
+  </data>
+  <data name="StartMenu_Value3Columns" xml:space="preserve">
+    <value>3 列</value>
+  </data>
+  <data name="StartMenu_Value3Rows" xml:space="preserve">
+    <value>3 行</value>
+  </data>
+  <data name="StartMenu_Value4ColumnsDefault" xml:space="preserve">
+    <value>4 列（原版宽度）</value>
+  </data>
+  <data name="StartMenu_Value4Rows" xml:space="preserve">
+    <value>4 行</value>
+  </data>
+  <data name="StartMenu_Value5Columns" xml:space="preserve">
+    <value>5 列</value>
+  </data>
+  <data name="StartMenu_Value5Rows" xml:space="preserve">
+    <value>5 行</value>
+  </data>
+  <data name="StartMenu_Value6Columns" xml:space="preserve">
+    <value>6 列</value>
+  </data>
+  <data name="StartMenu_Value6Rows" xml:space="preserve">
+    <value>6 行</value>
+  </data>
+  <data name="StartMenu_Value7Columns" xml:space="preserve">
+    <value>7 列</value>
+  </data>
+  <data name="StartMenu_Value7Rows" xml:space="preserve">
+    <value>7 行</value>
+  </data>
+  <data name="StartMenu_Value8Columns" xml:space="preserve">
+    <value>8 列</value>
+  </data>
+  <data name="StartMenu_Value8Rows" xml:space="preserve">
+    <value>8 行</value>
+  </data>
+  <data name="StartMenu_Videos" xml:space="preserve">
+    <value>视频</value>
+  </data>
+  <data name="StartMenu_Wide" xml:space="preserve">
+    <value>宽</value>
+  </data>
+  <data name="StartMenu_Wide42" xml:space="preserve">
+    <value>宽（4×2）</value>
+  </data>
+  <data name="StartMenu_Width" xml:space="preserve">
+    <value>宽度</value>
+  </data>
+  <data name="StartMenu_Windows11Pins" xml:space="preserve">
+    <value>Windows 11 固定项</value>
+  </data>
+  <data name="StartMenu_WindowsCouldNotExportStartPinsForThisAccount" xml:space="preserve">
+    <value>Windows 无法导出当前账户的固定项。</value>
+  </data>
+  <data name="StartMenu_WindowsCouldNotStartExportingStartPins" xml:space="preserve">
+    <value>无法启动 Windows 固定项导出。</value>
+  </data>
+  <data name="StartMenu_WindowsDidNotAllowThePinOrTheAppIsAlreadyPinned" xml:space="preserve">
+    <value>Windows 没有允许固定该应用，或该应用已经固定到任务栏。</value>
+  </data>
+  <data name="StartMenu_WindowsUpdate" xml:space="preserve">
+    <value>Windows 更新</value>
+  </data>
+  <data name="StartMenu_WorkingDirectory" xml:space="preserve">
+    <value>工作目录</value>
+  </data>
+  <data name="EmojiFavorites" xml:space="preserve">
+    <value>收藏图片</value>
+  </data>
+  <data name="ImportEmojiImages" xml:space="preserve">
+    <value>添加图片…</value>
+  </data>
+  <data name="RemoveEmojiImage" xml:space="preserve">
+    <value>移除图片</value>
+  </data>
+  <data name="ArchiveFileName" xml:space="preserve">
+    <value>归档文件名</value>
+  </data>
+  <data name="TransferPasswordLength" xml:space="preserve">
+    <value>密码长度须为 12 到 1024 个 UTF-8 字节。</value>
+  </data>
+  <data name="ScreenshotWindow" xml:space="preserve">
+    <value>捕获焦点窗口</value>
+  </data>
+  <data name="ScreenshotSnapElements" xml:space="preserve">
+    <value>吸附到界面元素</value>
+  </data>
+  <data name="ScreenshotMagnifier" xml:space="preserve">
+    <value>显示放大镜</value>
+  </data>
+  <data name="ScreenshotCopy" xml:space="preserve">
+    <value>复制图像到剪贴板</value>
+  </data>
+  <data name="ScreenshotSaveFolder" xml:space="preserve">
+    <value>保存文件夹（可选）</value>
+  </data>
+  <data name="Yanzi" xml:space="preserve"><value>燕子</value></data>
+  <data name="YanziPanel" xml:space="preserve"><value>燕子快捷面板</value></data>
+  <data name="YanziRadial" xml:space="preserve"><value>燕子轮盘</value></data>
+  <data name="YanziExtensions" xml:space="preserve"><value>燕子扩展</value></data>
+  <data name="YanziSettings" xml:space="preserve"><value>燕子设置</value></data>
+  <data name="Yanzi_LauncherEnabled" xml:space="preserve"><value>启用启动器快捷键</value></data>
+  <data name="Yanzi_LauncherHotkey" xml:space="preserve"><value>启动器快捷键</value></data>
+  <data name="Yanzi_PanelEnabled" xml:space="preserve"><value>启用快捷面板快捷键</value></data>
+  <data name="Yanzi_PanelHotkey" xml:space="preserve"><value>快捷面板快捷键</value></data>
+  <data name="Yanzi_ShortcutHint" xml:space="preserve"><value>请选择有效的单键或组合键。</value></data>
+  <data name="Yanzi_HoldEnabled" xml:space="preserve"><value>启用鼠标右键长按</value></data>
+  <data name="Yanzi_HoldOwner" xml:space="preserve"><value>右键长按打开</value></data>
+  <data name="Yanzi_Radial" xml:space="preserve"><value>环形菜单</value></data>
+  <data name="Yanzi_Panel" xml:space="preserve"><value>快捷面板</value></data>
+  <data name="Yanzi_Off" xml:space="preserve"><value>关闭</value></data>
+  <data name="Yanzi_HoldDelay" xml:space="preserve"><value>长按时长（毫秒）</value></data>
+  <data name="Yanzi_DragTolerance" xml:space="preserve"><value>拖动容差（像素）</value></data>
+  <data name="Yanzi_IgnoreFullscreen" xml:space="preserve"><value>忽略全屏应用</value></data>
+  <data name="Yanzi_ExcludedProcesses" xml:space="preserve"><value>排除的进程</value></data>
+  <data name="Yanzi_ExclusionHint" xml:space="preserve"><value>多个可执行文件名用逗号分隔</value></data>
+  <data name="Yanzi_SearchFolders" xml:space="preserve"><value>本地搜索文件夹</value></data>
+  <data name="Yanzi_AddFolder" xml:space="preserve"><value>添加文件夹</value></data>
+  <data name="Yanzi_RemoveFolder" xml:space="preserve"><value>移除文件夹</value></data>
+  <data name="Yanzi_Everything" xml:space="preserve"><value>搜索 Everything 索引</value></data>
+  <data name="Yanzi_EverythingHint" xml:space="preserve"><value>需要运行 Everything 并将 es.exe 加入 PATH。本地文件夹仍可搜索。</value></data>
+  <data name="Yanzi_Layouts" xml:space="preserve"><value>菜单布局</value></data>
+  <data name="Yanzi_Layout" xml:space="preserve"><value>页面或分组</value></data>
+  <data name="Yanzi_RadialPage" xml:space="preserve"><value>环形菜单页面</value></data>
+  <data name="Yanzi_GlobalGroup" xml:space="preserve"><value>全局快捷面板分组</value></data>
+  <data name="Yanzi_ContextGroup" xml:space="preserve"><value>应用专用快捷面板分组</value></data>
+  <data name="Yanzi_LayoutChoice" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="Yanzi_LayoutName" xml:space="preserve"><value>名称</value></data>
+  <data name="Yanzi_LayoutProcess" xml:space="preserve"><value>关联进程（例如 explorer.exe）</value></data>
+  <data name="Yanzi_AddLayout" xml:space="preserve"><value>新建布局</value></data>
+  <data name="Yanzi_RemoveLayout" xml:space="preserve"><value>移除布局</value></data>
+  <data name="Yanzi_DefaultLayout" xml:space="preserve"><value>设为默认</value></data>
+  <data name="Yanzi_CurrentDefault" xml:space="preserve"><value>默认</value></data>
+  <data name="Yanzi_Slot" xml:space="preserve"><value>槽位</value></data>
+  <data name="Yanzi_SlotNumber" xml:space="preserve"><value>槽位 {0}</value></data>
+  <data name="Yanzi_RingSlot" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="Yanzi_Inner" xml:space="preserve"><value>内环</value></data>
+  <data name="Yanzi_Middle" xml:space="preserve"><value>中环</value></data>
+  <data name="Yanzi_Outer" xml:space="preserve"><value>外环</value></data>
+  <data name="Yanzi_Action" xml:space="preserve"><value>操作</value></data>
+  <data name="Yanzi_Empty" xml:space="preserve"><value>空</value></data>
+  <data name="Yanzi_EmptySlot" xml:space="preserve"><value>空槽位 {0}</value></data>
+  <data name="Yanzi_Unavailable" xml:space="preserve"><value>不可用 · {0}</value></data>
+  <data name="Yanzi_ChildPage" xml:space="preserve"><value>打开页面 · {0}</value></data>
+  <data name="Yanzi_SlotTitle" xml:space="preserve"><value>自定义槽位标签</value></data>
+  <data name="Yanzi_Folder" xml:space="preserve"><value>文件夹</value></data>
+  <data name="Yanzi_OpenFolder" xml:space="preserve"><value>编辑文件夹槽位</value></data>
+  <data name="Yanzi_FolderName" xml:space="preserve"><value>文件夹名称</value></data>
+  <data name="Yanzi_SaveSettings" xml:space="preserve"><value>保存设置</value></data>
+  <data name="Yanzi_SettingsSaved" xml:space="preserve"><value>设置已保存。</value></data>
+  <data name="Yanzi_SettingsFailed" xml:space="preserve"><value>无法保存燕子设置。</value></data>
+  <data name="Yanzi_InputError" xml:space="preserve"><value>无法注册燕子输入绑定。请检查快捷键是否冲突后重新保存。</value></data>
+  <data name="Yanzi_ShortcutConflict" xml:space="preserve"><value>请为启动器和快捷面板设置不同的快捷键。</value></data>
+  <data name="Yanzi_RemoveLayoutPrompt" xml:space="preserve"><value>移除“{0}”及其槽位分配？</value></data>
+  <data name="Yanzi_Extensions" xml:space="preserve"><value>扩展</value></data>
+  <data name="Yanzi_ManageExtensions" xml:space="preserve"><value>管理扩展</value></data>
+  <data name="Yanzi_ExtensionsFailed" xml:space="preserve"><value>无法打开扩展管理。</value></data>
+  <data name="Yanzi_InstalledExtension" xml:space="preserve"><value>已安装的扩展</value></data>
+  <data name="Yanzi_SelectExtension" xml:space="preserve"><value>选择要编辑的扩展</value></data>
+  <data name="Yanzi_NewJson" xml:space="preserve"><value>+ 新建 JSON</value></data>
+  <data name="Yanzi_ImportFolder" xml:space="preserve"><value>+ 导入文件夹</value></data>
+  <data name="Yanzi_Manifest" xml:space="preserve"><value>清单 JSON</value></data>
+  <data name="Yanzi_Enable" xml:space="preserve"><value>启用</value></data>
+  <data name="Yanzi_Disable" xml:space="preserve"><value>禁用</value></data>
+  <data name="Yanzi_Delete" xml:space="preserve"><value>删除</value></data>
+  <data name="Yanzi_DeleteExtensionPrompt" xml:space="preserve"><value>删除“{0}”及其本地资源？</value></data>
+  <data name="Yanzi_ExtensionSaved" xml:space="preserve"><value>已保存 {0}。</value></data>
+  <data name="Yanzi_ExtensionDeleted" xml:space="preserve"><value>扩展已删除。</value></data>
+  <data name="Yanzi_ExtensionFailed" xml:space="preserve"><value>无法完成扩展更改。</value></data>
+  <data name="Yanzi_CatalogErrors" xml:space="preserve"><value>部分扩展无法加载（{0}）。</value></data>
+  <data name="Yanzi_Save" xml:space="preserve"><value>保存</value></data>
+  <data name="Yanzi_Close" xml:space="preserve"><value>关闭</value></data>
+  <data name="Yanzi_Back" xml:space="preserve"><value>返回</value></data>
+  <data name="Yanzi_Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="Yanzi_Search" xml:space="preserve"><value>搜索</value></data>
+  <data name="Yanzi_SearchHint" xml:space="preserve"><value>搜索应用、文件和扩展</value></data>
+  <data name="Yanzi_SearchResults" xml:space="preserve"><value>搜索结果</value></data>
+  <data name="Yanzi_NoResults" xml:space="preserve"><value>无搜索结果</value></data>
+  <data name="Yanzi_SearchFailed" xml:space="preserve"><value>搜索未能完成。</value></data>
+  <data name="Yanzi_Settings" xml:space="preserve"><value>设置</value></data>
+  <data name="Yanzi_PanelGroup" xml:space="preserve"><value>快捷面板分组</value></data>
+  <data name="Yanzi_ActionFailed" xml:space="preserve"><value>无法执行 {0}。</value></data>
+  <data name="Yanzi_EnterQuery" xml:space="preserve"><value>请在扩展前缀后输入搜索内容。</value></data>
+  <data name="Yanzi_PickerFailed" xml:space="preserve"><value>无法打开文件夹选择器。</value></data>
+  <data name="ScreenshotHotkey" xml:space="preserve">
+    <value>区域截图快捷键</value>
+  </data>
+  <data name="ScreenshotInvalidHotkey" xml:space="preserve">
+    <value>请选择有效的单键或组合键。</value>
+  </data>
+  <data name="ScreenshotInvalidEndpoint" xml:space="preserve">
+    <value>请输入完整的 HTTP 或 HTTPS 端点地址。</value>
+  </data>
+  <data name="ScreenshotInvalidLanguage" xml:space="preserve">
+    <value>请输入目标语言代码。</value>
+  </data>
+  <data name="ScreenshotBrowse" xml:space="preserve">
+    <value>选择文件夹…</value>
+  </data>
+  <data name="ScreenshotRestorePins" xml:space="preserve">
+    <value>启动时恢复贴图</value>
+  </data>
+  <data name="ScreenshotTextTools" xml:space="preserve">
+    <value>文字识别与翻译</value>
+  </data>
+  <data name="ScreenshotOcrLanguage" xml:space="preserve">
+    <value>识别语言</value>
+  </data>
+  <data name="ScreenshotAutomatic" xml:space="preserve">
+    <value>Windows 首选语言</value>
+  </data>
+  <data name="ScreenshotTargetLanguage" xml:space="preserve">
+    <value>翻译目标语言代码</value>
+  </data>
+  <data name="ScreenshotProvider" xml:space="preserve">
+    <value>翻译服务</value>
+  </data>
+  <data name="ScreenshotFreeHttp" xml:space="preserve">
+    <value>免费在线翻译</value>
+  </data>
+  <data name="ScreenshotOpenAiCompatible" xml:space="preserve">
+    <value>兼容 OpenAI 的服务</value>
+  </data>
+  <data name="ScreenshotDeepL" xml:space="preserve">
+    <value>DeepL</value>
+  </data>
+  <data name="ScreenshotEndpoint" xml:space="preserve">
+    <value>服务端点（留空使用默认值）</value>
+  </data>
+  <data name="ScreenshotModel" xml:space="preserve">
+    <value>翻译模型</value>
+  </data>
+  <data name="ScreenshotApiKey" xml:space="preserve">
+    <value>新 API 密钥</value>
+  </data>
+  <data name="ScreenshotClearKey" xml:space="preserve">
+    <value>删除已保存的 API 密钥</value>
+  </data>
+  <data name="ScreenshotBatches" xml:space="preserve">
+    <value>并行翻译批次数</value>
+  </data>
+  <data name="ScreenshotOn" xml:space="preserve">
+    <value>开</value>
+  </data>
+  <data name="ScreenshotOff" xml:space="preserve">
+    <value>关</value>
+  </data>
+  <data name="ScreenshotPin" xml:space="preserve">
+    <value>贴到屏幕</value>
+  </data>
+  <data name="ScreenshotScrollHelp" xml:space="preserve">
+    <value>选择方向并开始捕获，然后缓慢滚动原窗口。</value>
+  </data>
+  <data name="ScreenshotVertical" xml:space="preserve">
+    <value>垂直</value>
+  </data>
+  <data name="ScreenshotHorizontal" xml:space="preserve">
+    <value>水平</value>
+  </data>
+  <data name="ScreenshotStart" xml:space="preserve">
+    <value>开始</value>
+  </data>
+  <data name="ScreenshotFinish" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="ScreenshotMoveControls" xml:space="preserve">
+    <value>请将此控制窗口移出截图区域。</value>
+  </data>
+  <data name="ScreenshotOverlap" xml:space="preserve">
+    <value>请往回滚动，让内容与上一帧重叠。</value>
+  </data>
+  <data name="ScreenshotScrollLength" xml:space="preserve">
+    <value>已捕获 {0} 像素</value>
+  </data>
+  <data name="ScreenshotEditor" xml:space="preserve">
+    <value>截图编辑器</value>
+  </data>
+  <data name="ScreenshotUndo" xml:space="preserve">
+    <value>撤销</value>
+  </data>
+  <data name="ScreenshotRedo" xml:space="preserve">
+    <value>重做</value>
+  </data>
+  <data name="ScreenshotCopyImage" xml:space="preserve">
+    <value>复制图像</value>
+  </data>
+  <data name="ScreenshotCopied" xml:space="preserve">
+    <value>图像已复制</value>
+  </data>
+  <data name="ScreenshotSave" xml:space="preserve">
+    <value>另存为…</value>
+  </data>
+  <data name="ScreenshotOcr" xml:space="preserve">
+    <value>识别文字</value>
+  </data>
+  <data name="ScreenshotTranslate" xml:space="preserve">
+    <value>翻译</value>
+  </data>
+  <data name="ScreenshotCompare" xml:space="preserve">
+    <value>原图 / 译图</value>
+  </data>
+  <data name="ScreenshotQr" xml:space="preserve">
+    <value>识别条码</value>
+  </data>
+  <data name="ScreenshotSelectMove" xml:space="preserve"><value>选择 / 移动</value></data>
+  <data name="ScreenshotRectangle" xml:space="preserve">
+    <value>矩形</value>
+  </data>
+  <data name="ScreenshotEllipse" xml:space="preserve">
+    <value>椭圆</value>
+  </data>
+  <data name="ScreenshotArrow" xml:space="preserve">
+    <value>箭头</value>
+  </data>
+  <data name="ScreenshotLine" xml:space="preserve">
+    <value>直线</value>
+  </data>
+  <data name="ScreenshotPen" xml:space="preserve">
+    <value>画笔</value>
+  </data>
+  <data name="ScreenshotHighlighter" xml:space="preserve">
+    <value>荧光笔</value>
+  </data>
+  <data name="ScreenshotText" xml:space="preserve">
+    <value>文字</value>
+  </data>
+  <data name="ScreenshotStepNumber" xml:space="preserve">
+    <value>步骤编号</value>
+  </data>
+  <data name="ScreenshotMosaic" xml:space="preserve">
+    <value>马赛克</value>
+  </data>
+  <data name="ScreenshotBlur" xml:space="preserve">
+    <value>模糊</value>
+  </data>
+  <data name="ScreenshotCrop" xml:space="preserve">
+    <value>裁剪</value>
+  </data>
+  <data name="ScreenshotTool" xml:space="preserve">
+    <value>工具</value>
+  </data>
+  <data name="ScreenshotThickness" xml:space="preserve">
+    <value>大小（像素）</value>
+  </data>
+  <data name="ScreenshotColor" xml:space="preserve">
+    <value>颜色</value>
+  </data>
+  <data name="ScreenshotResize" xml:space="preserve">
+    <value>调整大小</value>
+  </data>
+  <data name="ScreenshotResult" xml:space="preserve">
+    <value>识别或翻译结果</value>
+  </data>
+  <data name="ScreenshotEnterText" xml:space="preserve">
+    <value>请先输入文字，再放置到图像上。</value>
+  </data>
+  <data name="ScreenshotWidth" xml:space="preserve">
+    <value>宽度（像素）</value>
+  </data>
+  <data name="ScreenshotHeight" xml:space="preserve">
+    <value>高度（像素）</value>
+  </data>
+  <data name="ScreenshotCancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="ScreenshotNoText" xml:space="preserve">
+    <value>未找到文字。</value>
+  </data>
+  <data name="ScreenshotPins" xml:space="preserve">
+    <value>贴图历史</value>
+  </data>
+  <data name="ScreenshotNoPins" xml:space="preserve">
+    <value>没有已保存的贴图</value>
+  </data>
+  <data name="ScreenshotOpenPin" xml:space="preserve">
+    <value>显示贴图</value>
+  </data>
+  <data name="ScreenshotLockSize" xml:space="preserve">
+    <value>锁定大小</value>
+  </data>
+  <data name="ScreenshotClosePin" xml:space="preserve">
+    <value>关闭贴图</value>
+  </data>
+</root>

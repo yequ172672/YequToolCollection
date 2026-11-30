@@ -40,11 +40,12 @@ public sealed class ClipboardPipelineTests
         Assert.Equal("[Image Content]", entry.Preview);
         Assert.Null(entry.HtmlContent);
         Assert.Equal(pixels, await File.ReadAllBytesAsync(entry.Content));
-        var media = new PreviewMedia(storage.History.GetAsync);
-        var thumbnail = await media.ThumbnailAsync(entry, CancellationToken.None);
-        Assert.NotNull(thumbnail);
-        Assert.Equal(1, thumbnail.PixelWidth);
-        Assert.Equal(1, thumbnail.PixelHeight);
+        await Win32ClipboardCodecTests.OnSta(() =>
+        {
+            var image = WicClipboardCodec.DecodeBgra(pixels, (width, height) => width == 1 && height == 1, 4);
+            Assert.True(image.HasValue);
+            Assert.Equal((1, 1), (image.Value.Width, image.Value.Height));
+        });
     }
 
     [Fact]

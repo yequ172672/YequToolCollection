@@ -1,0 +1,32 @@
+<ContentDialog
+    x:Class="YequToolCollection.Features.Yanzi.WinUI.ExtensionEditorDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer>
+        <StackPanel Spacing="10" MinWidth="380">
+            <ComboBox x:Name="Installed" DisplayMemberPath="Manifest.Name" HorizontalAlignment="Stretch"
+                      SelectionChanged="InstalledChanged" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button x:Name="NewButton" Click="NewClicked" />
+                <Button x:Name="ImportButton" Click="ImportFolderClicked" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button x:Name="ToggleButton" Click="ToggleClicked" />
+                <Button x:Name="DeleteButton">
+                    <Button.Flyout>
+                        <Flyout x:Name="DeleteFlyout" Opening="DeleteOpening">
+                            <StackPanel Spacing="8" MaxWidth="300">
+                                <TextBlock x:Name="DeletePrompt" TextWrapping="Wrap" />
+                                <Button x:Name="ConfirmDelete" Click="DeleteClicked" />
+                            </StackPanel>
+                        </Flyout>
+                    </Button.Flyout>
+                </Button>
+            </StackPanel>
+            <TextBox x:Name="ManifestText" Height="240" AcceptsReturn="True"
+                     TextWrapping="Wrap" FontFamily="Consolas" TextChanged="ManifestChanged"
+                     ScrollViewer.VerticalScrollBarVisibility="Auto" />
+            <TextBlock x:Name="Status" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+        </StackPanel>
+    </ScrollViewer>
+</ContentDialog>

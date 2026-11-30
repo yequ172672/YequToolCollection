@@ -7,16 +7,41 @@ namespace YequToolCollection.Clipboard.Tests;
 public sealed class HistoryToolbarAndTagTests
 {
     [Fact]
+    public async Task ManualSessionEditPreservesAnnotationsAndMovesSelectionToDurableRow()
+    {
+        using var fixture = new TestProfile();
+        await using var profile = await fixture.Open();
+        var session = new SessionClipboardHistory(profile.Settings, fixture.Clock);
+        var workspace = new HistoryWorkspace(profile.History, session);
+        long id = await session.SaveAsync(new() { Content = "old", Note = "note", Tags = ["tag"] });
+        using var model = new HistoryViewModel(workspace.BrowseAsync, workspace.GetAsync);
+        await model.ShowAsync();
+        var original = Assert.IsType<ClipboardEntry>(model.Detail);
+        Assert.Equal(id, await workspace.SaveManualEditAsync(original, original));
+        long saved = await workspace.SaveManualEditAsync(original, original with { Content = "new" });
+        model.PreferSelection(saved, original);
+        await model.RefreshAsync();
+        Assert.True(saved > 0);
+        Assert.Null(await workspace.GetAsync(id));
+        var card = Assert.Single(model.Items);
+        Assert.Equal("new", card.Preview);
+        Assert.Equal("note", card.Note);
+        Assert.Equal(["tag"], card.Tags);
+        Assert.Equal(saved, model.Selected?.Id);
+        Assert.Equal("new", model.Detail?.Content);
+    }
+
+    [Fact]
     public void ToolbarClearScopeProtectsNotesAndRecognizesTagPillsAndExactSearch()
     {
         Assert.Equal(new HistoryClearFilter(ClipboardContentType.Text, PreserveNotes: true),
-            HistoryWindow.ToolbarClearFilter(ClipboardContentType.Text, null, "unrelated search"));
+            HistoryWorkspace.ToolbarClearFilter(ClipboardContentType.Text, null, "unrelated search"));
         Assert.Equal(new HistoryClearFilter(ClipboardContentType.Url, "常用网站"),
-            HistoryWindow.ToolbarClearFilter(ClipboardContentType.Url, "常用网站", ""));
-        Assert.Equal(new HistoryClearFilter(Tag: "端口"), HistoryWindow.ToolbarClearFilter(null, null, " TAG: 端口 "));
-        Assert.Equal(new HistoryClearFilter(Tag: "Work"), HistoryWindow.ToolbarClearFilter(null, "Work", "tag:work"));
-        Assert.Null(HistoryWindow.ToolbarClearFilter(null, "端口", "tag:常用网站"));
-        Assert.Null(HistoryWindow.ToolbarClearFilter(null, null, "tag:"));
+            HistoryWorkspace.ToolbarClearFilter(ClipboardContentType.Url, "常用网站", ""));
+        Assert.Equal(new HistoryClearFilter(Tag: "端口"), HistoryWorkspace.ToolbarClearFilter(null, null, " TAG: 端口 "));
+        Assert.Equal(new HistoryClearFilter(Tag: "Work"), HistoryWorkspace.ToolbarClearFilter(null, "Work", "tag:work"));
+        Assert.Null(HistoryWorkspace.ToolbarClearFilter(null, "端口", "tag:常用网站"));
+        Assert.Null(HistoryWorkspace.ToolbarClearFilter(null, null, "tag:"));
     }
 
     [Fact]
@@ -44,7 +69,7 @@ public sealed class HistoryToolbarAndTagTests
             ids.Add(stored.ToArray());
         }
 
-        var normal = HistoryWindow.ToolbarClearFilter(ClipboardContentType.Text, null, "")!;
+        var normal = HistoryWorkspace.ToolbarClearFilter(ClipboardContentType.Text, null, "")!;
         Assert.Equal(2, await workspace.ClearAsync(normal));
         foreach (var stored in ids)
         {
@@ -53,7 +78,7 @@ public sealed class HistoryToolbarAndTagTests
                 Assert.NotNull(await workspace.GetAsync(id));
         }
 
-        var forced = HistoryWindow.ToolbarClearFilter(ClipboardContentType.Text, "port", "")!;
+        var forced = HistoryWorkspace.ToolbarClearFilter(ClipboardContentType.Text, "port", "")!;
         Assert.Equal(2, await workspace.ClearAsync(forced));
         foreach (var stored in ids)
         {

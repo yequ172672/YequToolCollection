@@ -1,8 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../Directory.WinUI.props" />
   <PropertyGroup>
-    <UseWPF>true</UseWPF>
+    <AssemblyName>YequToolCollection.UI.WinUI</AssemblyName>
+    <RootNamespace>YequToolCollection.UI</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../YequToolCollection.Contracts/YequToolCollection.Contracts.csproj" />
+    <PRIResource Remove="Strings/**/*.resw" />
   </ItemGroup>
 </Project>

@@ -1,6 +1,6 @@
 using System.IO;
 using System.Text.Json;
-using System.Windows.Threading;
+using System.Collections.Concurrent;
 using YequToolCollection.Features.StartMenu.Applications;
 using YequToolCollection.Features.StartMenu.Persistence;
 using YequToolCollection.Features.StartMenu.Tiles.Models;
@@ -41,6 +41,14 @@ public sealed class NativeStartPinsTests
             Assert.Empty(NativeStartPins.BuildGroup(reloaded, pins, "Windows pins").Tiles);
             Assert.Empty(NativeStartPins.BuildGroup(reloaded, [], "Windows pins").Tiles);
             Assert.True(Assert.Single(reloaded.Groups[1].Tiles).ImportedFromNativeStart);
+
+            layout.Groups.Remove(added);
+            layout.Groups[0].GroupColumn = 0;
+            layout.Groups[0].GroupRow = 0;
+            var store = new TileLayoutStore(folder);
+            Assert.Equal(1, NativeStartPins.Merge(store, layout, pins, 0, "Windows pins", "Could not save").Added);
+            Assert.Equal(new TileGroupCell(0, 1), Win10GroupGridLayout.GetCell(layout.Groups[1]));
+            Assert.Equal(new TileGroupCell(0, 1), Win10GroupGridLayout.GetCell(store.Load()!.Groups[1]));
         }
         finally { Directory.Delete(folder, recursive: true); }
     }
@@ -49,25 +57,34 @@ public sealed class NativeStartPinsTests
     public async Task Starts_automatically_and_debounces_native_pin_file_changes()
     {
         string directory = Directory.CreateTempSubdirectory().FullName;
-        var ready = new TaskCompletionSource<Dispatcher>(TaskCreationOptions.RunContinuationsAsynchronously);
+        using var actions = new BlockingCollection<Action>();
+        var stopped = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         var first = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         var second = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         int calls = 0;
         var thread = new Thread(() =>
         {
-            var dispatcher = Dispatcher.CurrentDispatcher;
-            using var watcher = new NativeStartPinWatcher(dispatcher, _ =>
+            var context = new TestContext(actions);
+            SynchronizationContext.SetSynchronizationContext(context);
+            try
             {
-                if (Interlocked.Increment(ref calls) == 1) first.TrySetResult();
-                else second.TrySetResult();
-                return Task.CompletedTask;
-            }, [(directory, "start*.bin", false)]);
-            ready.TrySetResult(dispatcher);
-            Dispatcher.Run();
+                using var watcher = new NativeStartPinWatcher(context, _ =>
+                {
+                    if (Interlocked.Increment(ref calls) == 1) first.TrySetResult();
+                    else second.TrySetResult();
+                    return Task.CompletedTask;
+                }, [(directory, "start*.bin", false)]);
+                foreach (var action in actions.GetConsumingEnumerable()) action();
+            }
+            catch (Exception error)
+            {
+                stopped.TrySetException(error);
+                return;
+            }
+            stopped.TrySetResult();
         }) { IsBackground = true };
         thread.SetApartmentState(ApartmentState.STA);
         thread.Start();
-        var dispatcher = await ready.Task.WaitAsync(TimeSpan.FromSeconds(10));
         try
         {
             await first.Task.WaitAsync(TimeSpan.FromSeconds(10));
@@ -80,9 +97,19 @@ public sealed class NativeStartPinsTests
         }
         finally
         {
-            dispatcher.BeginInvokeShutdown(DispatcherPriority.Normal);
-            thread.Join(TimeSpan.FromSeconds(5));
+            actions.CompleteAdding();
+            await stopped.Task.WaitAsync(TimeSpan.FromSeconds(5));
+            Assert.True(thread.Join(TimeSpan.FromSeconds(1)));
             Directory.Delete(directory, recursive: true);
+        }
+    }
+
+    private sealed class TestContext(BlockingCollection<Action> actions) : SynchronizationContext
+    {
+        public override void Post(SendOrPostCallback callback, object? state)
+        {
+            try { actions.Add(() => callback(state)); }
+            catch (InvalidOperationException) when (actions.IsAddingCompleted) { }
         }
     }
 }

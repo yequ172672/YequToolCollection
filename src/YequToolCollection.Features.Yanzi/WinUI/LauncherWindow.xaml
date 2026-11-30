@@ -1,0 +1,39 @@
+<Window
+    x:Class="YequToolCollection.Features.Yanzi.WinUI.LauncherWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid x:Name="Root" Padding="20" RowSpacing="12"
+          Background="{ThemeResource ApplicationPageBackgroundThemeBrush}" KeyDown="RootKeyDown">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <TextBox x:Name="Query" TextChanged="QueryChanged" KeyDown="QueryKeyDown" />
+        <ListView x:Name="Results" Grid.Row="1" IsItemClickEnabled="True" ItemClick="ResultClicked"
+                  SelectionMode="Single">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Spacing="2" Margin="0,4">
+                        <TextBlock Text="{Binding Command.Title}" TextTrimming="CharacterEllipsis" />
+                        <TextBlock Text="{Binding Command.Description}" TextTrimming="CharacterEllipsis"
+                                   Style="{ThemeResource CaptionTextBlockStyle}" />
+                    </StackPanel>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+        <Grid Grid.Row="2" ColumnSpacing="12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock x:Name="Status" VerticalAlignment="Center" TextWrapping="Wrap"
+                       AutomationProperties.LiveSetting="Polite" />
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                <Button x:Name="PanelButton" Click="PanelClicked" />
+                <Button x:Name="ExtensionsButton" Click="ExtensionsClicked" />
+                <Button x:Name="SettingsButton" Click="SettingsClicked" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

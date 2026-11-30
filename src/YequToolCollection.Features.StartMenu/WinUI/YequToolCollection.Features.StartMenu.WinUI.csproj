@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../Directory.WinUI.props" />
+  <ItemGroup>
+    <ProjectReference Include="../../YequToolCollection.UI/YequToolCollection.UI.csproj" />
+    <ProjectReference Include="../YequToolCollection.Features.StartMenu.csproj" />
+  </ItemGroup>
+</Project>

@@ -32,3 +32,11 @@ The upstream snow_shot application is GPL-3.0-or-later, and
 snow_draw_engine_qt is Apache-2.0.
 ZXing.Net by Michael Jahn provides the QR decoding dependency under
 Apache License 2.0. See LICENSES/Apache-2.0.txt.
+SkiaSharp, SkiaSharp.HarfBuzz, and HarfBuzzSharp provide glyph shaping and
+rasterization. See LICENSES/SkiaSharp.txt and LICENSES/SkiaSharp-ThirdParty.txt.
+
+Yanzi module
+
+The launcher, quick panel, radial menu and extension workflow are adapted from
+luoluoluo22/yanzi (https://github.com/luoluoluo22/yanzi), licensed under the
+GNU General Public License version 3. See LICENSES/yanzi-GPL-3.0.txt.

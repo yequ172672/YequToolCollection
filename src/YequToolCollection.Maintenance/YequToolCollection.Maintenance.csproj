@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ApplicationManifest>../YequToolCollection.UIHost/app.manifest</ApplicationManifest>
+    <ApplicationIcon>../YequToolCollection.UIHost/Assets/app.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="YequToolCollection.Tests" />
+    <ProjectReference Include="../YequToolCollection.Windows/YequToolCollection.Windows.Ipc.csproj" />
+  </ItemGroup>
+</Project>

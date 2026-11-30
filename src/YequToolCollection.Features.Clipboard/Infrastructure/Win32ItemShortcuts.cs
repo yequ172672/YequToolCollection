@@ -1,4 +1,4 @@
-using System.Windows.Threading;
+using HotkeyChord = YequToolCollection.Contracts.Ipc.HotkeyChord;
 using YequToolCollection.Features.Clipboard.Core;
 
 namespace YequToolCollection.Features.Clipboard.Infrastructure;
@@ -11,26 +11,27 @@ internal sealed class Win32ItemShortcuts : IAsyncDisposable
     private readonly HostHotkeys hotkeys;
     private readonly PasteQueueService paste;
     private readonly HostPasteTargets foreground;
-    private readonly Dispatcher dispatcher;
-    private readonly DispatcherTimer refresh;
+    private readonly SynchronizationContext ui;
+    private readonly Timer refresh;
     private readonly CancellationTokenSource stopping = new();
     private readonly Dictionary<string, (ItemShortcut Shortcut, IDisposable Lease)> registered = new(StringComparer.Ordinal);
     private ItemShortcut[] local = [];
     private bool reading;
+    private bool refreshPending;
     private bool suspended;
     private Task? pendingAction;
     private bool disposed;
 
     internal Win32ItemShortcuts(SqliteHistoryStore history, SessionClipboardHistory session, HostHotkeys hotkeys,
-        PasteQueueService paste, HostPasteTargets foreground, Dispatcher dispatcher)
+        PasteQueueService paste, HostPasteTargets foreground, SynchronizationContext ui)
     {
         this.history = history;
         this.session = session;
         this.hotkeys = hotkeys;
         this.paste = paste;
         this.foreground = foreground;
-        this.dispatcher = dispatcher;
-        refresh = new(TimeSpan.FromMilliseconds(200), DispatcherPriority.Background, RefreshTick, dispatcher);
+        this.ui = ui;
+        refresh = new(_ => ui.Post(RefreshTick, null));
         history.Mutated += Schedule;
         Schedule();
     }
@@ -40,16 +41,16 @@ internal sealed class Win32ItemShortcuts : IAsyncDisposable
 
     private void Schedule()
     {
-        if (!dispatcher.HasShutdownStarted)
-            _ = dispatcher.InvokeAsync(() => { if (!disposed && !suspended) refresh.Start(); }, DispatcherPriority.Background);
+        ui.Post(_ => { if (!disposed && !suspended) refresh.Change(200, Timeout.Infinite); }, null);
     }
 
-    private async void RefreshTick(object? sender, EventArgs args)
+    private async void RefreshTick(object? _)
     {
-        dispatcher.VerifyAccess();
         if (reading)
+        {
+            refreshPending = true;
             return;
-        refresh.Stop();
+        }
         if (disposed || suspended)
             return;
         reading = true;
@@ -78,7 +79,12 @@ internal sealed class Win32ItemShortcuts : IAsyncDisposable
         }
         catch (OperationCanceledException) when (disposed) { }
         catch (Exception error) { System.Diagnostics.Trace.TraceError("Item shortcut refresh failed: {0}", error.GetType().Name); }
-        finally { reading = false; }
+        finally
+        {
+            reading = false;
+            if (refreshPending && !disposed && !suspended) refresh.Change(200, Timeout.Infinite);
+            refreshPending = false;
+        }
     }
 
     private void Dispatch(ItemShortcut binding)
@@ -98,14 +104,17 @@ internal sealed class Win32ItemShortcuts : IAsyncDisposable
         catch (Exception error) { System.Diagnostics.Trace.TraceError("Item shortcut failed: {0}", error.GetType().Name); }
     }
 
+    internal ItemShortcut? MatchLocal(uint modifiers, uint key)
+    {
+        return local.FirstOrDefault(binding => HotkeyChord.TryParse(binding.Chord, out uint mods, out uint vk) && mods == modifiers && vk == key);
+    }
+
     public async Task<bool> TryLocalAsync(string chord, PasteRequest request, long? selectedItemId = null,
         string? currentGroup = null, CancellationToken cancellationToken = default)
     {
-        dispatcher.VerifyAccess();
-        if (!HotkeyChord.TryParse(chord, out uint modifiers, out uint key, allowBare: true))
+        if (!HotkeyChord.TryParse(chord, out uint modifiers, out uint key))
             return false;
-        var binding = local.FirstOrDefault(binding => HotkeyChord.TryParse(binding.Chord, out uint mods, out uint vk,
-            allowBare: true) && mods == modifiers && vk == key);
+        var binding = MatchLocal(modifiers, key);
         if (binding is null)
             return false;
         if (await ExecuteAsync(binding, request, selectedItemId, currentGroup, cancellationToken))
@@ -149,7 +158,7 @@ internal sealed class Win32ItemShortcuts : IAsyncDisposable
         suspended = value;
         if (value)
         {
-            refresh.Stop();
+            refresh.Change(Timeout.Infinite, Timeout.Infinite);
             ReleaseGlobal();
         }
         else
@@ -165,11 +174,10 @@ internal sealed class Win32ItemShortcuts : IAsyncDisposable
 
     public async ValueTask DisposeAsync()
     {
-        dispatcher.VerifyAccess();
         if (disposed)
             return;
         disposed = true;
-        refresh.Stop();
+        refresh.Dispose();
         history.Mutated -= Schedule;
         stopping.Cancel();
         ReleaseGlobal();

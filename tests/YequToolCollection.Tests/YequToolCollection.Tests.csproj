@@ -6,10 +6,14 @@
     <IsPackable>false</IsPackable>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../../src/YequToolCollection.Host/YequToolCollection.Host.csproj" />
-    <ProjectReference Include="../../src/YequToolCollection.Contracts/YequToolCollection.Contracts.csproj" />
-    <ProjectReference Include="../../src/YequToolCollection.UI/YequToolCollection.UI.csproj" />
-    <ProjectReference Include="../../src/YequToolCollection.Windows/YequToolCollection.Windows.csproj" />
+    <Compile Include="../../src/YequToolCollection.UIHost/GitHubUpdateChecker.cs" Link="GitHubUpdateChecker.cs" />
+    <ProjectReference Include="../../src/YequToolCollection.Maintenance/YequToolCollection.Maintenance.csproj" />
+    <ProjectReference Include="../../src/Compatibility.Wpf/YequToolCollection.Contracts/YequToolCollection.Contracts.csproj" />
+    <ProjectReference Include="../../src/Compatibility.Wpf/YequToolCollection.UI/YequToolCollection.UI.csproj" />
+    <ProjectReference Include="../../src/Compatibility.Wpf/YequToolCollection.Windows/YequToolCollection.Windows.csproj" />
+    <ProjectReference Include="../../src/YequToolCollection.Windows/YequToolCollection.Windows.Ipc.csproj" />
+    <None Include="../../src/YequToolCollection.Contracts/protocol/v1/*.hex" Link="protocol/%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />

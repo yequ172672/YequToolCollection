@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Autostart.cs;Ipc/**/*.cs" />
+    <ProjectReference Include="../YequToolCollection.Contracts/YequToolCollection.Contracts.csproj" />
+  </ItemGroup>
+</Project>

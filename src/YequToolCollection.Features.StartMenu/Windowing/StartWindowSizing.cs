@@ -27,16 +27,16 @@ public static class StartWindowSizing
         return workspaceColumns;
     }
 
-    public static double WidthForColumns(int columns, double appListWidth = Win10VisualMetrics.AllAppsWidth)
+    public static double WidthForColumns(int columns, double appListWidth = 260)
     {
-        return Win10VisualMetrics.CollapsedNavigationWidth + appListWidth + TileWorkspaceWidth(columns);
+        return 48 + appListWidth + TileWorkspaceWidth(columns);
     }
 
     private static double TileWorkspaceWidth(int columns) => columns <= 0
         ? 0
-        : Win10VisualMetrics.TileScrollViewerLeftMargin
-          + Win10GroupWrapPanel.RequiredWidth(columns * TileWorkspaceMetrics.LegacyGroupWidthUnits)
-          + Win10VisualMetrics.TileScrollBarLayoutWidth;
+        : 12
+          + TileWorkspaceMetrics.RequiredWidth(columns * TileWorkspaceMetrics.LegacyGroupWidthUnits)
+          + 14;
 
     internal static int LegacyColumnsForWidth(double width) =>
         Enumerable.Range(MinimumGroupColumns, LegacyMaximumGroupColumns + 1)
@@ -44,12 +44,12 @@ public static class StartWindowSizing
             .First();
 
     internal static double AppListWidthLimit(double windowWidth, int minimumColumns) =>
-        Math.Clamp(windowWidth - Win10VisualMetrics.CollapsedNavigationWidth - TileWorkspaceWidth(minimumColumns),
-            Math.Min(MinimumAppListWidth, Math.Max(0, windowWidth - Win10VisualMetrics.CollapsedNavigationWidth)),
+        Math.Clamp(windowWidth - 48 - TileWorkspaceWidth(minimumColumns),
+            Math.Min(MinimumAppListWidth, Math.Max(0, windowWidth - 48)),
             MaximumAppListWidth);
 
     internal static double ClampAppListWidth(double requestedWidth, double limit) =>
-        Math.Clamp(double.IsFinite(requestedWidth) && requestedWidth > 0 ? requestedWidth : Win10VisualMetrics.AllAppsWidth,
+        Math.Clamp(double.IsFinite(requestedWidth) && requestedWidth > 0 ? requestedWidth : 260,
             Math.Min(MinimumAppListWidth, limit), limit);
 
     internal static bool FillsArea(double width, double height, double areaWidth, double areaHeight) =>

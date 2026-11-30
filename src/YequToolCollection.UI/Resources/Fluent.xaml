@@ -1,0 +1,27 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+            <SolidColorBrush x:Key="YequWindowFallbackBrush" Color="#FFF3F3F3" />
+            <SolidColorBrush x:Key="YequAcrylicSurfaceBrush" Color="Transparent" />
+            <SolidColorBrush x:Key="YequAccentBrush" Color="{ThemeResource SystemAccentColorDark1}" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+            <SolidColorBrush x:Key="YequWindowFallbackBrush" Color="#FF202020" />
+            <SolidColorBrush x:Key="YequAcrylicSurfaceBrush" Color="Transparent" />
+            <SolidColorBrush x:Key="YequAccentBrush" Color="{ThemeResource SystemAccentColorLight2}" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="HighContrast">
+            <SolidColorBrush x:Key="YequWindowFallbackBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="YequAcrylicSurfaceBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="YequAccentBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+    <Style x:Key="YequOpaquePanelStyle" TargetType="Panel">
+        <Setter Property="Background" Value="{ThemeResource YequWindowFallbackBrush}" />
+    </Style>
+    <Style x:Key="YequAcrylicPanelStyle" TargetType="Panel">
+        <Setter Property="Background" Value="{ThemeResource YequAcrylicSurfaceBrush}" />
+    </Style>
+</ResourceDictionary>

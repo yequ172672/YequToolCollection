@@ -2,10 +2,6 @@ using System.Buffers.Binary;
 using System.Numerics;
 using System.Runtime.InteropServices;
 using System.Text;
-using System.Windows;
-using System.Windows.Documents;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
 using YequToolCollection.Features.Clipboard.Core;
 
 namespace YequToolCollection.Features.Clipboard.Infrastructure;
@@ -55,24 +51,7 @@ internal static class Win32ClipboardCodecs
         return Encoding.Unicode.GetString(bytes[..end]);
     }
 
-    internal static string? ReadRtfText(byte[] rtf)
-    {
-        if (!rtf.AsSpan().StartsWith(@"{\rtf"u8))
-            return null;
-        try
-        {
-            var document = new FlowDocument();
-            var range = new TextRange(document.ContentStart, document.ContentEnd);
-            using var stream = new MemoryStream(rtf, writable: false);
-            range.Load(stream, DataFormats.Rtf);
-            string text = range.Text;
-            return text.EndsWith("\r\n", StringComparison.Ordinal) ? text[..^2] : text;
-        }
-        catch (Exception error) when (error is ArgumentException or FormatException or InvalidOperationException or IOException)
-        {
-            return null;
-        }
-    }
+    internal static string? ReadRtfText(byte[] rtf) => RichTextAdapter.Read(rtf);
 
     internal static byte[]? DibToPng(ReadOnlySpan<byte> dib)
     {
@@ -179,12 +158,7 @@ internal static class Win32ClipboardCodecs
                 pixels[i] = 255;
         }
 
-        var bitmap = BitmapSource.Create(width, height, 96, 96, PixelFormats.Bgra32, null, pixels, width * 4);
-        var encoder = new PngBitmapEncoder();
-        encoder.Frames.Add(BitmapFrame.Create(bitmap));
-        using var stream = new MemoryStream();
-        encoder.Save(stream);
-        return stream.Length <= ClipboardImages.MaximumBytes ? stream.ToArray() : null;
+        return WicClipboardCodec.EncodePng(width, height, pixels, ClipboardImages.MaximumBytes);
     }
 
     internal static (byte[] Dib, byte[] DibV5)? EncodeDibs(ReadOnlyMemory<byte> encoded, string extension)
@@ -193,40 +167,26 @@ internal static class Win32ClipboardCodecs
         // from the encoded headers before passing the payload to a decoder.
         if (!ValidEncodedDimensions(encoded.Span, extension))
             return null;
-        try
-        {
-            using var stream = new MemoryStream(encoded.ToArray(), writable: false);
-            var decoder = BitmapDecoder.Create(stream, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnDemand);
-            var frame = decoder.Frames[0];
-            int width = frame.PixelWidth, height = frame.PixelHeight;
-            if (!ValidDimensions(width, height))
-                return null;
-            var converted = new FormatConvertedBitmap(frame, PixelFormats.Bgra32, null, 0);
-            int stride = width * 4, size = stride * height;
-            if (size > ClipboardImages.MaximumBytes - 124)
-                return null;
-            var dib = new byte[40 + size];
-            var v5 = new byte[124 + size];
-            WriteHeader(dib, 40, width, height, size, 0);
-            WriteHeader(v5, 124, width, -height, size, 3);
-            Put(v5, 40, 0x00FF0000);
-            Put(v5, 44, 0x0000FF00);
-            Put(v5, 48, 0x000000FF);
-            Put(v5, 52, 0xFF000000);
-            Put(v5, 56, 0x73524742); // LCS_sRGB
-            Put(v5, 108, 4); // LCS_GM_IMAGES
-            converted.CopyPixels(v5, stride, 124);
-            for (int y = 0; y < height; y++)
-                v5.AsSpan(124 + stride * y, stride).CopyTo(dib.AsSpan(40 + stride * (height - 1 - y)));
-            for (int i = 43; i < dib.Length; i += 4)
-                dib[i] = 0; // BI_RGB's high byte is reserved.
-            return (dib, v5);
-        }
-        catch (Exception error) when (error is ArgumentException or InvalidOperationException or NotSupportedException or
-            IOException or FormatException or COMException)
-        {
-            return null;
-        }
+        if (WicClipboardCodec.DecodeBgra(encoded.ToArray(), ValidDimensions, ClipboardImages.MaximumBytes - 124)
+            is not { } image) return null;
+        var (width, height, pixels) = image;
+        int stride = width * 4, size = pixels.Length;
+        var dib = new byte[40 + size];
+        var v5 = new byte[124 + size];
+        WriteHeader(dib, 40, width, height, size, 0);
+        WriteHeader(v5, 124, width, -height, size, 3);
+        Put(v5, 40, 0x00FF0000);
+        Put(v5, 44, 0x0000FF00);
+        Put(v5, 48, 0x000000FF);
+        Put(v5, 52, 0xFF000000);
+        Put(v5, 56, 0x73524742); // LCS_sRGB
+        Put(v5, 108, 4); // LCS_GM_IMAGES
+        pixels.CopyTo(v5, 124);
+        for (int y = 0; y < height; y++)
+            pixels.AsSpan(stride * y, stride).CopyTo(dib.AsSpan(40 + stride * (height - 1 - y)));
+        for (int i = 43; i < dib.Length; i += 4)
+            dib[i] = 0; // BI_RGB's high byte is reserved.
+        return (dib, v5);
     }
 
     internal static bool ValidEncodedDimensions(ReadOnlySpan<byte> bytes, string extension)

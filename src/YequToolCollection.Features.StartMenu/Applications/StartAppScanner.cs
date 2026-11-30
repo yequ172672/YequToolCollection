@@ -1,6 +1,5 @@
 using System.IO;
 using System.Runtime.InteropServices;
-using YequToolCollection.Features.StartMenu.Shell;
 using YequToolCollection.Features.StartMenu.Utilities;
 
 namespace YequToolCollection.Features.StartMenu.Applications;
@@ -75,7 +74,7 @@ public static class StartAppScanner
         {
             Environment.GetFolderPath(Environment.SpecialFolder.Startup),
             Environment.GetFolderPath(Environment.SpecialFolder.CommonStartup),
-            TaskbarPinner.ShortcutRoot,
+            StartMenuPaths.ShortcutRoot,
         }.Where(path => !string.IsNullOrWhiteSpace(path)).ToArray();
         var shortcuts = new List<StartMenuShortcut>();
         foreach (var directory in directories.Where(Directory.Exists))
@@ -232,7 +231,7 @@ public static class StartAppScanner
                     var packageInstallPath =
                         GetShellStringProperty(app, "System.AppUserModel.PackageInstallPath");
                     var launchTarget = $"shell:AppsFolder\\{parsingPath ?? appUserModelId}";
-                    apps.Add(AppEntry.Application(name!, launchTarget, DateTime.MinValue, null,
+                    apps.Add(AppEntry.Application(name!, launchTarget, DateTime.MinValue,
                         packageInstallPath, appUserModelId, catalogIdentity: catalogIdentity));
                 }
                 catch (Exception exception)

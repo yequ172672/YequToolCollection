@@ -45,4 +45,41 @@ public sealed class ScreenshotSettingsStore(string profileDirectory)
         }
         finally { File.Delete(temporary); }
     }
+
+    public ScreenshotEditorPreferences LoadEditorPreferences()
+    {
+        try
+        {
+            var preferences = JsonSerializer.Deserialize<ScreenshotEditorPreferences>(
+                File.ReadAllText(Path.Combine(directory, "editor.json")), Json) ?? new();
+            return preferences with
+            {
+                WindowWidth = ValidSize(preferences.WindowWidth, ScreenshotEditorPreferences.DefaultWindowWidth),
+                WindowHeight = ValidSize(preferences.WindowHeight, ScreenshotEditorPreferences.DefaultWindowHeight),
+                LastTool = preferences.LastTool is "SelectMove" or "Crop" ||
+                    (preferences.LastTool is not null && Enum.IsDefined(typeof(AnnotationTool), preferences.LastTool))
+                    ? preferences.LastTool : nameof(AnnotationTool.Rectangle),
+                LastThickness = ScreenshotEditorPreferences.ThicknessOptions.Contains(preferences.LastThickness)
+                    ? preferences.LastThickness : ScreenshotEditorPreferences.DefaultThickness
+            };
+        }
+        catch (Exception error) when (error is FileNotFoundException or DirectoryNotFoundException or JsonException)
+        {
+            return new();
+        }
+    }
+
+    public void SaveEditorPreferences(ScreenshotEditorPreferences preferences)
+    {
+        Directory.CreateDirectory(directory);
+        string temporary = Path.Combine(directory, Guid.NewGuid().ToString("N") + ".tmp");
+        try
+        {
+            File.WriteAllText(temporary, JsonSerializer.Serialize(preferences, Json));
+            File.Move(temporary, Path.Combine(directory, "editor.json"), overwrite: true);
+        }
+        finally { File.Delete(temporary); }
+    }
+
+    private static double ValidSize(double size, double fallback) => double.IsFinite(size) && size > 0 ? size : fallback;
 }

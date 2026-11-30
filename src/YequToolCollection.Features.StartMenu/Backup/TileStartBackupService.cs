@@ -55,7 +55,7 @@ public sealed class TileStartBackupService
     {
         if (components == BackupComponents.None)
         {
-            throw StartMenuPresentation.WithMessage(new InvalidOperationException("Select at least one component to back up."),
+            throw StartMenuErrors.WithMessage(new InvalidOperationException("Select at least one component to back up."),
                 "SelectAtLeastOneComponentToBackUp");
         }
 
@@ -134,7 +134,7 @@ public sealed class TileStartBackupService
     {
         if (components == BackupComponents.None)
         {
-            throw StartMenuPresentation.WithMessage(new InvalidOperationException("Select at least one component to restore."),
+            throw StartMenuErrors.WithMessage(new InvalidOperationException("Select at least one component to restore."),
                 "SelectAtLeastOneComponentToRestore");
         }
 
@@ -143,7 +143,7 @@ public sealed class TileStartBackupService
         components &= manifest.Components;
         if (components == BackupComponents.None)
         {
-            throw StartMenuPresentation.WithMessage(new InvalidOperationException("The backup does not contain the selected components."),
+            throw StartMenuErrors.WithMessage(new InvalidOperationException("The backup does not contain the selected components."),
                 "TheBackupDoesNotContainTheSelectedComponents");
         }
 
@@ -213,7 +213,7 @@ public sealed class TileStartBackupService
         var layout = TileLayoutStore.Deserialize(File.ReadAllText(path));
         if (layout is null)
         {
-            throw StartMenuPresentation.WithMessage(new InvalidDataException("The current tile layout could not be read. The backup was cancelled."),
+            throw StartMenuErrors.WithMessage(new InvalidDataException("The current tile layout could not be read. The backup was cancelled."),
                 "TheCurrentTileLayoutCouldNotBeReadTheBackupWasCancelled");
         }
 
@@ -294,7 +294,7 @@ public sealed class TileStartBackupService
         if (archive.GetEntry("data/layout.json") is not { } entry) return null;
         using var reader = new StreamReader(entry.Open());
         return TileLayoutStore.Deserialize(reader.ReadToEnd())
-            ?? throw StartMenuPresentation.WithMessage(new InvalidDataException("The backup contains an invalid tile layout."),
+            ?? throw StartMenuErrors.WithMessage(new InvalidDataException("The backup contains an invalid tile layout."),
                 "TheBackupContainsAnInvalidTileLayout");
     }
 
@@ -340,7 +340,7 @@ public sealed class TileStartBackupService
     private string ExtractAsset(ZipArchive archive, BackupAsset asset)
     {
         var entry = archive.GetEntry(asset.ArchivePath)
-                    ?? throw StartMenuPresentation.WithMessage(new InvalidDataException($"Missing backup asset {asset.ArchivePath}."),
+                    ?? throw StartMenuErrors.WithMessage(new InvalidDataException($"Missing backup asset {asset.ArchivePath}."),
                 "MissingBackupAsset0", asset.ArchivePath);
         Directory.CreateDirectory(_iconsRoot);
         var destination = Path.Combine(_iconsRoot, Path.GetFileName(asset.ArchivePath));
@@ -495,7 +495,7 @@ public sealed class TileStartBackupService
         var fullPath = Path.GetFullPath(Path.Combine(root, relativePath));
         if (!fullPath.StartsWith(fullRoot, StringComparison.OrdinalIgnoreCase))
         {
-            throw StartMenuPresentation.WithMessage(new InvalidDataException("The backup contains an unsafe file path."),
+            throw StartMenuErrors.WithMessage(new InvalidDataException("The backup contains an unsafe file path."),
                 "TheBackupContainsAnUnsafeFilePath");
         }
 
@@ -509,7 +509,7 @@ public sealed class TileStartBackupService
             || archive.Entries.Sum(entry => entry.Length) > MaximumRestoreBytes)
         {
             archive.Dispose();
-            throw StartMenuPresentation.WithMessage(new InvalidDataException("The backup exceeds the file count or size limit."),
+            throw StartMenuErrors.WithMessage(new InvalidDataException("The backup exceeds the file count or size limit."),
                 "TheBackupExceedsTheFileCountOrSizeLimit");
         }
 
@@ -521,7 +521,7 @@ public sealed class TileStartBackupService
                     && entry.Name.Length != 0 && !entry.Name.EndsWith(".lnk", StringComparison.OrdinalIgnoreCase))
             {
                 archive.Dispose();
-                throw StartMenuPresentation.WithMessage(new InvalidDataException("The backup contains an unsafe file path."),
+                throw StartMenuErrors.WithMessage(new InvalidDataException("The backup contains an unsafe file path."),
                 "TheBackupContainsAnUnsafeFilePath");
             }
         }
@@ -538,15 +538,15 @@ public sealed class TileStartBackupService
     private static BackupManifest ReadManifest(ZipArchive archive)
     {
         var entry = archive.GetEntry("manifest.json")
-                    ?? throw StartMenuPresentation.WithMessage(new InvalidDataException("This file is not a valid TileStart backup."),
+                    ?? throw StartMenuErrors.WithMessage(new InvalidDataException("This file is not a valid TileStart backup."),
                 "ThisFileIsNotAValidTileStartBackup");
         using var reader = new StreamReader(entry.Open());
         var manifest = JsonSerializer.Deserialize<BackupManifest>(reader.ReadToEnd(), JsonOptions)
-                       ?? throw StartMenuPresentation.WithMessage(new InvalidDataException("The backup manifest is invalid."),
+                       ?? throw StartMenuErrors.WithMessage(new InvalidDataException("The backup manifest is invalid."),
                 "TheBackupManifestIsInvalid");
         if (manifest.FormatVersion != CurrentFormatVersion)
         {
-            throw StartMenuPresentation.WithMessage(new InvalidDataException($"Backup format version {manifest.FormatVersion} is unsupported."),
+            throw StartMenuErrors.WithMessage(new InvalidDataException($"Backup format version {manifest.FormatVersion} is unsupported."),
                 "BackupFormatVersion0IsUnsupported", manifest.FormatVersion);
         }
 
@@ -559,7 +559,7 @@ public sealed class TileStartBackupService
                 !asset.ArchivePath.StartsWith(asset.Component == BackupComponents.ManagedIcons
                     ? "assets/icons/" : "assets/external/", StringComparison.Ordinal) ||
                 archive.GetEntry(asset.ArchivePath) is not { Name.Length: > 0 }))
-            throw StartMenuPresentation.WithMessage(new InvalidDataException("The backup manifest is invalid."),
+            throw StartMenuErrors.WithMessage(new InvalidDataException("The backup manifest is invalid."),
                 "TheBackupManifestIsInvalid");
         return manifest;
     }

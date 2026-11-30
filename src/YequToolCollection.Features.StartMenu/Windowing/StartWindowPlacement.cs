@@ -8,6 +8,19 @@ public readonly record struct PixelRect(int Left, int Top, int Right, int Bottom
 
 public static class StartWindowPlacement
 {
+    internal static PixelRect TransitionBounds(PixelRect target, PixelRect button, double progress)
+    {
+        double collapsed = Math.Min(1, Math.Min((double)button.Width / target.Width, (double)button.Height / target.Height));
+        double scale = collapsed + (1 - collapsed) * Math.Clamp(progress, 0, 1);
+        double x = button.Left + button.Width / 2d;
+        double y = button.Top + button.Height / 2d;
+        int left = (int)Math.Round(x + (target.Left - x) * scale);
+        int top = (int)Math.Round(y + (target.Top - y) * scale);
+        int width = Math.Max(1, (int)Math.Round(target.Width * scale));
+        int height = Math.Max(1, (int)Math.Round(target.Height * scale));
+        return new(left, top, left + width, top + height);
+    }
+
     public static TaskbarEdge InferTaskbarEdge(PixelRect monitor, PixelRect? taskbar)
     {
         if (taskbar is not { } rect)

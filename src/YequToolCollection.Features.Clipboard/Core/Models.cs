@@ -102,8 +102,10 @@ public sealed record PerAppPolicy
 
 public sealed record PasteTarget(nint RootWindow, nint FocusedWindow, int ProcessId, string? ExecutablePath = null)
 {
-    internal YequToolCollection.Contracts.ForegroundTarget? FrozenTarget { get; init; }
+    internal ClipboardForeground? FrozenTarget { get; init; }
 }
+
+internal readonly record struct ClipboardForeground(nint Handle, uint ProcessId, Guid EditorId = default);
 
 [JsonConverter(typeof(JsonStringEnumConverter<PasteMethod>))]
 public enum PasteMethod

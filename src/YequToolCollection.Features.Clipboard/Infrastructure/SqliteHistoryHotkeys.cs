@@ -1,3 +1,4 @@
+using HotkeyChord = YequToolCollection.Contracts.Ipc.HotkeyChord;
 using YequToolCollection.Features.Clipboard.Core;
 
 namespace YequToolCollection.Features.Clipboard.Infrastructure;
@@ -36,8 +37,8 @@ public sealed partial class SqliteHistoryStore
     {
         item = item.Trim();
         moveToGroup = moveToGroup.Trim();
-        Validate(item, globalItem);
-        Validate(moveToGroup, globalMoveToGroup);
+        Validate(item);
+        Validate(moveToGroup);
         return Mutate((tx, _) =>
         {
             Require(tx, id);
@@ -49,9 +50,9 @@ public sealed partial class SqliteHistoryStore
             return true;
         }, cancellationToken);
 
-        static void Validate(string chord, bool global)
+        static void Validate(string chord)
         {
-            if (chord.Length != 0 && !HotkeyChord.TryParse(chord, out _, out _, allowBare: !global))
+            if (chord.Length != 0 && !HotkeyChord.TryParse(chord, out _, out _))
                 throw new ArgumentException("Invalid clipboard item shortcut.");
         }
     }

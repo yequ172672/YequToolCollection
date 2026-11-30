@@ -1,5 +1,4 @@
 using System.IO;
-using System.Windows.Threading;
 using YequToolCollection.Features.StartMenu.Utilities;
 
 namespace YequToolCollection.Features.StartMenu.Applications;
@@ -7,22 +6,22 @@ namespace YequToolCollection.Features.StartMenu.Applications;
 internal sealed class NativeStartPinWatcher : IDisposable
 {
     private static readonly TimeSpan Debounce = TimeSpan.FromMilliseconds(750);
-    private readonly Dispatcher dispatcher;
+    private readonly SynchronizationContext ui;
     private readonly Func<CancellationToken, Task> sync;
-    private readonly DispatcherTimer timer;
+    private readonly Timer timer;
     private readonly CancellationTokenSource lifetime = new();
     private readonly List<FileSystemWatcher> watchers = [];
     private bool dirty;
     private bool running;
     private bool disposed;
+    private long dueAt;
 
-    internal NativeStartPinWatcher(Dispatcher dispatcher, Func<CancellationToken, Task> sync,
+    internal NativeStartPinWatcher(SynchronizationContext ui, Func<CancellationToken, Task> sync,
         IEnumerable<(string Directory, string Filter, bool Recursive)> sources)
     {
-        this.dispatcher = dispatcher;
+        this.ui = ui;
         this.sync = sync;
-        timer = new DispatcherTimer(DispatcherPriority.Background, dispatcher) { Interval = Debounce };
-        timer.Tick += SyncPending;
+        timer = new(_ => ui.Post(SyncPending, null));
         foreach (var (directory, filter, recursive) in sources)
         {
             if (!Directory.Exists(directory)) continue;
@@ -59,26 +58,33 @@ internal sealed class NativeStartPinWatcher : IDisposable
     }
 
     private void Changed(object sender, FileSystemEventArgs args) => QueueChange();
-    private void QueueChange() => dispatcher.BeginInvoke(DispatcherPriority.Background, MarkDirty);
+    private void QueueChange() => ui.Post(_ => MarkDirty(), null);
 
     internal void MarkDirty()
     {
         if (disposed) return;
         dirty = true;
-        timer.Stop();
+        dueAt = 0;
         RequestPending();
     }
 
     internal void RequestPending()
     {
-        if (dirty && !running && !disposed)
-            timer.Start();
+        if (!dirty || running || disposed || dueAt != 0) return;
+        dueAt = Environment.TickCount64 + (long)Debounce.TotalMilliseconds;
+        timer.Change(Debounce, Timeout.InfiniteTimeSpan);
     }
 
-    private async void SyncPending(object? sender, EventArgs args)
+    private async void SyncPending(object? _)
     {
-        timer.Stop();
         if (!dirty || running || disposed) return;
+        long remaining = dueAt - Environment.TickCount64;
+        if (remaining > 0)
+        {
+            timer.Change(TimeSpan.FromMilliseconds(remaining), Timeout.InfiniteTimeSpan);
+            return;
+        }
+        dueAt = 0;
         dirty = false;
         running = true;
         var token = lifetime.Token;
@@ -103,7 +109,7 @@ internal sealed class NativeStartPinWatcher : IDisposable
     {
         if (disposed) return;
         disposed = true;
-        timer.Stop();
+        timer.Dispose();
         lifetime.Cancel();
         foreach (var watcher in watchers) watcher.Dispose();
         lifetime.Dispose();

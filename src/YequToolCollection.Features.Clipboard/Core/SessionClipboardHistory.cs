@@ -46,6 +46,12 @@ public sealed class SessionClipboardHistory(ISettingsStore settings, IClock cloc
             return Task.FromResult(entries.GetValueOrDefault(id));
     }
 
+    internal void RemoveIfUnchanged(ClipboardEntry original)
+    {
+        lock (gate)
+            if (ReferenceEquals(entries.GetValueOrDefault(original.Id), original)) entries.Remove(original.Id);
+    }
+
     public Task<bool> RemoveAsync(long id, CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();

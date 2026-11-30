@@ -11,6 +11,7 @@ public static class Win10TileMetrics
     public const double GroupWidth = GroupColumns * CellPitch - Gap;
     public const double GroupGap = 16;
     public const double GroupPitch = GroupWidth + GroupGap;
+    public const double TileFolderBottomMargin = 4;
 
     public static double Width(TileSize size) => size.ColumnSpan() * CellPitch - Gap;
 

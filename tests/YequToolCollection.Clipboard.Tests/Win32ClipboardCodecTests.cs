@@ -1,9 +1,8 @@
+using HotkeyChord = YequToolCollection.Contracts.Ipc.HotkeyChord;
 using System.Runtime.InteropServices;
 using System.Buffers.Binary;
 using System.Text;
 using System.Text.RegularExpressions;
-using System.Windows;
-using System.Windows.Media.Imaging;
 using YequToolCollection.Features.Clipboard.Core;
 using YequToolCollection.Features.Clipboard.Infrastructure;
 using Xunit;
@@ -161,12 +160,9 @@ public sealed class Win32ClipboardCodecTests
             expected.CopyTo(dib, 124);
             byte[] png = Assert.IsType<byte[]>(Win32ClipboardCodecs.DibToPng(dib));
             Assert.Equal("png", ClipboardImages.Extension(png));
-            using var stream = new MemoryStream(png);
-            var decoder = new PngBitmapDecoder(stream, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad);
-            var actual = new byte[4];
-            decoder.Frames[0].CopyPixels(new Int32Rect(0, 0, 1, 1), actual, 4, 0);
-            Assert.Equal(expected, actual);
-            Assert.NotNull(Win32ClipboardCodecs.EncodeDibs(png, "png"));
+            var encoded = Win32ClipboardCodecs.EncodeDibs(png, "png");
+            Assert.True(encoded.HasValue);
+            Assert.Equal(expected, encoded.Value.DibV5[124..]);
             Assert.Null(Win32ClipboardCodecs.DibToPng(dib.AsSpan(0, 125)));
             Assert.Equal("Hello 世界",
                 Win32ClipboardCodecs.ReadRtfText(Encoding.ASCII.GetBytes(@"{\rtf1\ansi Hello \u19990?\u30028?}")));
@@ -202,7 +198,7 @@ public sealed class Win32ClipboardCodecTests
         Assert.Null(await port.ReadAsync(staleSequence).WaitAsync(TimeSpan.FromSeconds(10)));
     }
 
-    internal static async Task OnSta(Action action)
+    internal static async Task OnSta(Action action, TimeSpan? timeout = null)
     {
         var completion = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         var thread = new Thread(() =>
@@ -216,7 +212,7 @@ public sealed class Win32ClipboardCodecTests
         }) { IsBackground = true };
         thread.SetApartmentState(ApartmentState.STA);
         thread.Start();
-        try { await completion.Task.WaitAsync(TimeSpan.FromSeconds(10)); }
+        try { await completion.Task.WaitAsync(timeout ?? TimeSpan.FromSeconds(10)); }
         finally
         {
             if (completion.Task.IsCompleted)

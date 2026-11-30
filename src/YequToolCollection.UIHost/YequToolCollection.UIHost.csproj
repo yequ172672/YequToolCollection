@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../Directory.WinUI.props" />
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <SelfContained>false</SelfContained>
+    <DefaultLanguage>en-US</DefaultLanguage>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets/app.ico</ApplicationIcon>
+    <BuildNativeRunner Condition="'$(BuildNativeRunner)' == '' and '$(OS)' == 'Windows_NT'">true</BuildNativeRunner>
+    <RunnerNativeRoot>$(MSBuildThisFileDirectory)..\..\native</RunnerNativeRoot>
+    <RunnerNativeConfiguration Condition="'$(Configuration)' == 'Debug'">Debug</RunnerNativeConfiguration>
+    <RunnerNativeConfiguration Condition="'$(RunnerNativeConfiguration)' == ''">Release</RunnerNativeConfiguration>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../YequToolCollection.Features.Screenshot/YequToolCollection.Features.Screenshot.csproj" />
+    <ProjectReference Include="../YequToolCollection.UI/YequToolCollection.UI.csproj" />
+    <ProjectReference Include="../YequToolCollection.Features.Yanzi/WinUI/YequToolCollection.Features.Yanzi.WinUI.csproj" />
+    <ProjectReference Include="../YequToolCollection.Features.Clipboard/WinUI/YequToolCollection.Features.Clipboard.WinUI.csproj" />
+    <ProjectReference Include="../YequToolCollection.Features.StartMenu/WinUI/YequToolCollection.Features.StartMenu.WinUI.csproj" />
+    <ProjectReference Include="../YequToolCollection.Windows/YequToolCollection.Windows.Ipc.csproj" />
+    <PRIResource Include="../YequToolCollection.UI/Strings/**/*.resw" Link="Strings/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+  <Target Name="BuildRunner" AfterTargets="Build"
+          Condition="'$(BuildNativeRunner)' == 'true' and '$(DesignTimeBuild)' != 'true'">
+    <Exec Command="powershell.exe -NoProfile -File &quot;$(RunnerNativeRoot)\Build-Native.ps1&quot; -Configuration $(RunnerNativeConfiguration) -Component Runner" />
+  </Target>
+</Project>

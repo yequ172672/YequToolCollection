@@ -2,8 +2,6 @@ using Microsoft.Win32;
 using System.IO;
 using System.Security;
 using System.Text.RegularExpressions;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
 using System.Xml.Linq;
 using YequToolCollection.Features.StartMenu.Tiles.Models;
 
@@ -13,58 +11,6 @@ internal static partial class PackagedTileAssetLoader
 {
     private const string AppxApplicationsRegistryPath =
         @"SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Applications";
-
-    public static ImageSource? Load(string packageInstallPath, string appUserModelId, TileSize size)
-    {
-        return LoadAsset(ResolveAssetPath(packageInstallPath, appUserModelId, size));
-    }
-
-    public static (ImageSource? Icon, bool UsesFullTileLogo) LoadTileVisual(
-        string packageInstallPath, string appUserModelId, TileSize size)
-    {
-        var icon = Load(packageInstallPath, appUserModelId, size);
-        return (icon, icon is not null);
-    }
-
-    public static ImageSource? LoadApplicationIcon(string packageInstallPath, string appUserModelId)
-    {
-        return LoadAsset(ResolveApplicationIconAssetPath(packageInstallPath, appUserModelId));
-    }
-
-    public static ImageSource? LoadKnownShellAlias(string launchTarget, TileSize size)
-    {
-        return LoadAsset(ResolveKnownShellAliasAssetPath(launchTarget, size));
-    }
-
-    public static (ImageSource? Icon, bool UsesFullTileLogo) LoadKnownShellAliasTileVisual(
-        string launchTarget, TileSize size)
-    {
-        var icon = LoadKnownShellAlias(launchTarget, size);
-        return (icon, icon is not null);
-    }
-
-    private static ImageSource? LoadAsset(string? path)
-    {
-        if (path is null)
-        {
-            return null;
-        }
-
-        try
-        {
-            var image = new BitmapImage();
-            image.BeginInit();
-            image.CacheOption = BitmapCacheOption.OnLoad;
-            image.UriSource = new Uri(path, UriKind.Absolute);
-            image.EndInit();
-            image.Freeze();
-            return image;
-        }
-        catch (Exception exception) when (exception is ArgumentException or IOException or NotSupportedException)
-        {
-            return null;
-        }
-    }
 
     internal static string? ResolveAssetPath(string packageInstallPath, string appUserModelId, TileSize size)
     {

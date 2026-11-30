@@ -2,6 +2,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Text;
+using YequToolCollection.Features.Clipboard.Core;
 
 namespace YequToolCollection.Features.Clipboard.Infrastructure;
 
@@ -76,6 +77,36 @@ internal static class Win32Windows
         return thread != 0 && GetGUIThreadInfo(thread, ref info) && Root(info.Focus) == root ? info.Focus : 0;
     }
 
+    internal static void ActivateWindow(nint window)
+    {
+        if (SetForegroundWindow(window) || GetForegroundWindow() == window) return;
+        // A low-level Win+V hook can recognize the gesture without owning the last input.
+        // In that case Windows can decline Runner's foreground grant.
+        uint foregroundThread = GetWindowThreadProcessId(GetForegroundWindow(), out _);
+        uint currentThread = GetCurrentThreadId();
+        if (foregroundThread == 0 || foregroundThread == currentThread ||
+            !AttachThreadInput(currentThread, foregroundThread, true)) return;
+        try { SetForegroundWindow(window); }
+        finally { AttachThreadInput(currentThread, foregroundThread, false); }
+    }
+
+    internal static bool RestorePasteFocus(PasteTarget target)
+    {
+        if (GetForegroundWindow() != target.RootWindow) return false;
+        var child = target.FocusedWindow;
+        if (child == 0 || FocusedChild(target.RootWindow) == child) return true;
+        if (Root(child) != target.RootWindow) return false;
+        uint thread = GetWindowThreadProcessId(child, out _);
+        uint current = GetCurrentThreadId();
+        if (thread == 0 || (thread != current && !AttachThreadInput(current, thread, true))) return false;
+        try
+        {
+            if (GetForegroundWindow() == target.RootWindow && Root(child) == target.RootWindow) SetFocus(child);
+        }
+        finally { if (thread != current) AttachThreadInput(current, thread, false); }
+        return FocusedChild(target.RootWindow) == child;
+    }
+
     [StructLayout(LayoutKind.Sequential)]
     private struct GuiThreadInfo
     {
@@ -87,6 +118,9 @@ internal static class Win32Windows
     [DllImport("user32.dll")] internal static extern nint GetForegroundWindow();
     [DllImport("user32.dll")] private static extern nint GetAncestor(nint window, uint flags);
     [DllImport("user32.dll")] private static extern uint GetWindowThreadProcessId(nint window, out uint pid);
+    [DllImport("kernel32.dll")] private static extern uint GetCurrentThreadId();
+    [DllImport("user32.dll")] private static extern bool AttachThreadInput(uint from, uint to, bool attach);
+    [DllImport("user32.dll")] private static extern nint SetFocus(nint window);
     [DllImport("user32.dll", EntryPoint = "GetClassNameW", CharSet = CharSet.Unicode)]
     private static extern int GetClassName(nint window, StringBuilder name, int count);
     [DllImport("user32.dll")] [return: MarshalAs(UnmanagedType.Bool)]

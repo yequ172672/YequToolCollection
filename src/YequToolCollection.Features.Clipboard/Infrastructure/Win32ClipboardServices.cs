@@ -1,5 +1,3 @@
-using System.Windows.Threading;
-using YequToolCollection.Contracts;
 using YequToolCollection.Features.Clipboard.Core;
 
 namespace YequToolCollection.Features.Clipboard.Infrastructure;
@@ -7,15 +5,16 @@ namespace YequToolCollection.Features.Clipboard.Infrastructure;
 /// <summary>Connects profile services and the clipboard STA to the host dispatcher.</summary>
 internal sealed class Win32ClipboardServices : IAsyncDisposable
 {
-    private readonly IClipboardNotifications notifications;
+    private readonly Action<Action> unsubscribe;
     private bool disposed;
 
-    public Win32ClipboardServices(TierStorage profile, ModuleContext context, Dispatcher dispatcher, AppSettings settings)
+    public Win32ClipboardServices(TierStorage profile, HostPasteTargets foreground, HostHotkeys hotkeys,
+        Action<Action> subscribe, Action<Action> unsubscribe, SynchronizationContext ui, AppSettings settings)
     {
-        notifications = context.ClipboardNotifications;
+        this.unsubscribe = unsubscribe;
         var clock = new SystemClock();
-        Foreground = new(context.Foreground);
-        Hotkeys = new(context);
+        Foreground = foreground;
+        Hotkeys = hotkeys;
         Clipboard = new();
         Sound = new();
         SessionHistory = new(profile.Settings, clock);
@@ -24,11 +23,11 @@ internal sealed class Win32ClipboardServices : IAsyncDisposable
         {
             IsPaused = settings.Enabled("clipboardplus.capture_paused")
         };
-        PasteDispatcher = new(dispatcher, Foreground);
+        PasteDispatcher = new(ui, Foreground);
         PasteQueue = new(profile.History, profile.Settings, Clipboard,
             new Win32PastePayloadResolver(profile.Attachments), PasteDispatcher, SessionHistory, echoes, Sound);
-        ItemShortcuts = new(profile.History, SessionHistory, Hotkeys, PasteQueue, Foreground, dispatcher);
-        notifications.Updated += OnClipboardUpdated;
+        ItemShortcuts = new(profile.History, SessionHistory, Hotkeys, PasteQueue, Foreground, ui);
+        subscribe(OnClipboardUpdated);
     }
 
     public Win32ClipboardPort Clipboard { get; }
@@ -45,7 +44,7 @@ internal sealed class Win32ClipboardServices : IAsyncDisposable
 
     public void Disconnect()
     {
-        notifications.Updated -= OnClipboardUpdated;
+        unsubscribe(OnClipboardUpdated);
         Capture.IsPaused = true;
     }
 

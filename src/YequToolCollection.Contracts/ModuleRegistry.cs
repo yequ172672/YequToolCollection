@@ -1,6 +1,6 @@
-namespace YequToolCollection.Contracts;
+namespace YequToolCollection.Contracts.Core;
 
-/// <summary>The host owns the registered modules and serializes lifecycle calls on its dispatcher.</summary>
+/// <summary>The host owns the registered modules and serializes lifecycle calls for its modules.</summary>
 public sealed class ModuleRegistry : IAsyncDisposable
 {
     private readonly Dictionary<string, IUtilityModule> modules = new(StringComparer.OrdinalIgnoreCase);

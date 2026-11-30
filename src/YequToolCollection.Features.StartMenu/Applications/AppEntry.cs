@@ -2,16 +2,12 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.IO;
 using System.Runtime.CompilerServices;
-using System.Windows.Media;
-using YequToolCollection.Features.StartMenu.Icons;
-using YequToolCollection.Features.StartMenu.Shell;
 
 namespace YequToolCollection.Features.StartMenu.Applications;
 
 public sealed class AppEntry : INotifyPropertyChanged, IApplicationListItem
 {
     private bool _isExpanded;
-    private ImageSource? _icon;
 
     public required string Name { get; init; }
     public required string LaunchTarget { get; init; }
@@ -20,21 +16,6 @@ public sealed class AppEntry : INotifyPropertyChanged, IApplicationListItem
     public required string Initial { get; init; }
     public required DateTime AddedAt { get; init; }
 
-    public ImageSource? Icon
-    {
-        get => _icon;
-        set
-        {
-            if (ReferenceEquals(_icon, value))
-            {
-                return;
-            }
-
-            _icon = value;
-            OnPropertyChanged();
-        }
-    }
-
     public string PackageInstallPath { get; init; } = string.Empty;
     public string AppUserModelId { get; init; } = string.Empty;
     public string CatalogIdentity { get; init; } = string.Empty;
@@ -42,10 +23,6 @@ public sealed class AppEntry : INotifyPropertyChanged, IApplicationListItem
     public ObservableCollection<AppEntry> Children { get; init; } = [];
 
     public bool IsFolder => Children.Count > 0;
-
-    public bool CanUninstall => AppUninstaller.CanUninstall(this);
-
-    public bool CanPinToTaskbar => TaskbarPinner.CanPin(this);
 
     public bool CanOpenFileLocation
     {
@@ -80,7 +57,7 @@ public sealed class AppEntry : INotifyPropertyChanged, IApplicationListItem
 
     public event PropertyChangedEventHandler? PropertyChanged;
 
-    public static AppEntry Application(string name, string launchTarget, DateTime addedAt, ImageSource? icon = null,
+    public static AppEntry Application(string name, string launchTarget, DateTime addedAt,
         string packageInstallPath = "", string appUserModelId = "", bool isCustom = false,
         string catalogIdentity = "")
     {
@@ -92,7 +69,6 @@ public sealed class AppEntry : INotifyPropertyChanged, IApplicationListItem
             SortLetter = sortLetter,
             Initial = initial,
             AddedAt = addedAt,
-            Icon = icon,
             PackageInstallPath = packageInstallPath,
             AppUserModelId = appUserModelId,
             CatalogIdentity = catalogIdentity,
@@ -110,7 +86,6 @@ public sealed class AppEntry : INotifyPropertyChanged, IApplicationListItem
             SortLetter = sortLetter,
             Initial = initial,
             AddedAt = DateTime.MinValue,
-            Icon = Win10FolderIcon.Image,
             Children = new ObservableCollection<AppEntry>(children),
         };
     }
@@ -129,6 +104,30 @@ public sealed class AppEntry : INotifyPropertyChanged, IApplicationListItem
             {
                 yield return child;
             }
+        }
+    }
+
+    internal static IReadOnlyList<AppEntry> VisibleCatalog(IEnumerable<AppEntry> entries, IReadOnlySet<string> hidden)
+    {
+        var shown = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        return Filter(entries);
+
+        AppEntry[] Filter(IEnumerable<AppEntry> level)
+        {
+            var visible = new List<AppEntry>();
+            foreach (var entry in level)
+            {
+                if (entry.IsFolder)
+                {
+                    var children = Filter(entry.Children);
+                    if (children.Length > 0) visible.Add(Folder(entry.Name, children));
+                    continue;
+                }
+                var identity = string.IsNullOrEmpty(entry.CatalogIdentity)
+                    ? LaunchTargetIdentity.GetKey(entry.LaunchTarget) : entry.CatalogIdentity;
+                if (!hidden.Contains(identity) && shown.Add(identity)) visible.Add(entry);
+            }
+            return visible.ToArray();
         }
     }
 
