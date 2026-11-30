@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsTestProject>true</IsTestProject>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/YequToolCollection.Features.Yanzi/YequToolCollection.Features.Yanzi.csproj" />
+    <ProjectReference Include="../../src/YequToolCollection.Contracts/YequToolCollection.Contracts.csproj" />
+    <Compile Include="../../src/YequToolCollection.Features.Yanzi/WinUI/YanziInput.cs" Link="YanziInput.cs" />
+    <Compile Include="../../src/YequToolCollection.Features.Yanzi/WinUI/DesktopSearchProviders.cs" Link="DesktopSearchProviders.cs" />
+    <ProjectReference Include="../../src/YequToolCollection.Features.Yanzi/ScriptHost/YequToolCollection.Yanzi.ScriptHost.csproj" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

@@ -4,5 +4,6 @@ obj/
 *.user
 TestResults/
 .artifacts/
+.tmp/
 publish/
 native/out/

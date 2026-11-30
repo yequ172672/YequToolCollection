@@ -1,0 +1,2346 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="ProductName" xml:space="preserve">
+    <value>YequToolCollection</value>
+  </data>
+  <data name="SettingsTitle" xml:space="preserve">
+    <value>YequToolCollection · Settings</value>
+  </data>
+  <data name="History" xml:space="preserve">
+    <value>Clipboard history</value>
+  </data>
+  <data name="ShowHistory" xml:space="preserve">
+    <value>Show history</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="SearchHint" xml:space="preserve">
+    <value>Search text, tag: or note:</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Exit" xml:space="preserve">
+    <value>Exit</value>
+  </data>
+  <data name="Hide" xml:space="preserve">
+    <value>Hide</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>Pause capture</value>
+  </data>
+  <data name="Resume" xml:space="preserve">
+    <value>Resume capture</value>
+  </data>
+  <data name="Paused" xml:space="preserve">
+    <value>Clipboard capture is paused.</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="Text" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="Image" xml:space="preserve">
+    <value>Image</value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>File</value>
+  </data>
+  <data name="Url" xml:space="preserve">
+    <value>URL</value>
+  </data>
+  <data name="Code" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="Video" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="RichText" xml:space="preserve">
+    <value>Rich text</value>
+  </data>
+  <data name="AllTags" xml:space="preserve">
+    <value>All tags</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="EmptyHistory" xml:space="preserve">
+    <value>No matching clips</value>
+  </data>
+  <data name="SelectClip" xml:space="preserve">
+    <value>Select a clip to preview it.</value>
+  </data>
+  <data name="Sensitive" xml:space="preserve">
+    <value>Sensitive clip</value>
+  </data>
+  <data name="Reveal" xml:space="preserve">
+    <value>Reveal</value>
+  </data>
+  <data name="Unavailable" xml:space="preserve">
+    <value>This clip is unavailable.</value>
+  </data>
+  <data name="Missing" xml:space="preserve">
+    <value>Missing</value>
+  </data>
+  <data name="OpenFile" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="RevealFile" xml:space="preserve">
+    <value>Reveal in Explorer</value>
+  </data>
+  <data name="SaveAs" xml:space="preserve">
+    <value>Save as…</value>
+  </data>
+  <data name="AllFiles" xml:space="preserve">
+    <value>All files</value>
+  </data>
+  <data name="Note" xml:space="preserve">
+    <value>Note</value>
+  </data>
+  <data name="Tags" xml:space="preserve">
+    <value>Tags</value>
+  </data>
+  <data name="TagHint" xml:space="preserve">
+    <value>Separate tags with commas</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Pin" xml:space="preserve">
+    <value>Pin</value>
+  </data>
+  <data name="Unpin" xml:space="preserve">
+    <value>Unpin</value>
+  </data>
+  <data name="Paste" xml:space="preserve">
+    <value>Paste</value>
+  </data>
+  <data name="PlainPaste" xml:space="preserve">
+    <value>Paste as plain text</value>
+  </data>
+  <data name="CopyOnly" xml:space="preserve">
+    <value>Copy only</value>
+  </data>
+  <data name="Sticker" xml:space="preserve">
+    <value>Pop out as sticker</value>
+  </data>
+  <data name="StickerTitle" xml:space="preserve">
+    <value>ClipboardPlus · Clipboard sticker</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="ZoomOut" xml:space="preserve">
+    <value>Zoom out</value>
+  </data>
+  <data name="ZoomIn" xml:space="preserve">
+    <value>Zoom in</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="Clipboard" xml:space="preserve">
+    <value>Clipboard</value>
+  </data>
+  <data name="Hotkeys" xml:space="preserve">
+    <value>Hotkeys</value>
+  </data>
+  <data name="Appearance" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="Data" xml:space="preserve">
+    <value>Data and retention</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Autostart" xml:space="preserve">
+    <value>Start at sign-in</value>
+  </data>
+  <data name="Silent" xml:space="preserve">
+    <value>Start in the tray</value>
+  </data>
+  <data name="CaptureRich" xml:space="preserve">
+    <value>Capture rich text</value>
+  </data>
+  <data name="CaptureFiles" xml:space="preserve">
+    <value>Capture files</value>
+  </data>
+  <data name="MousePaste" xml:space="preserve">
+    <value>Mouse paste mode</value>
+  </data>
+  <data name="Formatted" xml:space="preserve">
+    <value>With formatting</value>
+  </data>
+  <data name="Plain" xml:space="preserve">
+    <value>Plain text</value>
+  </data>
+  <data name="MoveTop" xml:space="preserve">
+    <value>Move to top after paste</value>
+  </data>
+  <data name="DeleteAfter" xml:space="preserve">
+    <value>Delete eligible clips after paste</value>
+  </data>
+  <data name="SequentialPaste" xml:space="preserve">
+    <value>Sequential paste</value>
+  </data>
+  <data name="QueueMode" xml:space="preserve">
+    <value>Queue clips for sequential paste as they are captured</value>
+  </data>
+  <data name="Queued" xml:space="preserve">
+    <value>{0} queued</value>
+  </data>
+  <data name="Enqueue" xml:space="preserve">
+    <value>Add to paste queue</value>
+  </data>
+  <data name="ResetQueue" xml:space="preserve">
+    <value>Clear queue</value>
+  </data>
+  <data name="EmptyQueue" xml:space="preserve">
+    <value>The paste queue is empty.</value>
+  </data>
+  <data name="QuickPaste" xml:space="preserve">
+    <value>Number quick paste</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Disabled</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="Light" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="Dark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="System" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="Translucency" xml:space="preserve">
+    <value>Frosted translucency</value>
+  </data>
+  <data name="Opacity" xml:space="preserve">
+    <value>Frosted tint opacity (%)</value>
+  </data>
+  <data name="Compact" xml:space="preserve">
+    <value>Compact list</value>
+  </data>
+  <data name="Placement" xml:space="preserve">
+    <value>Window placement</value>
+  </data>
+  <data name="Cursor" xml:space="preserve">
+    <value>Follow cursor</value>
+  </data>
+  <data name="Remembered" xml:space="preserve">
+    <value>Remember position</value>
+  </data>
+  <data name="DockLeft" xml:space="preserve">
+    <value>Dock left</value>
+  </data>
+  <data name="DockRight" xml:space="preserve">
+    <value>Dock right</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>Profile database</value>
+  </data>
+  <data name="Persistent" xml:space="preserve">
+    <value>Keep history after exit</value>
+  </data>
+  <data name="LimitEnabled" xml:space="preserve">
+    <value>Limit history size</value>
+  </data>
+  <data name="MaxItems" xml:space="preserve">
+    <value>Maximum eligible items</value>
+  </data>
+  <data name="KeepImages" xml:space="preserve">
+    <value>Keep images indefinitely</value>
+  </data>
+  <data name="ImageHours" xml:space="preserve">
+    <value>Image retention (hours)</value>
+  </data>
+  <data name="ClearHistory" xml:space="preserve">
+    <value>Clear history…</value>
+  </data>
+  <data name="ClearConfirm" xml:space="preserve">
+    <value>Delete all unpinned, untagged clips from history?</value>
+  </data>
+  <data name="OpenFolder" xml:space="preserve">
+    <value>Open data folder</value>
+  </data>
+  <data name="ChooseProfile" xml:space="preserve">
+    <value>Choose a clipboard profile</value>
+  </data>
+  <data name="ChooseProfileHint" xml:space="preserve">
+    <value>Choose where ClipboardPlus will store history and settings.</value>
+  </data>
+  <data name="OwnProfile" xml:space="preserve">
+    <value>Use ClipboardPlus profile</value>
+  </data>
+  <data name="TierProfile" xml:space="preserve">
+    <value>Use TieZ profile</value>
+  </data>
+  <data name="TierConflict" xml:space="preserve">
+    <value>TieZ is using this profile. ClipboardPlus has suspended access. Close TieZ and retry, or use the ClipboardPlus profile.</value>
+  </data>
+  <data name="Retry" xml:space="preserve">
+    <value>Retry</value>
+  </data>
+  <data name="StartupError" xml:space="preserve">
+    <value>ClipboardPlus could not open the profile.</value>
+  </data>
+  <data name="HistoryError" xml:space="preserve">
+    <value>Could not load clipboard history.</value>
+  </data>
+  <data name="ActionError" xml:space="preserve">
+    <value>The action could not be completed.</value>
+  </data>
+  <data name="SettingsError" xml:space="preserve">
+    <value>Could not apply the settings. Previous values were restored.</value>
+  </data>
+  <data name="RollbackError" xml:space="preserve">
+    <value>Some previous system settings could not be restored.</value>
+  </data>
+  <data name="InvalidValue" xml:space="preserve">
+    <value>Enter a valid value.</value>
+  </data>
+  <data name="HotkeyConflict" xml:space="preserve">
+    <value>The shortcut is already in use or reserved by Windows.</value>
+  </data>
+  <data name="HotkeyHint" xml:space="preserve">
+    <value>Click to record a key or shortcut. Press Esc to cancel.</value>
+  </data>
+  <data name="RecordModifier" xml:space="preserve"><value>Press Ctrl, Alt, Shift or Win…</value></data>
+  <data name="RecordHotkey" xml:space="preserve">
+    <value>Press a key or shortcut…</value>
+  </data>
+  <data name="NoHotkey" xml:space="preserve">
+    <value>Unassigned</value>
+  </data>
+  <data name="ClearHotkey" xml:space="preserve">
+    <value>Clear shortcut</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>Copied to the clipboard.</value>
+  </data>
+  <data name="PasteRejected" xml:space="preserve">
+    <value>Copied to the clipboard. Paste manually in the target app.</value>
+  </data>
+  <data name="LoadMore" xml:space="preserve">
+    <value>Load more</value>
+  </data>
+  <data name="Loading" xml:space="preserve">
+    <value>Loading…</value>
+  </data>
+  <data name="ElevatedAutostart" xml:space="preserve">
+    <value>Start with administrator privileges</value>
+  </data>
+  <data name="RestartAdmin" xml:space="preserve">
+    <value>Restart as administrator</value>
+  </data>
+  <data name="AdminRequired" xml:space="preserve">
+    <value>Restart as administrator to enable elevated startup.</value>
+  </data>
+  <data name="AlreadyAdmin" xml:space="preserve">
+    <value>ClipboardPlus already has administrator privileges.</value>
+  </data>
+  <data name="RestartCancelled" xml:space="preserve">
+    <value>Administrator restart canceled.</value>
+  </data>
+  <data name="HideTray" xml:space="preserve">
+    <value>Hide tray icon</value>
+  </data>
+  <data name="CopySound" xml:space="preserve">
+    <value>Clipboard sounds</value>
+  </data>
+  <data name="PasteSound" xml:space="preserve">
+    <value>Play a sound on paste</value>
+  </data>
+  <data name="SoundVolume" xml:space="preserve">
+    <value>Sound volume (%)</value>
+  </data>
+  <data name="ShowSearchBox" xml:space="preserve">
+    <value>Show search bar</value>
+  </data>
+  <data name="ShowBackToTop" xml:space="preserve">
+    <value>Show back-to-top button</value>
+  </data>
+  <data name="EnableEmoji" xml:space="preserve">
+    <value>Enable emoji panel</value>
+  </data>
+  <data name="EnableTagManager" xml:space="preserve">
+    <value>Enable tag manager</value>
+  </data>
+  <data name="ArrowSelection" xml:space="preserve">
+    <value>Select items with arrow keys</value>
+  </data>
+  <data name="IdleLightMode" xml:space="preserve">
+    <value>Release the hidden history window when idle</value>
+  </data>
+  <data name="IdleMinutes" xml:space="preserve">
+    <value>Hidden window timeout (minutes)</value>
+  </data>
+  <data name="ResetDefaults" xml:space="preserve">
+    <value>Reset defaults</value>
+  </data>
+  <data name="ResetConfirm" xml:space="preserve">
+    <value>Reset the preferences and connection settings on these pages to their defaults? Your clipboard history and saved AI profiles are kept.</value>
+  </data>
+  <data name="DefaultsRestored" xml:space="preserve">
+    <value>Default settings restored.</value>
+  </data>
+  <data name="Deduplicate" xml:space="preserve">
+    <value>Deduplicate captured clips</value>
+  </data>
+  <data name="PasteMethod" xml:space="preserve">
+    <value>Paste method</value>
+  </data>
+  <data name="Automatic" xml:space="preserve">
+    <value>Automatic</value>
+  </data>
+  <data name="GamePaste" xml:space="preserve">
+    <value>Game mode</value>
+  </data>
+  <data name="LeftRich" xml:space="preserve">
+    <value>Left formatted, right plain</value>
+  </data>
+  <data name="LeftPlain" xml:space="preserve">
+    <value>Left plain, right formatted</value>
+  </data>
+  <data name="TransientPaste" xml:space="preserve">
+    <value>Restore the clipboard after pasting</value>
+  </data>
+  <data name="RichSnapshot" xml:space="preserve">
+    <value>Rich text snapshot preview</value>
+  </data>
+  <data name="PrivacyProtection" xml:space="preserve">
+    <value>Mask sensitive items in history</value>
+  </data>
+  <data name="AutoTagSensitive" xml:space="preserve">
+    <value>Automatically tag sensitive items</value>
+  </data>
+  <data name="SensitiveKinds" xml:space="preserve">
+    <value>Sensitive match types</value>
+  </data>
+  <data name="SensitiveRules" xml:space="preserve">
+    <value>Custom sensitive patterns</value>
+  </data>
+  <data name="SensitiveSyntax" xml:space="preserve">
+    <value>Enter one regular expression per line. Match types are comma-separated, for example phone,idcard,email,secret.</value>
+  </data>
+  <data name="MaskPrefix" xml:space="preserve">
+    <value>Visible leading characters</value>
+  </data>
+  <data name="MaskSuffix" xml:space="preserve">
+    <value>Visible trailing characters</value>
+  </data>
+  <data name="MaskEmailDomain" xml:space="preserve">
+    <value>Mask email domains</value>
+  </data>
+  <data name="GlobalCleanup" xml:space="preserve">
+    <value>Global capture rules</value>
+  </data>
+  <data name="CleanupSyntax" xml:space="preserve">
+    <value>Enter one pattern =&gt; replacement per line. Add a line reading # action: ignore above a pattern to skip capture when it matches.</value>
+  </data>
+  <data name="PerAppRules" xml:space="preserve">
+    <value>Per-app capture rules</value>
+  </data>
+  <data name="AddRule" xml:space="preserve">
+    <value>Add rule</value>
+  </data>
+  <data name="EditRule" xml:space="preserve">
+    <value>Edit rule</value>
+  </data>
+  <data name="RemoveRule" xml:space="preserve">
+    <value>Remove rule</value>
+  </data>
+  <data name="InvalidRules" xml:space="preserve">
+    <value>The saved per-app rules could not be read.</value>
+  </data>
+  <data name="Enabled" xml:space="preserve">
+    <value>Enabled</value>
+  </data>
+  <data name="AppName" xml:space="preserve">
+    <value>Application name</value>
+  </data>
+  <data name="AppPath" xml:space="preserve">
+    <value>Executable path</value>
+  </data>
+  <data name="RuleAction" xml:space="preserve">
+    <value>Rule action</value>
+  </data>
+  <data name="Replace" xml:space="preserve">
+    <value>Replace matching text</value>
+  </data>
+  <data name="Ignore" xml:space="preserve">
+    <value>Ignore capture</value>
+  </data>
+  <data name="AppRuleTargetRequired" xml:space="preserve">
+    <value>Enter an application name or executable path.</value>
+  </data>
+  <data name="SelectContentType" xml:space="preserve">
+    <value>Select at least one content type.</value>
+  </data>
+  <data name="WinVTakeover" xml:space="preserve">
+    <value>Open ClipboardPlus with Win+V</value>
+  </data>
+  <data name="ItemShortcuts" xml:space="preserve">
+    <value>Item and group shortcuts</value>
+  </data>
+  <data name="ItemShortcutsHint" xml:space="preserve">
+    <value>Find a saved clip to give it a paste shortcut or use it as a group shortcut anchor.</value>
+  </data>
+  <data name="FindClips" xml:space="preserve">
+    <value>Find clips</value>
+  </data>
+  <data name="AssignedShortcuts" xml:space="preserve">
+    <value>Show assigned</value>
+  </data>
+  <data name="EditItemShortcuts" xml:space="preserve">
+    <value>Edit shortcuts</value>
+  </data>
+  <data name="ItemPasteShortcut" xml:space="preserve">
+    <value>Paste this clip</value>
+  </data>
+  <data name="GlobalItemShortcut" xml:space="preserve">
+    <value>Global paste shortcut</value>
+  </data>
+  <data name="GroupShortcut" xml:space="preserve">
+    <value>Move to group</value>
+  </data>
+  <data name="GroupDestination" xml:space="preserve">
+    <value>Destination tag</value>
+  </data>
+  <data name="GlobalGroupShortcut" xml:space="preserve">
+    <value>Global group shortcut</value>
+  </data>
+  <data name="GroupTagRequired" xml:space="preserve">
+    <value>Add an ordinary tag to the clip before setting a group shortcut.</value>
+  </data>
+  <data name="ItemChordHint" xml:space="preserve">
+    <value>Enter a shortcut such as Ctrl+Alt+J. A local shortcut may use a single key. Leave a field blank to clear it.</value>
+  </data>
+  <data name="ShortcutsSaved" xml:space="preserve">
+    <value>Shortcuts saved.</value>
+  </data>
+  <data name="ListBorder" xml:space="preserve">
+    <value>Show list border</value>
+  </data>
+  <data name="SourceIcons" xml:space="preserve">
+    <value>Show source application icons</value>
+  </data>
+  <data name="HideInactiveActions" xml:space="preserve">
+    <value>Hide actions on unselected clips</value>
+  </data>
+  <data name="CompactTime" xml:space="preserve">
+    <value>Show time in compact mode</value>
+  </data>
+  <data name="SplitView" xml:space="preserve">
+    <value>Show list and detail side by side</value>
+  </data>
+  <data name="BodyFontSize" xml:space="preserve">
+    <value>Clip text size</value>
+  </data>
+  <data name="TagFontSize" xml:space="preserve">
+    <value>Tag text size</value>
+  </data>
+  <data name="DefaultApps" xml:space="preserve">
+    <value>Open with</value>
+  </data>
+  <data name="DefaultAppsHint" xml:space="preserve">
+    <value>Choose an executable for each content type. Leave it blank to use the default behavior.</value>
+  </data>
+  <data name="Browse" xml:space="preserve">
+    <value>Browse…</value>
+  </data>
+  <data name="ExecutableFilter" xml:space="preserve">
+    <value>Windows applications</value>
+  </data>
+  <data name="BackupProfile" xml:space="preserve">
+    <value>Back up profile</value>
+  </data>
+  <data name="BackupComplete" xml:space="preserve">
+    <value>Profile backup saved.</value>
+  </data>
+  <data name="MoveProfile" xml:space="preserve">
+    <value>Change data folder</value>
+  </data>
+  <data name="MoveProfileHint" xml:space="preserve">
+    <value>Copy the current profile to the selected folder and switch ClipboardPlus to that folder? The original folder is kept.</value>
+  </data>
+  <data name="RestoreProfile" xml:space="preserve">
+    <value>Restore backup</value>
+  </data>
+  <data name="SelectBackup" xml:space="preserve">
+    <value>Select backup folder</value>
+  </data>
+  <data name="SelectRestoreTarget" xml:space="preserve">
+    <value>Select a new profile folder</value>
+  </data>
+  <data name="RestoreProfileHint" xml:space="preserve">
+    <value>Restore the backup into the selected folder and switch to it? The current profile is kept.</value>
+  </data>
+  <data name="InvalidProfileDirectory" xml:space="preserve">
+    <value>Choose a separate data folder outside the active profile and TieZ folders.</value>
+  </data>
+  <data name="DataImportExport" xml:space="preserve">
+    <value>Import and export</value>
+  </data>
+  <data name="ImportDitto" xml:space="preserve">
+    <value>Import Ditto database</value>
+  </data>
+  <data name="DittoFilter" xml:space="preserve">
+    <value>Ditto databases and exports (*.db, *.db3, *.dto)</value>
+  </data>
+  <data name="DittoComplete" xml:space="preserve">
+    <value>Imported {0}. Duplicates {1}. Unsupported {2}.</value>
+  </data>
+  <data name="ImportTiezx" xml:space="preserve">
+    <value>Import .tiezx</value>
+  </data>
+  <data name="ExportTiezx" xml:space="preserve">
+    <value>Export .tiezx</value>
+  </data>
+  <data name="TiezxFilter" xml:space="preserve">
+    <value>Encrypted TieZ archives</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="RepeatPassword" xml:space="preserve">
+    <value>Confirm password</value>
+  </data>
+  <data name="PasswordRequired" xml:space="preserve">
+    <value>Enter a password.</value>
+  </data>
+  <data name="PasswordMismatch" xml:space="preserve">
+    <value>The passwords differ.</value>
+  </data>
+  <data name="ImportPlaintextHint" xml:space="preserve">
+    <value>Ordinary imported clips are stored as readable text in the destination database.</value>
+  </data>
+  <data name="ChooseNewFile" xml:space="preserve">
+    <value>Choose a new filename for the archive.</value>
+  </data>
+  <data name="TransferComplete" xml:space="preserve">
+    <value>Transferred {0}. Excluded {1}.</value>
+  </data>
+  <data name="ContentType" xml:space="preserve">
+    <value>Content type</value>
+  </data>
+  <data name="FilterTag" xml:space="preserve">
+    <value>Tag (blank for untagged clips)</value>
+  </data>
+  <data name="FilterAge" xml:space="preserve">
+    <value>Older than (days)</value>
+  </data>
+  <data name="ClearFilterHint" xml:space="preserve">
+    <value>Pinned or unreadable clips are kept. Leave the age blank to match any date.</value>
+  </data>
+  <data name="ClearFilteredConfirm" xml:space="preserve">
+    <value>Permanently clear unpinned clips that match these filters?</value>
+  </data>
+  <data name="ClearComplete" xml:space="preserve">
+    <value>Removed {0} clips.</value>
+  </data>
+  <data name="SyncTransfer" xml:space="preserve">
+    <value>Sync and transfer</value>
+  </data>
+  <data name="MqttSync" xml:space="preserve">
+    <value>MQTT verification code sync</value>
+  </data>
+  <data name="MqttEnabled" xml:space="preserve">
+    <value>Receive verification codes</value>
+  </data>
+  <data name="MqttServer" xml:space="preserve">
+    <value>Broker address</value>
+  </data>
+  <data name="MqttProtocol" xml:space="preserve">
+    <value>Protocol</value>
+  </data>
+  <data name="Port" xml:space="preserve">
+    <value>Port</value>
+  </data>
+  <data name="MqttPath" xml:space="preserve">
+    <value>WebSocket path</value>
+  </data>
+  <data name="MqttTopic" xml:space="preserve">
+    <value>MQTT topic</value>
+  </data>
+  <data name="Username" xml:space="preserve">
+    <value>Username</value>
+  </data>
+  <data name="MqttNotify" xml:space="preserve">
+    <value>Notify when a code arrives</value>
+  </data>
+  <data name="MqttReceived" xml:space="preserve">
+    <value>Verification code copied to the clipboard.</value>
+  </data>
+  <data name="MqttError" xml:space="preserve">
+    <value>MQTT could not start. Check the broker and credentials.</value>
+  </data>
+  <data name="WebDav" xml:space="preserve">
+    <value>WebDAV cloud sync</value>
+  </data>
+  <data name="WebDavEnabled" xml:space="preserve">
+    <value>Enable WebDAV sync</value>
+  </data>
+  <data name="SyncAutomatic" xml:space="preserve">
+    <value>Sync automatically</value>
+  </data>
+  <data name="SyncInterval" xml:space="preserve">
+    <value>Sync interval (seconds)</value>
+  </data>
+  <data name="WebDavUrl" xml:space="preserve">
+    <value>WebDAV server URL</value>
+  </data>
+  <data name="WebDavBasePath" xml:space="preserve">
+    <value>Remote folder</value>
+  </data>
+  <data name="E2eKey" xml:space="preserve">
+    <value>End-to-end encryption key</value>
+  </data>
+  <data name="GenerateE2e" xml:space="preserve">
+    <value>Generate or rotate key</value>
+  </data>
+  <data name="ReplaceE2e" xml:space="preserve">
+    <value>Generate a replacement key? Devices using the old key will need the new key to read future sync data.</value>
+  </data>
+  <data name="CopyE2e" xml:space="preserve">
+    <value>Copy key</value>
+  </data>
+  <data name="SyncNow" xml:space="preserve">
+    <value>Sync now</value>
+  </data>
+  <data name="SyncDisabled" xml:space="preserve">
+    <value>Enable WebDAV sync before syncing.</value>
+  </data>
+  <data name="SyncComplete" xml:space="preserve">
+    <value>Uploaded {0}. Applied {1}. Unreadable {2}.</value>
+  </data>
+  <data name="LanTransfer" xml:space="preserve">
+    <value>LAN transfer</value>
+  </data>
+  <data name="LanEnabled" xml:space="preserve">
+    <value>Enable LAN server</value>
+  </data>
+  <data name="LanInterface" xml:space="preserve">
+    <value>Network interface</value>
+  </data>
+  <data name="LanSavePath" xml:space="preserve">
+    <value>Received files folder</value>
+  </data>
+  <data name="LanError" xml:space="preserve">
+    <value>The LAN server could not start. Check its port and save folder.</value>
+  </data>
+  <data name="LanInterfaceUnavailable" xml:space="preserve">
+    <value>Choose an available LAN address.</value>
+  </data>
+  <data name="LanDisabled" xml:space="preserve">
+    <value>Enable the LAN server first.</value>
+  </data>
+  <data name="QrPayload" xml:space="preserve">
+    <value>Pairing QR payload</value>
+  </data>
+  <data name="CopyPairing" xml:space="preserve">
+    <value>Copy pairing link</value>
+  </data>
+  <data name="LanPeers" xml:space="preserve">
+    <value>Connected peers ({0}) {1}</value>
+  </data>
+  <data name="LanChat" xml:space="preserve">
+    <value>LAN chat</value>
+  </data>
+  <data name="LanMessage" xml:space="preserve">
+    <value>Message to connected peers</value>
+  </data>
+  <data name="SendMessage" xml:space="preserve">
+    <value>Send message</value>
+  </data>
+  <data name="SendFiles" xml:space="preserve">
+    <value>Send files</value>
+  </data>
+  <data name="SharedFiles" xml:space="preserve">
+    <value>ClipboardPlus files</value>
+  </data>
+  <data name="AboutUpdates" xml:space="preserve">
+    <value>About and updates</value>
+  </data>
+  <data name="About" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="AboutReserved" xml:space="preserve">
+    <value>Windows clipboard history, pinned clips, and device transfer.</value>
+  </data>
+  <data name="UpdateCheck" xml:space="preserve">
+    <value>Update check</value>
+  </data>
+  <data name="GitHubOwner" xml:space="preserve">
+    <value>GitHub owner</value>
+  </data>
+  <data name="GitHubRepo" xml:space="preserve">
+    <value>GitHub repository</value>
+  </data>
+  <data name="UpdateChannel" xml:space="preserve">
+    <value>Release channel</value>
+  </data>
+  <data name="Stable" xml:space="preserve">
+    <value>Stable</value>
+  </data>
+  <data name="Beta" xml:space="preserve">
+    <value>Beta</value>
+  </data>
+  <data name="IdleAutoUpdate" xml:space="preserve">
+    <value>Check for updates while idle</value>
+  </data>
+  <data name="UpdateRepoHint" xml:space="preserve">
+    <value>Enter the owner and repository for GitHub Releases. Leave them blank until a release repository is available.</value>
+  </data>
+  <data name="CheckNow" xml:space="preserve">
+    <value>Check now</value>
+  </data>
+  <data name="ReleasePage" xml:space="preserve">
+    <value>Open release page</value>
+  </data>
+  <data name="UpToDate" xml:space="preserve">
+    <value>ClipboardPlus is up to date.</value>
+  </data>
+  <data name="NoRelease" xml:space="preserve">
+    <value>No releases were found for this channel.</value>
+  </data>
+  <data name="UpdateUnconfigured" xml:space="preserve">
+    <value>Set the GitHub owner and repository to check for updates.</value>
+  </data>
+  <data name="UpdateAvailable" xml:space="preserve">
+    <value>A ClipboardPlus update is available.</value>
+  </data>
+  <data name="UpdateAvailableVersion" xml:space="preserve">
+    <value>Update {0} is available.</value>
+  </data>
+  <data name="MigrationSourceRequired" xml:space="preserve">
+    <value>Choose a TieZ profile to copy into ClipboardPlus.</value>
+  </data>
+  <data name="FilePreviewTruncated" xml:space="preserve">
+    <value>Showing the first 32,768 characters.</value>
+  </data>
+  <data name="ReorderPinnedClip" xml:space="preserve">
+    <value>Drag to reorder pinned clips</value>
+  </data>
+  <data name="SortHistory" xml:space="preserve">
+    <value>Sort history</value>
+  </data>
+  <data name="SortActivity" xml:space="preserve">
+    <value>Recent activity</value>
+  </data>
+  <data name="SortCreated" xml:space="preserve">
+    <value>Created</value>
+  </data>
+  <data name="SortLastUsed" xml:space="preserve">
+    <value>Last used</value>
+  </data>
+  <data name="SortUsage" xml:space="preserve">
+    <value>Usage count</value>
+  </data>
+  <data name="SortManual" xml:space="preserve">
+    <value>Manual</value>
+  </data>
+  <data name="KeepWindowOpen" xml:space="preserve">
+    <value>Stay on top</value>
+  </data>
+  <data name="KeepWindowOpenHint" xml:space="preserve">
+    <value>Keep history visible when another window is active.</value>
+  </data>
+  <data name="NewClip" xml:space="preserve">
+    <value>New clip</value>
+  </data>
+  <data name="TagManager" xml:space="preserve">
+    <value>Manage tags</value>
+  </data>
+  <data name="EmojiPanel" xml:space="preserve">
+    <value>Emoji</value>
+  </data>
+  <data name="ScrollToTop" xml:space="preserve">
+    <value>Back to top</value>
+  </data>
+  <data name="EditClip" xml:space="preserve">
+    <value>Edit clip</value>
+  </data>
+  <data name="OpenDefault" xml:space="preserve">
+    <value>Open in default app</value>
+  </data>
+  <data name="SaveEmojiFavorite" xml:space="preserve">
+    <value>Add to emoji favorites</value>
+  </data>
+  <data name="ClipboardAi" xml:space="preserve">
+    <value>AI actions</value>
+  </data>
+  <data name="AiTranslate" xml:space="preserve">
+    <value>Translate</value>
+  </data>
+  <data name="AiSolve" xml:space="preserve">
+    <value>Solve</value>
+  </data>
+  <data name="AiReply" xml:space="preserve">
+    <value>Draft reply</value>
+  </data>
+  <data name="EmojiFavoriteSaved" xml:space="preserve">
+    <value>Added to emoji favorites.</value>
+  </data>
+  <data name="StickerRotate" xml:space="preserve">
+    <value>Rotate</value>
+  </data>
+  <data name="StickerFlip" xml:space="preserve">
+    <value>Flip</value>
+  </data>
+  <data name="StickerResetZoom" xml:space="preserve">
+    <value>Reset zoom</value>
+  </data>
+  <data name="StickerZoom" xml:space="preserve">
+    <value>Zoom</value>
+  </data>
+  <data name="StickerUnpin" xml:space="preserve">
+    <value>Unpin window</value>
+  </data>
+  <data name="StickerPin" xml:space="preserve">
+    <value>Pin window</value>
+  </data>
+  <data name="MqttClientId" xml:space="preserve">
+    <value>Optional MQTT client ID</value>
+  </data>
+  <data name="ClearHistoryScope" xml:space="preserve">
+    <value>Clear history for {0}…</value>
+  </data>
+  <data name="ClearToolbarConfirm" xml:space="preserve">
+    <value>Permanently delete unpinned clips without tags or notes in the current type scope?</value>
+  </data>
+  <data name="ForceClearHistory" xml:space="preserve">
+    <value>Force delete tagged clips</value>
+  </data>
+  <data name="ForceClearTagConfirm" xml:space="preserve">
+    <value>Permanently delete all unpinned clips in this tag and type scope, including clips with notes or other tags? Pinned clips will be kept.</value>
+  </data>
+  <data name="ClearToolbarResult" xml:space="preserve">
+    <value>Deleted {0:N0} clips.</value>
+  </data>
+  <data name="FindTags" xml:space="preserve">
+    <value>Find tags</value>
+  </data>
+  <data name="ClearTagSearch" xml:space="preserve">
+    <value>Clear tag search</value>
+  </data>
+  <data name="NoTags" xml:space="preserve">
+    <value>No tags yet</value>
+  </data>
+  <data name="NoMatchingTags" xml:space="preserve">
+    <value>No matching tags</value>
+  </data>
+  <data name="SelectTag" xml:space="preserve">
+    <value>Select a tag to view and organize its items.</value>
+  </data>
+  <data name="TagEmptyItems" xml:space="preserve">
+    <value>No clips in this tag yet</value>
+  </data>
+  <data name="TagName" xml:space="preserve">
+    <value>Tag name</value>
+  </data>
+  <data name="CreateTag" xml:space="preserve">
+    <value>Create tag</value>
+  </data>
+  <data name="RenameTag" xml:space="preserve">
+    <value>Rename tag</value>
+  </data>
+  <data name="MergeTag" xml:space="preserve">
+    <value>Merge tags</value>
+  </data>
+  <data name="MergeDestination" xml:space="preserve">
+    <value>Merge into</value>
+  </data>
+  <data name="DeleteTag" xml:space="preserve">
+    <value>Delete tag</value>
+  </data>
+  <data name="TagActions" xml:space="preserve">
+    <value>Tag actions</value>
+  </data>
+  <data name="TagColor" xml:space="preserve">
+    <value>Tag color</value>
+  </data>
+  <data name="TagCustomColor" xml:space="preserve">
+    <value>Custom…</value>
+  </data>
+  <data name="TagResetColor" xml:space="preserve">
+    <value>Reset color</value>
+  </data>
+  <data name="ConfirmMergeTag" xml:space="preserve">
+    <value>Move this tag’s clips into the destination tag and remove the original tag?</value>
+  </data>
+  <data name="ConfirmDeleteTag" xml:space="preserve">
+    <value>Remove this tag from all its clips? The clips will be kept.</value>
+  </data>
+  <data name="TagNameRequired" xml:space="preserve">
+    <value>Enter a unique tag name.</value>
+  </data>
+  <data name="TagAddItem" xml:space="preserve">
+    <value>Add item</value>
+  </data>
+  <data name="TagManageItems" xml:space="preserve">
+    <value>Manage items</value>
+  </data>
+  <data name="TagSortUsage" xml:space="preserve">
+    <value>By usage</value>
+  </data>
+  <data name="TagGridView" xml:space="preserve">
+    <value>Grid view</value>
+  </data>
+  <data name="TagCopySelected" xml:space="preserve">
+    <value>Copy selected</value>
+  </data>
+  <data name="TagDeleteItemsConfirm" xml:space="preserve">
+    <value>Permanently delete the selected clips?</value>
+  </data>
+  <data name="Confirm" xml:space="preserve">
+    <value>Confirm</value>
+  </data>
+  <data name="Tag" xml:space="preserve">
+    <value>Tag</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="Translate" xml:space="preserve">
+    <value>Translate</value>
+  </data>
+  <data name="Translating" xml:space="preserve">
+    <value>Translating…</value>
+  </data>
+  <data name="Translation" xml:space="preserve">
+    <value>Translation</value>
+  </data>
+  <data name="CopyTranslation" xml:space="preserve">
+    <value>Copy translation</value>
+  </data>
+  <data name="CloseTranslation" xml:space="preserve">
+    <value>Close translation</value>
+  </data>
+  <data name="TranslationFailed" xml:space="preserve">
+    <value>Translation failed. Try again.</value>
+  </data>
+  <data name="TranslationError" xml:space="preserve">
+    <value>Translation failed. Try again.</value>
+  </data>
+  <data name="TranslateTargetLanguage" xml:space="preserve">
+    <value>Google Translate target language</value>
+  </data>
+  <data name="TrayHelpAbout" xml:space="preserve">
+    <value>Help / About</value>
+  </data>
+  <data name="TrayCheckUpdates" xml:space="preserve">
+    <value>Check for Updates</value>
+  </data>
+  <data name="AutostartElevationCancelled" xml:space="preserve">
+    <value>Windows elevation was cancelled.</value>
+  </data>
+  <data name="AcknowledgePlaintext" xml:space="preserve">
+    <value>I understand that ordinary imported clips are stored as plaintext.</value>
+  </data>
+  <data name="PlaintextConfirmationRequired" xml:space="preserve">
+    <value>Confirm plaintext storage before importing.</value>
+  </data>
+  <data name="MqttSsl" xml:space="preserve">
+    <value>TLS encryption</value>
+  </data>
+  <data name="MqttDisabledStatus" xml:space="preserve">
+    <value>MQTT is off</value>
+  </data>
+  <data name="MqttConnectingStatus" xml:space="preserve">
+    <value>Connecting to MQTT…</value>
+  </data>
+  <data name="MqttConnectedStatus" xml:space="preserve">
+    <value>MQTT connected</value>
+  </data>
+  <data name="MqttReconnectingStatus" xml:space="preserve">
+    <value>MQTT disconnected. Retrying…</value>
+  </data>
+  <data name="SyncReady" xml:space="preserve">
+    <value>WebDAV is ready for manual sync.</value>
+  </data>
+  <data name="SyncRunning" xml:space="preserve">
+    <value>Syncing with WebDAV…</value>
+  </data>
+  <data name="SyncStatusComplete" xml:space="preserve">
+    <value>Last sync · {0} uploaded, {1} applied, {2} unreadable</value>
+  </data>
+  <data name="SyncHttpError" xml:space="preserve">
+    <value>WebDAV returned HTTP {0}.</value>
+  </data>
+  <data name="SyncTimedOut" xml:space="preserve">
+    <value>WebDAV sync timed out.</value>
+  </data>
+  <data name="SyncDataError" xml:space="preserve">
+    <value>Check the WebDAV configuration and encryption key.</value>
+  </data>
+  <data name="SyncFailed" xml:space="preserve">
+    <value>WebDAV sync failed. Check the connection.</value>
+  </data>
+  <data name="E2eFingerprint" xml:space="preserve">
+    <value>Key fingerprint</value>
+  </data>
+  <data name="E2eUnavailable" xml:space="preserve">
+    <value>No valid key</value>
+  </data>
+  <data name="DisableE2e" xml:space="preserve">
+    <value>Disable encryption</value>
+  </data>
+  <data name="DisableE2eConfirm" xml:space="preserve">
+    <value>Disable end-to-end encryption for future sync data?</value>
+  </data>
+  <data name="OpenWebChat" xml:space="preserve">
+    <value>Open Web Chat</value>
+  </data>
+  <data name="JoinLan" xml:space="preserve">
+    <value>Join a peer</value>
+  </data>
+  <data name="LeaveLan" xml:space="preserve">
+    <value>Disconnect</value>
+  </data>
+  <data name="LanDeviceName" xml:space="preserve">
+    <value>Device name</value>
+  </data>
+  <data name="LanInvalidPairing" xml:space="preserve">
+    <value>Enter a valid LAN pairing link.</value>
+  </data>
+  <data name="LanJoinFailed" xml:space="preserve">
+    <value>Could not connect to the peer. Check the pairing link and network.</value>
+  </data>
+  <data name="LanJoined" xml:space="preserve">
+    <value>Connected to peer</value>
+  </data>
+  <data name="LanConnectionLost" xml:space="preserve">
+    <value>Connection lost</value>
+  </data>
+  <data name="DownloadLanFile" xml:space="preserve">
+    <value>Download selected file</value>
+  </data>
+  <data name="QuickPasteHint" xml:space="preserve">
+    <value>Use the selected modifier with 1–9 to paste the corresponding pinned item.</value>
+  </data>
+  <data name="GoogleDriveSync" xml:space="preserve">
+    <value>Google Drive cloud sync (beta)</value>
+  </data>
+  <data name="GoogleDriveEnabled" xml:space="preserve">
+    <value>Enable Google Drive sync</value>
+  </data>
+  <data name="GoogleClientId" xml:space="preserve">
+    <value>Google OAuth Client ID</value>
+  </data>
+  <data name="GoogleClientSecret" xml:space="preserve">
+    <value>Google OAuth Client Secret (optional)</value>
+  </data>
+  <data name="GoogleDriveHint" xml:space="preserve">
+    <value>Sync uses the end-to-end encryption key above. Use the same key, OAuth client and Google account on each device.</value>
+  </data>
+  <data name="GoogleSignIn" xml:space="preserve">
+    <value>Sign in to Google</value>
+  </data>
+  <data name="GoogleSignOut" xml:space="preserve">
+    <value>Sign out</value>
+  </data>
+  <data name="GoogleSignedInEmail" xml:space="preserve">
+    <value>Signed in as {0}</value>
+  </data>
+  <data name="GoogleSignedOut" xml:space="preserve">
+    <value>Signed out of Google</value>
+  </data>
+  <data name="GoogleClientIdRequired" xml:space="preserve">
+    <value>Enter a Google Desktop OAuth Client ID.</value>
+  </data>
+  <data name="GoogleSignInRequired" xml:space="preserve">
+    <value>Sign in to Google to start syncing.</value>
+  </data>
+  <data name="GoogleAccessDenied" xml:space="preserve">
+    <value>Google authorization was declined.</value>
+  </data>
+  <data name="GoogleCallbackTimeout" xml:space="preserve">
+    <value>Google sign-in timed out. Try signing in again.</value>
+  </data>
+  <data name="GoogleRequestFailed" xml:space="preserve">
+    <value>The Google request failed. Check your desktop OAuth credentials, Drive API settings and connection.</value>
+  </data>
+  <data name="GoogleDriveKeyRequired" xml:space="preserve">
+    <value>Set the end-to-end encryption key above. If Drive already contains sync data, use the original key.</value>
+  </data>
+  <data name="StartMenu" xml:space="preserve">
+    <value>Start menu</value>
+  </data>
+  <data name="PauseModule" xml:space="preserve">
+    <value>Pause {0}</value>
+  </data>
+  <data name="AboutLicenses" xml:space="preserve">
+    <value>About &amp; licenses</value>
+  </data>
+  <data name="StartupRun" xml:space="preserve">
+    <value>Run registry entry</value>
+  </data>
+  <data name="StartupTask" xml:space="preserve">
+    <value>Scheduled task</value>
+  </data>
+  <data name="HostUpdates" xml:space="preserve">
+    <value>Updates</value>
+  </data>
+  <data name="HostUpdateRepository" xml:space="preserve">
+    <value>GitHub repository (owner/repository)</value>
+  </data>
+  <data name="HostUpdatePrereleases" xml:space="preserve">
+    <value>Include prereleases</value>
+  </data>
+  <data name="HostUpdateCheck" xml:space="preserve">
+    <value>Check for updates</value>
+  </data>
+  <data name="HostUpdateOpen" xml:space="preserve">
+    <value>Open release</value>
+  </data>
+  <data name="HostUpdateChecking" xml:space="preserve">
+    <value>Checking for updates…</value>
+  </data>
+  <data name="HostUpdateAvailable" xml:space="preserve">
+    <value>An update is available.</value>
+  </data>
+  <data name="HostUpdateUpToDate" xml:space="preserve">
+    <value>You’re up to date.</value>
+  </data>
+  <data name="HostUpdateNoRelease" xml:space="preserve">
+    <value>No matching release was found.</value>
+  </data>
+  <data name="HostUpdateUnconfigured" xml:space="preserve">
+    <value>Enter the release repository to check for updates.</value>
+  </data>
+  <data name="HostUpdateFailed" xml:space="preserve">
+    <value>Could not check for or open the update.</value>
+  </data>
+  <data name="HostUpdateRepositoryInvalid" xml:space="preserve">
+    <value>Enter a valid GitHub owner/repository.</value>
+  </data>
+  <data name="Screenshot" xml:space="preserve">
+    <value>Screenshot</value>
+  </data>
+  <data name="ScreenshotRegion" xml:space="preserve">
+    <value>Capture region</value>
+  </data>
+  <data name="ScreenshotMonitor" xml:space="preserve">
+    <value>Capture current monitor</value>
+  </data>
+  <data name="ScreenshotDelayed" xml:space="preserve">
+    <value>Delayed capture</value>
+  </data>
+  <data name="ScreenshotScroll" xml:space="preserve">
+    <value>Scrolling capture</value>
+  </data>
+  <data name="ScreenshotPending" xml:space="preserve">
+    <value>Capture tools are under development.</value>
+  </data>
+  <data name="ScreenshotHotkeyBusy" xml:space="preserve">
+    <value>The selected shortcut is unavailable.</value>
+  </data>
+  <data name="ScreenshotDelaySeconds" xml:space="preserve">
+    <value>Capture delay (seconds)</value>
+  </data>
+  <data name="StartMenu_AccountSettings" xml:space="preserve">
+    <value>Account settings</value>
+  </data>
+  <data name="StartMenu_AddToCurrentContents" xml:space="preserve">
+    <value>Add to current contents</value>
+  </data>
+  <data name="StartMenu_Apply" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="StartMenu_Arguments" xml:space="preserve">
+    <value>Arguments</value>
+  </data>
+  <data name="StartMenu_AutoLegacyGroups" xml:space="preserve">
+    <value>Auto (legacy groups)</value>
+  </data>
+  <data name="StartMenu_Available" xml:space="preserve">
+    <value>Available</value>
+  </data>
+  <data name="StartMenu_BackgroundAndColors" xml:space="preserve">
+    <value>Background and colors</value>
+  </data>
+  <data name="StartMenu_BackgroundColor" xml:space="preserve">
+    <value>Background color</value>
+  </data>
+  <data name="StartMenu_BackgroundImage" xml:space="preserve">
+    <value>Background image</value>
+  </data>
+  <data name="StartMenu_BackgroundScale" xml:space="preserve">
+    <value>Background scale</value>
+  </data>
+  <data name="StartMenu_BackingUp" xml:space="preserve">
+    <value>Creating backup…</value>
+  </data>
+  <data name="StartMenu_BackupApps" xml:space="preserve">
+    <value>Custom applications</value>
+  </data>
+  <data name="StartMenu_BackupFailed" xml:space="preserve">
+    <value>Could not create backup.</value>
+  </data>
+  <data name="StartMenu_BackupFilter" xml:space="preserve">
+    <value>TileStart backup (*.tilestartbackup)|*.tilestartbackup</value>
+  </data>
+  <data name="StartMenu_BackupFormatVersion0IsUnsupported" xml:space="preserve">
+    <value>Backup format version {0} is unsupported.</value>
+  </data>
+  <data name="StartMenu_BackupIcons" xml:space="preserve">
+    <value>Managed icons</value>
+  </data>
+  <data name="StartMenu_BackupLayout" xml:space="preserve">
+    <value>Tile layout</value>
+  </data>
+  <data name="StartMenu_BackupPreferences" xml:space="preserve">
+    <value>Window, navigation and appearance preferences</value>
+  </data>
+  <data name="StartMenu_BackupSelected" xml:space="preserve">
+    <value>Back up selected</value>
+  </data>
+  <data name="StartMenu_BackupShortcuts" xml:space="preserve">
+    <value>Taskbar helper shortcuts</value>
+  </data>
+  <data name="StartMenu_BackupSucceeded" xml:space="preserve">
+    <value>Backup saved.</value>
+  </data>
+  <data name="StartMenu_BackupTitle" xml:space="preserve">
+    <value>Backup and restore</value>
+  </data>
+  <data name="StartMenu_BackupVisibility" xml:space="preserve">
+    <value>Application visibility</value>
+  </data>
+  <data name="StartMenu_BackupVisuals" xml:space="preserve">
+    <value>External icons and backgrounds</value>
+  </data>
+  <data name="StartMenu_BottomCenter" xml:space="preserve">
+    <value>Bottom center</value>
+  </data>
+  <data name="StartMenu_BottomLeft" xml:space="preserve">
+    <value>Bottom left</value>
+  </data>
+  <data name="StartMenu_BottomLeftDefault" xml:space="preserve">
+    <value>Bottom left (default)</value>
+  </data>
+  <data name="StartMenu_BottomRight" xml:space="preserve">
+    <value>Bottom right</value>
+  </data>
+  <data name="StartMenu_Browse" xml:space="preserve">
+    <value>Browse…</value>
+  </data>
+  <data name="StartMenu_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="StartMenu_Center" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="StartMenu_ChangeAccountSettings" xml:space="preserve">
+    <value>Change account settings</value>
+  </data>
+  <data name="StartMenu_CheckTheTargetArgumentsAndWorkingDirectory" xml:space="preserve">
+    <value>Check the target, arguments and working directory.</value>
+  </data>
+  <data name="StartMenu_Choose" xml:space="preserve">
+    <value>Choose…</value>
+  </data>
+  <data name="StartMenu_ChooseAColor" xml:space="preserve">
+    <value>Choose a color</value>
+  </data>
+  <data name="StartMenu_ChooseAWorkingDirectory" xml:space="preserve">
+    <value>Choose a working directory</value>
+  </data>
+  <data name="StartMenu_ChooseLocalFile" xml:space="preserve">
+    <value>Choose local file…</value>
+  </data>
+  <data name="StartMenu_Clear" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="StartMenu_ClearAll" xml:space="preserve">
+    <value>Clear all</value>
+  </data>
+  <data name="StartMenu_Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="StartMenu_Collapse" xml:space="preserve">
+    <value>Collapse</value>
+  </data>
+  <data name="StartMenu_Collapse2" xml:space="preserve">
+    <value>Collapse</value>
+  </data>
+  <data name="StartMenu_Continue" xml:space="preserve">
+    <value>Continue</value>
+  </data>
+  <data name="StartMenu_CouldNotApplyTheGroupLayout" xml:space="preserve">
+    <value>Could not apply the group layout</value>
+  </data>
+  <data name="StartMenu_CouldNotCreateFolder" xml:space="preserve">
+    <value>Could not create folder</value>
+  </data>
+  <data name="StartMenu_CouldNotOpenGroupSettings" xml:space="preserve">
+    <value>Could not open group settings</value>
+  </data>
+  <data name="StartMenu_CouldNotPinToTaskbar" xml:space="preserve">
+    <value>Could not pin to taskbar</value>
+  </data>
+  <data name="StartMenu_CouldNotSaveTheTileLayout" xml:space="preserve">
+    <value>Could not save the tile layout.</value>
+  </data>
+  <data name="StartMenu_CouldNotSaveTile" xml:space="preserve">
+    <value>Could not save tile</value>
+  </data>
+  <data name="StartMenu_CouldNotTestLaunch" xml:space="preserve">
+    <value>Could not test launch</value>
+  </data>
+  <data name="StartMenu_CreateBackup" xml:space="preserve">
+    <value>Create backup</value>
+  </data>
+  <data name="StartMenu_CurrentContents" xml:space="preserve">
+    <value>Current contents</value>
+  </data>
+  <data name="StartMenu_CurrentIcon" xml:space="preserve">
+    <value>Current icon</value>
+  </data>
+  <data name="StartMenu_CustomBackup" xml:space="preserve">
+    <value>Choose components</value>
+  </data>
+  <data name="StartMenu_CustomGroup" xml:space="preserve">
+    <value>Custom group</value>
+  </data>
+  <data name="StartMenu_DefaultAppIcon" xml:space="preserve">
+    <value>Default app icon</value>
+  </data>
+  <data name="StartMenu_DeleteGroup" xml:space="preserve">
+    <value>Delete group</value>
+  </data>
+  <data name="StartMenu_DeletingThisGroupUnpinsEveryTileInItContinue" xml:space="preserve">
+    <value>Deleting this group unpins every tile in it. Continue?</value>
+  </data>
+  <data name="StartMenu_DetailsWereWrittenToTheDiagnosticTrace" xml:space="preserve">
+    <value>Details were written to the diagnostic trace.</value>
+  </data>
+  <data name="StartMenu_DissolveFolder" xml:space="preserve">
+    <value>Dissolve folder</value>
+  </data>
+  <data name="StartMenu_Documents" xml:space="preserve">
+    <value>Documents</value>
+  </data>
+  <data name="StartMenu_DownloadAndPreview" xml:space="preserve">
+    <value>Download and preview</value>
+  </data>
+  <data name="StartMenu_DownloadingIcon" xml:space="preserve">
+    <value>Downloading icon…</value>
+  </data>
+  <data name="StartMenu_Downloads" xml:space="preserve">
+    <value>Downloads</value>
+  </data>
+  <data name="StartMenu_DragToResizeTheAppList" xml:space="preserve">
+    <value>Drag to resize the app list</value>
+  </data>
+  <data name="StartMenu_EnableTakeover" xml:space="preserve">
+    <value>Replace the Windows Start menu</value>
+  </data>
+  <data name="StartMenu_EnterACommandOrExecutable" xml:space="preserve">
+    <value>Enter a command or executable.</value>
+  </data>
+  <data name="StartMenu_EnterALaunchTargetFirst" xml:space="preserve">
+    <value>Enter a launch target first.</value>
+  </data>
+  <data name="StartMenu_EnterARRGGBBOrAARRGGBBHexValueOrAWPFColorName" xml:space="preserve">
+    <value>Enter a #RRGGBB or #AARRGGBB hex value or a WPF color name.</value>
+  </data>
+  <data name="StartMenu_EnterATileName" xml:space="preserve">
+    <value>Enter a tile name.</value>
+  </data>
+  <data name="StartMenu_EnterAValidHTTPOrHTTPSImageURL" xml:space="preserve">
+    <value>Enter a valid HTTP or HTTPS image URL.</value>
+  </data>
+  <data name="StartMenu_EnterSVGCode" xml:space="preserve">
+    <value>Enter SVG code.</value>
+  </data>
+  <data name="StartMenu_Expand" xml:space="preserve">
+    <value>Expand</value>
+  </data>
+  <data name="StartMenu_FileExplorer" xml:space="preserve">
+    <value>File Explorer</value>
+  </data>
+  <data name="StartMenu_Folder" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="StartMenu_FolderContents" xml:space="preserve">
+    <value>Folder contents…</value>
+  </data>
+  <data name="StartMenu_FolderContents2" xml:space="preserve">
+    <value>Folder contents</value>
+  </data>
+  <data name="StartMenu_FolderDetails" xml:space="preserve">
+    <value>Folder details</value>
+  </data>
+  <data name="StartMenu_FolderSettings" xml:space="preserve">
+    <value>Folder settings…</value>
+  </data>
+  <data name="StartMenu_FolderSettings2" xml:space="preserve">
+    <value>Folder settings</value>
+  </data>
+  <data name="StartMenu_GetAnIconFromTheWeb" xml:space="preserve">
+    <value>Get an icon from the web</value>
+  </data>
+  <data name="StartMenu_GroupProperties" xml:space="preserve">
+    <value>Group properties</value>
+  </data>
+  <data name="StartMenu_GroupSettings" xml:space="preserve">
+    <value>Group settings…</value>
+  </data>
+  <data name="StartMenu_GroupSettings2" xml:space="preserve">
+    <value>Group settings</value>
+  </data>
+  <data name="StartMenu_Height" xml:space="preserve">
+    <value>Height</value>
+  </data>
+  <data name="StartMenu_Hexadecimal" xml:space="preserve">
+    <value>Hexadecimal</value>
+  </data>
+  <data name="StartMenu_Icon" xml:space="preserve">
+    <value>Icon</value>
+  </data>
+  <data name="StartMenu_IconPosition" xml:space="preserve">
+    <value>Icon position</value>
+  </data>
+  <data name="StartMenu_IconSize" xml:space="preserve">
+    <value>Icon size</value>
+  </data>
+  <data name="StartMenu_IconSources" xml:space="preserve">
+    <value>Icon sources|*.ico;*.exe;*.dll;*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.svg|All files|*.*</value>
+  </data>
+  <data name="StartMenu_ImageURL" xml:space="preserve">
+    <value>Image URL</value>
+  </data>
+  <data name="StartMenu_Images" xml:space="preserve">
+    <value>Images|*.png;*.jpg;*.jpeg;*.bmp;*.gif|All files|*.*</value>
+  </data>
+  <data name="StartMenu_ImportFailed" xml:space="preserve">
+    <value>Could not import Start pins.</value>
+  </data>
+  <data name="StartMenu_ImportPins" xml:space="preserve">
+    <value>Import Windows 11 Start pins</value>
+  </data>
+  <data name="StartMenu_ImportResult" xml:space="preserve">
+    <value>Added {0}. Already present {1}. Unavailable {2}.</value>
+  </data>
+  <data name="StartMenu_Importing" xml:space="preserve">
+    <value>Importing Start pins…</value>
+  </data>
+  <data name="StartMenu_Large" xml:space="preserve">
+    <value>Large</value>
+  </data>
+  <data name="StartMenu_Large44" xml:space="preserve">
+    <value>Large (4×4)</value>
+  </data>
+  <data name="StartMenu_LaunchFailed" xml:space="preserve">
+    <value>Launch failed</value>
+  </data>
+  <data name="StartMenu_LaunchOptions" xml:space="preserve">
+    <value>Launch options</value>
+  </data>
+  <data name="StartMenu_LaunchTarget" xml:space="preserve">
+    <value>Launch target</value>
+  </data>
+  <data name="StartMenu_LaunchableItems" xml:space="preserve">
+    <value>Launchable items|*.exe;*.lnk;*.appref-ms;*.bat;*.cmd;*.ps1;*.url|All files|*.*</value>
+  </data>
+  <data name="StartMenu_Layout" xml:space="preserve">
+    <value>Layout</value>
+  </data>
+  <data name="StartMenu_LayoutPreview" xml:space="preserve">
+    <value>Layout preview</value>
+  </data>
+  <data name="StartMenu_LivePreview" xml:space="preserve">
+    <value>Live preview</value>
+  </data>
+  <data name="StartMenu_Local0" xml:space="preserve">
+    <value>Local · {0}</value>
+  </data>
+  <data name="StartMenu_Lock" xml:space="preserve">
+    <value>Lock</value>
+  </data>
+  <data name="StartMenu_Medium" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="StartMenu_Medium144144DIP" xml:space="preserve">
+    <value>Medium · 144 × 144 DIP</value>
+  </data>
+  <data name="StartMenu_Medium22" xml:space="preserve">
+    <value>Medium (2×2)</value>
+  </data>
+  <data name="StartMenu_MissingBackupAsset0" xml:space="preserve">
+    <value>Missing backup asset {0}.</value>
+  </data>
+  <data name="StartMenu_More" xml:space="preserve">
+    <value>More</value>
+  </data>
+  <data name="StartMenu_MoveDown" xml:space="preserve">
+    <value>Move down</value>
+  </data>
+  <data name="StartMenu_MoveUp" xml:space="preserve">
+    <value>Move up</value>
+  </data>
+  <data name="StartMenu_Music" xml:space="preserve">
+    <value>Music</value>
+  </data>
+  <data name="StartMenu_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="StartMenu_NameGroup" xml:space="preserve">
+    <value>Name group</value>
+  </data>
+  <data name="StartMenu_Network" xml:space="preserve">
+    <value>Network</value>
+  </data>
+  <data name="StartMenu_NewCustomTile" xml:space="preserve">
+    <value>New custom tile…</value>
+  </data>
+  <data name="StartMenu_NewFolder" xml:space="preserve">
+    <value>New folder…</value>
+  </data>
+  <data name="StartMenu_NewTile" xml:space="preserve">
+    <value>New tile</value>
+  </data>
+  <data name="StartMenu_NoMatchingComponents" xml:space="preserve">
+    <value>The backup does not contain the selected components.</value>
+  </data>
+  <data name="StartMenu_OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="StartMenu_Online0" xml:space="preserve">
+    <value>Online · {0}</value>
+  </data>
+  <data name="StartMenu_OnlineIcon" xml:space="preserve">
+    <value>Online icon</value>
+  </data>
+  <data name="StartMenu_OnlineIcon2" xml:space="preserve">
+    <value>Online icon…</value>
+  </data>
+  <data name="StartMenu_OpenFileLocation" xml:space="preserve">
+    <value>Open file location</value>
+  </data>
+  <data name="StartMenu_PNGJPEGBMPGIFICOAndSVGUpTo5MB" xml:space="preserve">
+    <value>PNG, JPEG, BMP, GIF, ICO and SVG up to 5 MB.</value>
+  </data>
+  <data name="StartMenu_PauseAction" xml:space="preserve">
+    <value>Pause Takeover</value>
+  </data>
+  <data name="StartMenu_Pictures" xml:space="preserve">
+    <value>Pictures</value>
+  </data>
+  <data name="StartMenu_PinToStartTiles" xml:space="preserve">
+    <value>Pin to Start tiles</value>
+  </data>
+  <data name="StartMenu_PinToTaskbar" xml:space="preserve">
+    <value>Pin to taskbar</value>
+  </data>
+  <data name="StartMenu_PinnedTilesRetainTheirLaunchTargetYouCanEditTheTargetOfACustomTil" xml:space="preserve">
+    <value>Pinned tiles retain their launch target. You can edit the target of a custom tile.</value>
+  </data>
+  <data name="StartMenu_Power" xml:space="preserve">
+    <value>Power</value>
+  </data>
+  <data name="StartMenu_PowerWindowsUpdateRequiresARestart" xml:space="preserve">
+    <value>Power (Windows Update requires a restart)</value>
+  </data>
+  <data name="StartMenu_PresetColors" xml:space="preserve">
+    <value>Preset colors</value>
+  </data>
+  <data name="StartMenu_Preview" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="StartMenu_ReadingWindowsStartPinsTimedOut" xml:space="preserve">
+    <value>Reading Windows Start pins timed out.</value>
+  </data>
+  <data name="StartMenu_RecentlyAdded" xml:space="preserve">
+    <value>Recently added</value>
+  </data>
+  <data name="StartMenu_RemoveFromCurrentContents" xml:space="preserve">
+    <value>Remove from current contents</value>
+  </data>
+  <data name="StartMenu_RemoveFromTheAppList" xml:space="preserve">
+    <value>Remove from the app list</value>
+  </data>
+  <data name="StartMenu_ResetAppearance" xml:space="preserve">
+    <value>Reset appearance</value>
+  </data>
+  <data name="StartMenu_Resize" xml:space="preserve">
+    <value>Resize</value>
+  </data>
+  <data name="StartMenu_ResizeAppList" xml:space="preserve">
+    <value>Resize app list</value>
+  </data>
+  <data name="StartMenu_Restart" xml:space="preserve">
+    <value>Restart</value>
+  </data>
+  <data name="StartMenu_Restore" xml:space="preserve">
+    <value>Restore</value>
+  </data>
+  <data name="StartMenu_RestoreBackup" xml:space="preserve">
+    <value>Restore from backup</value>
+  </data>
+  <data name="StartMenu_RestoreFailed" xml:space="preserve">
+    <value>Could not restore backup.</value>
+  </data>
+  <data name="StartMenu_RestorePrompt" xml:space="preserve">
+    <value>Restore the selected components from the backup created on {0:g}? Your current configuration will be backed up first.</value>
+  </data>
+  <data name="StartMenu_RestoreSelected" xml:space="preserve">
+    <value>Restore selected</value>
+  </data>
+  <data name="StartMenu_RestoreSucceeded" xml:space="preserve">
+    <value>Start Menu restored.</value>
+  </data>
+  <data name="StartMenu_Restoring" xml:space="preserve">
+    <value>Restoring backup…</value>
+  </data>
+  <data name="StartMenu_Resume" xml:space="preserve">
+    <value>Resume Takeover</value>
+  </data>
+  <data name="StartMenu_RoundedCorners" xml:space="preserve">
+    <value>Windows 11 (4 DIP)</value>
+  </data>
+  <data name="StartMenu_RunAsAdministrator" xml:space="preserve">
+    <value>Run as administrator</value>
+  </data>
+  <data name="StartMenu_SVGCannotContainScriptsOrEmbeddedWebContent" xml:space="preserve">
+    <value>SVG cannot contain scripts or embedded web content.</value>
+  </data>
+  <data name="StartMenu_SVGCannotReferenceExternalResources" xml:space="preserve">
+    <value>SVG cannot reference external resources.</value>
+  </data>
+  <data name="StartMenu_SVGCode" xml:space="preserve">
+    <value>SVG code</value>
+  </data>
+  <data name="StartMenu_SVGCodeMustBe512KBOrSmaller" xml:space="preserve">
+    <value>SVG code must be 512 KB or smaller.</value>
+  </data>
+  <data name="StartMenu_SVGIcon" xml:space="preserve">
+    <value>SVG icon</value>
+  </data>
+  <data name="StartMenu_SVGSourceIcon" xml:space="preserve">
+    <value>SVG source icon</value>
+  </data>
+  <data name="StartMenu_SaveAndClose" xml:space="preserve">
+    <value>Save and close</value>
+  </data>
+  <data name="StartMenu_SaveChanges" xml:space="preserve">
+    <value>Save changes</value>
+  </data>
+  <data name="StartMenu_SearchAppsAndTiles" xml:space="preserve">
+    <value>Search apps and tiles</value>
+  </data>
+  <data name="StartMenu_SelectAtLeastOneComponentToBackUp" xml:space="preserve">
+    <value>Select at least one component to back up.</value>
+  </data>
+  <data name="StartMenu_SelectAtLeastOneComponentToRestore" xml:space="preserve">
+    <value>Select at least one component to restore.</value>
+  </data>
+  <data name="StartMenu_SelectComponents" xml:space="preserve">
+    <value>Select at least one component.</value>
+  </data>
+  <data name="StartMenu_Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="StartMenu_ShowTitle" xml:space="preserve">
+    <value>Show title</value>
+  </data>
+  <data name="StartMenu_ShutDown" xml:space="preserve">
+    <value>Shut down</value>
+  </data>
+  <data name="StartMenu_SignOut" xml:space="preserve">
+    <value>Sign out</value>
+  </data>
+  <data name="StartMenu_Sleep" xml:space="preserve">
+    <value>Sleep</value>
+  </data>
+  <data name="StartMenu_Small" xml:space="preserve">
+    <value>Small</value>
+  </data>
+  <data name="StartMenu_Small11" xml:space="preserve">
+    <value>Small (1×1)</value>
+  </data>
+  <data name="StartMenu_SquareCorners" xml:space="preserve">
+    <value>Windows 10 (square)</value>
+  </data>
+  <data name="StartMenu_Start" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="StartMenu_StartMenuSettings" xml:space="preserve">
+    <value>Start Menu settings…</value>
+  </data>
+  <data name="StartMenu_SystemStart" xml:space="preserve">
+    <value>Open System Start Menu</value>
+  </data>
+  <data name="StartMenu_TakeoverDescription" xml:space="preserve">
+    <value>Open this menu with the Start button or by pressing the Windows key alone.</value>
+  </data>
+  <data name="StartMenu_TestLaunch" xml:space="preserve">
+    <value>Test launch</value>
+  </data>
+  <data name="StartMenu_TestTile" xml:space="preserve">
+    <value>Test tile</value>
+  </data>
+  <data name="StartMenu_TextColor" xml:space="preserve">
+    <value>Text color</value>
+  </data>
+  <data name="StartMenu_TheBackgroundImageDoesNotExist" xml:space="preserve">
+    <value>The background image does not exist.</value>
+  </data>
+  <data name="StartMenu_TheBackupContainsAnInvalidTileLayout" xml:space="preserve">
+    <value>The backup contains an invalid tile layout.</value>
+  </data>
+  <data name="StartMenu_TheBackupContainsAnUnsafeFilePath" xml:space="preserve">
+    <value>The backup contains an unsafe file path.</value>
+  </data>
+  <data name="StartMenu_TheBackupDoesNotContainTheSelectedComponents" xml:space="preserve">
+    <value>The backup does not contain the selected components.</value>
+  </data>
+  <data name="StartMenu_TheBackupExceedsTheFileCountOrSizeLimit" xml:space="preserve">
+    <value>The backup exceeds the file count or size limit.</value>
+  </data>
+  <data name="StartMenu_TheBackupManifestIsInvalid" xml:space="preserve">
+    <value>The backup manifest is invalid.</value>
+  </data>
+  <data name="StartMenu_TheCurrentTileLayoutCouldNotBeReadTheBackupWasCancelled" xml:space="preserve">
+    <value>The current tile layout could not be read. The backup was cancelled.</value>
+  </data>
+  <data name="StartMenu_TheDownloadIsNotASupportedImageOrSVG" xml:space="preserve">
+    <value>The download is not a supported image or SVG.</value>
+  </data>
+  <data name="StartMenu_TheIconCannotBePreviewed" xml:space="preserve">
+    <value>The icon cannot be previewed.</value>
+  </data>
+  <data name="StartMenu_TheIconIsCachedAndReadyToUse" xml:space="preserve">
+    <value>The icon is cached and ready to use.</value>
+  </data>
+  <data name="StartMenu_TheIconSourceDoesNotExist" xml:space="preserve">
+    <value>The icon source does not exist.</value>
+  </data>
+  <data name="StartMenu_TheImageMustBe5MBOrSmaller" xml:space="preserve">
+    <value>The image must be 5 MB or smaller.</value>
+  </data>
+  <data name="StartMenu_ThePreviewUsesTheSameDimensionsColorsAndIconPositioningAsTheStart" xml:space="preserve">
+    <value>The preview uses the same dimensions, colors and icon positioning as the Start menu.</value>
+  </data>
+  <data name="StartMenu_TheRootElementMustBeSVG" xml:space="preserve">
+    <value>The root element must be SVG.</value>
+  </data>
+  <data name="StartMenu_TheSVGCouldNotBeRenderedCheckTheSource" xml:space="preserve">
+    <value>The SVG could not be rendered. Check the source.</value>
+  </data>
+  <data name="StartMenu_TheSVGIsValidAndReadyToUse" xml:space="preserve">
+    <value>The SVG is valid and ready to use.</value>
+  </data>
+  <data name="StartMenu_TheSelectedTilesDoNotFitInA01GroupIncreaseItsSizeOrRemoveTiles" xml:space="preserve">
+    <value>The selected tiles do not fit in a {0}×{1} group. Increase its size or remove tiles.</value>
+  </data>
+  <data name="StartMenu_TheTilesDidNotFitThePreviousLayoutWasRestored" xml:space="preserve">
+    <value>The tiles did not fit. The previous layout was restored.</value>
+  </data>
+  <data name="StartMenu_TheWindowsStartLayoutHasNoPinnedList" xml:space="preserve">
+    <value>The Windows Start layout has no pinned list.</value>
+  </data>
+  <data name="StartMenu_TheWorkingDirectoryDoesNotExist" xml:space="preserve">
+    <value>The working directory does not exist.</value>
+  </data>
+  <data name="StartMenu_ThereIsNoRoomForANewFolderInTheCurrentLayout" xml:space="preserve">
+    <value>There is no room for a new folder in the current layout.</value>
+  </data>
+  <data name="StartMenu_ThisFileIsNotAValidTileStartBackup" xml:space="preserve">
+    <value>This file is not a valid TileStart backup.</value>
+  </data>
+  <data name="StartMenu_TileCorners" xml:space="preserve">
+    <value>Tile corners</value>
+  </data>
+  <data name="StartMenu_TileDetails" xml:space="preserve">
+    <value>Tile details</value>
+  </data>
+  <data name="StartMenu_TileName" xml:space="preserve">
+    <value>Tile name</value>
+  </data>
+  <data name="StartMenu_TileSettings" xml:space="preserve">
+    <value>Tile settings</value>
+  </data>
+  <data name="StartMenu_TileSize" xml:space="preserve">
+    <value>Tile size</value>
+  </data>
+  <data name="StartMenu_Title" xml:space="preserve">
+    <value>Start Menu</value>
+  </data>
+  <data name="StartMenu_Title2" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="StartMenu_TitlePosition" xml:space="preserve">
+    <value>Title position</value>
+  </data>
+  <data name="StartMenu_Toggle" xml:space="preserve">
+    <value>Toggle Start Menu</value>
+  </data>
+  <data name="StartMenu_TopCenter" xml:space="preserve">
+    <value>Top center</value>
+  </data>
+  <data name="StartMenu_TopLeft" xml:space="preserve">
+    <value>Top left</value>
+  </data>
+  <data name="StartMenu_TopRight" xml:space="preserve">
+    <value>Top right</value>
+  </data>
+  <data name="StartMenu_Uninstall" xml:space="preserve">
+    <value>Uninstall</value>
+  </data>
+  <data name="StartMenu_Unpin" xml:space="preserve">
+    <value>Unpin</value>
+  </data>
+  <data name="StartMenu_UnpinFromStartTiles" xml:space="preserve">
+    <value>Unpin from Start tiles</value>
+  </data>
+  <data name="StartMenu_UnpinGroupFromStart" xml:space="preserve">
+    <value>Unpin group from Start</value>
+  </data>
+  <data name="StartMenu_UpdateAndRestart" xml:space="preserve">
+    <value>Update and restart</value>
+  </data>
+  <data name="StartMenu_UpdateAndShutDown" xml:space="preserve">
+    <value>Update and shut down</value>
+  </data>
+  <data name="StartMenu_Use" xml:space="preserve">
+    <value>Use</value>
+  </data>
+  <data name="StartMenu_UseASingleSVGRootElementScriptsDOCTYPEAndExternalResourcesAreUnsu" xml:space="preserve">
+    <value>Use a single SVG root element. Scripts, DOCTYPE and external resources are unsupported.</value>
+  </data>
+  <data name="StartMenu_UseDefault" xml:space="preserve">
+    <value>Use default</value>
+  </data>
+  <data name="StartMenu_UseTheFolderTileSMenuToUnpinOrDissolveIt" xml:space="preserve">
+    <value>Use the folder tile’s menu to unpin or dissolve it.</value>
+  </data>
+  <data name="StartMenu_User" xml:space="preserve">
+    <value>User</value>
+  </data>
+  <data name="StartMenu_ValidateAndPreview" xml:space="preserve">
+    <value>Validate and preview</value>
+  </data>
+  <data name="StartMenu_Value0Auto10DIPWide" xml:space="preserve">
+    <value>{0}×Auto · {1:0} DIP wide</value>
+  </data>
+  <data name="StartMenu_Value0Items" xml:space="preserve">
+    <value>{0} items</value>
+  </data>
+  <data name="StartMenu_Value1Column" xml:space="preserve">
+    <value>1 column</value>
+  </data>
+  <data name="StartMenu_Value1Row" xml:space="preserve">
+    <value>1 row</value>
+  </data>
+  <data name="StartMenu_Value2Columns" xml:space="preserve">
+    <value>2 columns</value>
+  </data>
+  <data name="StartMenu_Value2Rows" xml:space="preserve">
+    <value>2 rows</value>
+  </data>
+  <data name="StartMenu_Value3Columns" xml:space="preserve">
+    <value>3 columns</value>
+  </data>
+  <data name="StartMenu_Value3Rows" xml:space="preserve">
+    <value>3 rows</value>
+  </data>
+  <data name="StartMenu_Value4ColumnsDefault" xml:space="preserve">
+    <value>4 columns (default)</value>
+  </data>
+  <data name="StartMenu_Value4Rows" xml:space="preserve">
+    <value>4 rows</value>
+  </data>
+  <data name="StartMenu_Value5Columns" xml:space="preserve">
+    <value>5 columns</value>
+  </data>
+  <data name="StartMenu_Value5Rows" xml:space="preserve">
+    <value>5 rows</value>
+  </data>
+  <data name="StartMenu_Value6Columns" xml:space="preserve">
+    <value>6 columns</value>
+  </data>
+  <data name="StartMenu_Value6Rows" xml:space="preserve">
+    <value>6 rows</value>
+  </data>
+  <data name="StartMenu_Value7Columns" xml:space="preserve">
+    <value>7 columns</value>
+  </data>
+  <data name="StartMenu_Value7Rows" xml:space="preserve">
+    <value>7 rows</value>
+  </data>
+  <data name="StartMenu_Value8Columns" xml:space="preserve">
+    <value>8 columns</value>
+  </data>
+  <data name="StartMenu_Value8Rows" xml:space="preserve">
+    <value>8 rows</value>
+  </data>
+  <data name="StartMenu_Videos" xml:space="preserve">
+    <value>Videos</value>
+  </data>
+  <data name="StartMenu_Wide" xml:space="preserve">
+    <value>Wide</value>
+  </data>
+  <data name="StartMenu_Wide42" xml:space="preserve">
+    <value>Wide (4×2)</value>
+  </data>
+  <data name="StartMenu_Width" xml:space="preserve">
+    <value>Width</value>
+  </data>
+  <data name="StartMenu_Windows11Pins" xml:space="preserve">
+    <value>Windows 11 pins</value>
+  </data>
+  <data name="StartMenu_WindowsCouldNotExportStartPinsForThisAccount" xml:space="preserve">
+    <value>Windows could not export Start pins for this account.</value>
+  </data>
+  <data name="StartMenu_WindowsCouldNotStartExportingStartPins" xml:space="preserve">
+    <value>Windows could not start exporting Start pins.</value>
+  </data>
+  <data name="StartMenu_WindowsDidNotAllowThePinOrTheAppIsAlreadyPinned" xml:space="preserve">
+    <value>Windows did not allow the pin, or the app is already pinned.</value>
+  </data>
+  <data name="StartMenu_WindowsUpdate" xml:space="preserve">
+    <value>Windows Update</value>
+  </data>
+  <data name="StartMenu_WorkingDirectory" xml:space="preserve">
+    <value>Working directory</value>
+  </data>
+  <data name="EmojiFavorites" xml:space="preserve">
+    <value>Image favorites</value>
+  </data>
+  <data name="ImportEmojiImages" xml:space="preserve">
+    <value>Add images…</value>
+  </data>
+  <data name="RemoveEmojiImage" xml:space="preserve">
+    <value>Remove image</value>
+  </data>
+  <data name="ArchiveFileName" xml:space="preserve">
+    <value>Archive file name</value>
+  </data>
+  <data name="TransferPasswordLength" xml:space="preserve">
+    <value>Use a password between 12 and 1024 UTF-8 bytes.</value>
+  </data>
+  <data name="ScreenshotWindow" xml:space="preserve">
+    <value>Capture focused window</value>
+  </data>
+  <data name="ScreenshotSnapElements" xml:space="preserve">
+    <value>Snap to UI elements</value>
+  </data>
+  <data name="ScreenshotMagnifier" xml:space="preserve">
+    <value>Show magnifier</value>
+  </data>
+  <data name="ScreenshotCopy" xml:space="preserve">
+    <value>Copy image to clipboard</value>
+  </data>
+  <data name="ScreenshotSaveFolder" xml:space="preserve">
+    <value>Save folder (optional)</value>
+  </data>
+  <data name="Yanzi" xml:space="preserve"><value>Yanzi</value></data>
+  <data name="YanziPanel" xml:space="preserve"><value>Yanzi quick panel</value></data>
+  <data name="YanziRadial" xml:space="preserve"><value>Yanzi radial menu</value></data>
+  <data name="YanziExtensions" xml:space="preserve"><value>Yanzi extensions</value></data>
+  <data name="YanziSettings" xml:space="preserve"><value>Yanzi settings</value></data>
+  <data name="Yanzi_LauncherEnabled" xml:space="preserve"><value>Enable launcher shortcut</value></data>
+  <data name="Yanzi_LauncherHotkey" xml:space="preserve"><value>Launcher shortcut</value></data>
+  <data name="Yanzi_PanelEnabled" xml:space="preserve"><value>Enable quick panel shortcut</value></data>
+  <data name="Yanzi_PanelHotkey" xml:space="preserve"><value>Quick panel shortcut</value></data>
+  <data name="Yanzi_ShortcutHint" xml:space="preserve"><value>Choose a valid key or shortcut.</value></data>
+  <data name="Yanzi_HoldEnabled" xml:space="preserve"><value>Enable right-button hold</value></data>
+  <data name="Yanzi_HoldOwner" xml:space="preserve"><value>Right-button hold opens</value></data>
+  <data name="Yanzi_Radial" xml:space="preserve"><value>Radial menu</value></data>
+  <data name="Yanzi_Panel" xml:space="preserve"><value>Quick panel</value></data>
+  <data name="Yanzi_Off" xml:space="preserve"><value>Off</value></data>
+  <data name="Yanzi_HoldDelay" xml:space="preserve"><value>Hold duration (ms)</value></data>
+  <data name="Yanzi_DragTolerance" xml:space="preserve"><value>Drag tolerance (px)</value></data>
+  <data name="Yanzi_IgnoreFullscreen" xml:space="preserve"><value>Ignore full-screen apps</value></data>
+  <data name="Yanzi_ExcludedProcesses" xml:space="preserve"><value>Excluded processes</value></data>
+  <data name="Yanzi_ExclusionHint" xml:space="preserve"><value>Separate executable names with commas</value></data>
+  <data name="Yanzi_SearchFolders" xml:space="preserve"><value>Local search folders</value></data>
+  <data name="Yanzi_AddFolder" xml:space="preserve"><value>Add folder</value></data>
+  <data name="Yanzi_RemoveFolder" xml:space="preserve"><value>Remove folder</value></data>
+  <data name="Yanzi_Everything" xml:space="preserve"><value>Include Everything index</value></data>
+  <data name="Yanzi_EverythingHint" xml:space="preserve"><value>Requires Everything running and es.exe on PATH. Local folders remain searchable.</value></data>
+  <data name="Yanzi_Layouts" xml:space="preserve"><value>Menu layouts</value></data>
+  <data name="Yanzi_Layout" xml:space="preserve"><value>Page or group</value></data>
+  <data name="Yanzi_RadialPage" xml:space="preserve"><value>Radial page</value></data>
+  <data name="Yanzi_GlobalGroup" xml:space="preserve"><value>Global quick panel group</value></data>
+  <data name="Yanzi_ContextGroup" xml:space="preserve"><value>App-specific quick panel group</value></data>
+  <data name="Yanzi_LayoutChoice" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="Yanzi_LayoutName" xml:space="preserve"><value>Name</value></data>
+  <data name="Yanzi_LayoutProcess" xml:space="preserve"><value>Context process (e.g. explorer.exe)</value></data>
+  <data name="Yanzi_AddLayout" xml:space="preserve"><value>Add layout</value></data>
+  <data name="Yanzi_RemoveLayout" xml:space="preserve"><value>Remove layout</value></data>
+  <data name="Yanzi_DefaultLayout" xml:space="preserve"><value>Use as default</value></data>
+  <data name="Yanzi_CurrentDefault" xml:space="preserve"><value>Default</value></data>
+  <data name="Yanzi_Slot" xml:space="preserve"><value>Slot</value></data>
+  <data name="Yanzi_SlotNumber" xml:space="preserve"><value>Slot {0}</value></data>
+  <data name="Yanzi_RingSlot" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="Yanzi_Inner" xml:space="preserve"><value>Inner ring</value></data>
+  <data name="Yanzi_Middle" xml:space="preserve"><value>Middle ring</value></data>
+  <data name="Yanzi_Outer" xml:space="preserve"><value>Outer ring</value></data>
+  <data name="Yanzi_Action" xml:space="preserve"><value>Action</value></data>
+  <data name="Yanzi_Empty" xml:space="preserve"><value>Empty</value></data>
+  <data name="Yanzi_EmptySlot" xml:space="preserve"><value>Empty slot {0}</value></data>
+  <data name="Yanzi_Unavailable" xml:space="preserve"><value>Unavailable · {0}</value></data>
+  <data name="Yanzi_ChildPage" xml:space="preserve"><value>Open page · {0}</value></data>
+  <data name="Yanzi_SlotTitle" xml:space="preserve"><value>Custom slot label</value></data>
+  <data name="Yanzi_Folder" xml:space="preserve"><value>Folder</value></data>
+  <data name="Yanzi_OpenFolder" xml:space="preserve"><value>Edit folder slots</value></data>
+  <data name="Yanzi_FolderName" xml:space="preserve"><value>Folder name</value></data>
+  <data name="Yanzi_SaveSettings" xml:space="preserve"><value>Save settings</value></data>
+  <data name="Yanzi_SettingsSaved" xml:space="preserve"><value>Settings saved.</value></data>
+  <data name="Yanzi_SettingsFailed" xml:space="preserve"><value>Could not save Yanzi settings.</value></data>
+  <data name="Yanzi_InputError" xml:space="preserve"><value>Could not register Yanzi input. Check the shortcuts for conflicts and save again.</value></data>
+  <data name="Yanzi_ShortcutConflict" xml:space="preserve"><value>Choose different shortcuts for Launcher and Quick Panel.</value></data>
+  <data name="Yanzi_RemoveLayoutPrompt" xml:space="preserve"><value>Remove “{0}” and its slot assignments?</value></data>
+  <data name="Yanzi_Extensions" xml:space="preserve"><value>Extensions</value></data>
+  <data name="Yanzi_ManageExtensions" xml:space="preserve"><value>Manage extensions</value></data>
+  <data name="Yanzi_ExtensionsFailed" xml:space="preserve"><value>Could not open the extension manager.</value></data>
+  <data name="Yanzi_InstalledExtension" xml:space="preserve"><value>Installed extension</value></data>
+  <data name="Yanzi_SelectExtension" xml:space="preserve"><value>Select an extension to edit</value></data>
+  <data name="Yanzi_NewJson" xml:space="preserve"><value>+ New JSON</value></data>
+  <data name="Yanzi_ImportFolder" xml:space="preserve"><value>+ Import folder</value></data>
+  <data name="Yanzi_Manifest" xml:space="preserve"><value>Manifest JSON</value></data>
+  <data name="Yanzi_Enable" xml:space="preserve"><value>Enable</value></data>
+  <data name="Yanzi_Disable" xml:space="preserve"><value>Disable</value></data>
+  <data name="Yanzi_Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Yanzi_DeleteExtensionPrompt" xml:space="preserve"><value>Delete “{0}” and its local assets?</value></data>
+  <data name="Yanzi_ExtensionSaved" xml:space="preserve"><value>Saved {0}.</value></data>
+  <data name="Yanzi_ExtensionDeleted" xml:space="preserve"><value>Extension deleted.</value></data>
+  <data name="Yanzi_ExtensionFailed" xml:space="preserve"><value>The extension change could not be completed.</value></data>
+  <data name="Yanzi_CatalogErrors" xml:space="preserve"><value>Some extensions could not be loaded ({0}).</value></data>
+  <data name="Yanzi_Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Yanzi_Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Yanzi_Back" xml:space="preserve"><value>Back</value></data>
+  <data name="Yanzi_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Yanzi_Search" xml:space="preserve"><value>Search</value></data>
+  <data name="Yanzi_SearchHint" xml:space="preserve"><value>Search apps, files and extensions</value></data>
+  <data name="Yanzi_SearchResults" xml:space="preserve"><value>Search results</value></data>
+  <data name="Yanzi_NoResults" xml:space="preserve"><value>No results</value></data>
+  <data name="Yanzi_SearchFailed" xml:space="preserve"><value>Search could not be completed.</value></data>
+  <data name="Yanzi_Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Yanzi_PanelGroup" xml:space="preserve"><value>Quick panel group</value></data>
+  <data name="Yanzi_ActionFailed" xml:space="preserve"><value>Could not run {0}.</value></data>
+  <data name="Yanzi_EnterQuery" xml:space="preserve"><value>Enter a query after the extension prefix.</value></data>
+  <data name="Yanzi_PickerFailed" xml:space="preserve"><value>Could not open the folder picker.</value></data>
+  <data name="ScreenshotHotkey" xml:space="preserve">
+    <value>Region capture shortcut</value>
+  </data>
+  <data name="ScreenshotInvalidHotkey" xml:space="preserve">
+    <value>Choose a valid key or shortcut.</value>
+  </data>
+  <data name="ScreenshotInvalidEndpoint" xml:space="preserve">
+    <value>Enter an absolute HTTP or HTTPS endpoint.</value>
+  </data>
+  <data name="ScreenshotInvalidLanguage" xml:space="preserve">
+    <value>Enter a target language code.</value>
+  </data>
+  <data name="ScreenshotBrowse" xml:space="preserve">
+    <value>Choose folder…</value>
+  </data>
+  <data name="ScreenshotRestorePins" xml:space="preserve">
+    <value>Restore open pins at startup</value>
+  </data>
+  <data name="ScreenshotTextTools" xml:space="preserve">
+    <value>Text recognition and translation</value>
+  </data>
+  <data name="ScreenshotOcrLanguage" xml:space="preserve">
+    <value>Recognition language</value>
+  </data>
+  <data name="ScreenshotAutomatic" xml:space="preserve">
+    <value>Windows preferred languages</value>
+  </data>
+  <data name="ScreenshotTargetLanguage" xml:space="preserve">
+    <value>Translation target language code</value>
+  </data>
+  <data name="ScreenshotProvider" xml:space="preserve">
+    <value>Translation provider</value>
+  </data>
+  <data name="ScreenshotFreeHttp" xml:space="preserve">
+    <value>Free online translation</value>
+  </data>
+  <data name="ScreenshotOpenAiCompatible" xml:space="preserve">
+    <value>OpenAI-compatible</value>
+  </data>
+  <data name="ScreenshotDeepL" xml:space="preserve">
+    <value>DeepL</value>
+  </data>
+  <data name="ScreenshotEndpoint" xml:space="preserve">
+    <value>Service endpoint (blank for default)</value>
+  </data>
+  <data name="ScreenshotModel" xml:space="preserve">
+    <value>Translation model</value>
+  </data>
+  <data name="ScreenshotApiKey" xml:space="preserve">
+    <value>New API key</value>
+  </data>
+  <data name="ScreenshotClearKey" xml:space="preserve">
+    <value>Remove saved API key</value>
+  </data>
+  <data name="ScreenshotBatches" xml:space="preserve">
+    <value>Concurrent translation batches</value>
+  </data>
+  <data name="ScreenshotOn" xml:space="preserve">
+    <value>On</value>
+  </data>
+  <data name="ScreenshotOff" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="ScreenshotPin" xml:space="preserve">
+    <value>Pin to screen</value>
+  </data>
+  <data name="ScreenshotScrollHelp" xml:space="preserve">
+    <value>Choose a direction, start capture, then scroll the original window slowly.</value>
+  </data>
+  <data name="ScreenshotVertical" xml:space="preserve">
+    <value>Vertical</value>
+  </data>
+  <data name="ScreenshotHorizontal" xml:space="preserve">
+    <value>Horizontal</value>
+  </data>
+  <data name="ScreenshotStart" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="ScreenshotFinish" xml:space="preserve">
+    <value>Finish</value>
+  </data>
+  <data name="ScreenshotMoveControls" xml:space="preserve">
+    <value>Move these controls outside the capture region.</value>
+  </data>
+  <data name="ScreenshotOverlap" xml:space="preserve">
+    <value>Scroll back until the content overlaps the previous frame.</value>
+  </data>
+  <data name="ScreenshotScrollLength" xml:space="preserve">
+    <value>Captured {0} px</value>
+  </data>
+  <data name="ScreenshotEditor" xml:space="preserve">
+    <value>Screenshot editor</value>
+  </data>
+  <data name="ScreenshotUndo" xml:space="preserve">
+    <value>Undo</value>
+  </data>
+  <data name="ScreenshotRedo" xml:space="preserve">
+    <value>Redo</value>
+  </data>
+  <data name="ScreenshotCopyImage" xml:space="preserve">
+    <value>Copy image</value>
+  </data>
+  <data name="ScreenshotCopied" xml:space="preserve">
+    <value>Image copied</value>
+  </data>
+  <data name="ScreenshotSave" xml:space="preserve">
+    <value>Save as…</value>
+  </data>
+  <data name="ScreenshotOcr" xml:space="preserve">
+    <value>Recognize text</value>
+  </data>
+  <data name="ScreenshotTranslate" xml:space="preserve">
+    <value>Translate</value>
+  </data>
+  <data name="ScreenshotCompare" xml:space="preserve">
+    <value>Original / translated</value>
+  </data>
+  <data name="ScreenshotQr" xml:space="preserve">
+    <value>Read barcode</value>
+  </data>
+  <data name="ScreenshotSelectMove" xml:space="preserve"><value>Select / Move</value></data>
+  <data name="ScreenshotRectangle" xml:space="preserve">
+    <value>Rectangle</value>
+  </data>
+  <data name="ScreenshotEllipse" xml:space="preserve">
+    <value>Ellipse</value>
+  </data>
+  <data name="ScreenshotArrow" xml:space="preserve">
+    <value>Arrow</value>
+  </data>
+  <data name="ScreenshotLine" xml:space="preserve">
+    <value>Line</value>
+  </data>
+  <data name="ScreenshotPen" xml:space="preserve">
+    <value>Pen</value>
+  </data>
+  <data name="ScreenshotHighlighter" xml:space="preserve">
+    <value>Highlighter</value>
+  </data>
+  <data name="ScreenshotText" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="ScreenshotStepNumber" xml:space="preserve">
+    <value>Numbered step</value>
+  </data>
+  <data name="ScreenshotMosaic" xml:space="preserve">
+    <value>Mosaic</value>
+  </data>
+  <data name="ScreenshotBlur" xml:space="preserve">
+    <value>Blur</value>
+  </data>
+  <data name="ScreenshotCrop" xml:space="preserve">
+    <value>Crop</value>
+  </data>
+  <data name="ScreenshotTool" xml:space="preserve">
+    <value>Tool</value>
+  </data>
+  <data name="ScreenshotThickness" xml:space="preserve">
+    <value>Size (px)</value>
+  </data>
+  <data name="ScreenshotColor" xml:space="preserve">
+    <value>Color</value>
+  </data>
+  <data name="ScreenshotResize" xml:space="preserve">
+    <value>Resize</value>
+  </data>
+  <data name="ScreenshotResult" xml:space="preserve">
+    <value>Recognized or translated text</value>
+  </data>
+  <data name="ScreenshotEnterText" xml:space="preserve">
+    <value>Enter text before placing it on the image.</value>
+  </data>
+  <data name="ScreenshotWidth" xml:space="preserve">
+    <value>Width (px)</value>
+  </data>
+  <data name="ScreenshotHeight" xml:space="preserve">
+    <value>Height (px)</value>
+  </data>
+  <data name="ScreenshotCancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="ScreenshotNoText" xml:space="preserve">
+    <value>No text found.</value>
+  </data>
+  <data name="ScreenshotPins" xml:space="preserve">
+    <value>Pin history</value>
+  </data>
+  <data name="ScreenshotNoPins" xml:space="preserve">
+    <value>No saved pins</value>
+  </data>
+  <data name="ScreenshotOpenPin" xml:space="preserve">
+    <value>Show pin</value>
+  </data>
+  <data name="ScreenshotLockSize" xml:space="preserve">
+    <value>Lock size</value>
+  </data>
+  <data name="ScreenshotClosePin" xml:space="preserve">
+    <value>Close pin</value>
+  </data>
+</root>

@@ -124,6 +124,19 @@ internal sealed class HistoryWorkspace(IHistoryStore durable, SessionClipboardHi
         return removed + await session.ClearFilteredAsync(filter);
     }
 
+    internal static HistoryClearFilter? ToolbarClearFilter(ClipboardContentType? type, string? tag, string search)
+    {
+        string text = search.Trim();
+        if (text.StartsWith("tag:", StringComparison.OrdinalIgnoreCase))
+        {
+            string term = text[4..].Trim();
+            if (term.Length == 0 || (tag is not null && !TagPolicy.EqualsAsciiIgnoreCase(tag, term)))
+                return null;
+            tag ??= term;
+        }
+        return new(type, tag, PreserveNotes: tag is null);
+    }
+
     public async Task<ClipboardEntry?> LatestAsync(CancellationToken token)
     {
         var page = await durable.QueryAsync(new(PageSize: 1, Sort: HistorySort.Recent), token);
@@ -150,6 +163,22 @@ internal sealed class HistoryWorkspace(IHistoryStore durable, SessionClipboardHi
 
     public Task<long> AddTaggedClipAsync(ClipboardEntry draft, string tag) =>
         durable.SaveAsync(draft with { SourceApp = "Manual", Tags = [tag] }, deduplicate: false);
+
+    public async Task<long> SaveManualEditAsync(ClipboardEntry original, ClipboardEntry draft)
+    {
+        if (original.Content == draft.Content && original.ContentType == draft.ContentType &&
+            original.HtmlContent == draft.HtmlContent && original.IsExternal == draft.IsExternal) return original.Id;
+        if (original.Id > 0)
+        {
+            await EditClipAsync(original.Id, draft);
+            return original.Id;
+        }
+        var replacement = original with { Id = 0, Content = draft.Content, ContentType = draft.ContentType,
+            HtmlContent = draft.HtmlContent, IsExternal = draft.IsExternal, Preview = "", ContentHash = 0 };
+        long id = (await durable.SaveCaptureAsync(replacement, deduplicate: false, enforceLimit: false)).Id;
+        session.RemoveIfUnchanged(original);
+        return id;
+    }
 
     public Task EditClipAsync(long id, ClipboardEntry draft) => id < 0
         ? session.EditAsync(id, draft)

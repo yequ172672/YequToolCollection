@@ -1,54 +1,13 @@
-using System.Windows;
+using YequToolCollection.Contracts.Ipc;
 
-namespace YequToolCollection.Contracts;
+namespace YequToolCollection.Contracts.Core;
 
-public enum ThemeMode { System, Light, Dark }
-public interface IThemeService
+// Host implementations own their framework-specific views, dispatcher and settings navigation.
+public interface IRunnerServices
 {
-    ThemeMode Mode { get; }
-    bool IsDark { get; }
-    bool HighContrast { get; }
-    event Action? ThemeChanged;
+    Task ReplaceInputAsync(InputConfiguration configuration, CancellationToken cancellationToken);
+    Task<ForegroundTarget?> FreezeForegroundAsync(CancellationToken cancellationToken);
+    Task<bool> IsForegroundValidAsync(ForegroundTarget target, CancellationToken cancellationToken);
+    Task ReplaceTrayAsync(TrayConfiguration configuration, CancellationToken cancellationToken);
+    Task RequestShutdownAsync(CancellationToken cancellationToken);
 }
-
-public interface ILocalizationService
-{
-    string Language { get; }
-    string Text(string key);
-    event Action? LanguageChanged;
-}
-
-[Flags]
-public enum HotkeyModifiers : uint { None = 0, Alt = 1, Control = 2, Shift = 4, Win = 8 }
-public readonly record struct Hotkey(HotkeyModifiers Modifiers, uint VirtualKey);
-public sealed record HotkeyBinding(Hotkey Gesture, Action Invoke);
-
-public interface IHotkeyService
-{
-    IDisposable RegisterBatch(IReadOnlyList<HotkeyBinding> bindings);
-}
-
-public enum ShellGesture { BareWin, WinV }
-public interface IKeyboardArbitrator
-{
-    IDisposable Bind(ShellGesture gesture, Action invoke);
-    IDisposable SuspendForRecording();
-}
-
-public readonly record struct ForegroundTarget(nint Handle, uint ProcessId, Guid EditorId = default);
-public interface IForegroundTargetService
-{
-    ForegroundTarget? Freeze();
-    bool IsValid(ForegroundTarget target);
-    IDisposable RegisterInternalEditable(nint handle);
-    IDisposable RegisterInternalEditable(FrameworkElement editor);
-}
-
-public interface IWindowManager
-{
-    Window Show(string id, Func<Window> create);
-}
-
-public interface ISettingsNavigator { void Open(string sectionId = "general"); }
-public interface IHostLifecycle { void RequestShutdown(); }
-public interface IClipboardNotifications { event Action? Updated; }

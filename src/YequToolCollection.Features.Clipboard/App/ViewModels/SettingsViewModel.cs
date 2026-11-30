@@ -1,7 +1,7 @@
+using HotkeyChord = YequToolCollection.Contracts.Ipc.HotkeyChord;
 using System.Diagnostics;
 using System.Globalization;
 using YequToolCollection.Features.Clipboard.Infrastructure;
-using System.Windows.Input;
 using YequToolCollection.Features.Clipboard.Core;
 
 namespace YequToolCollection.Features.Clipboard.App;
@@ -326,7 +326,7 @@ public sealed class SettingsViewModel : ObservableState
             MqttSsl => UsesMqttTls(ReadMqttProtocol(settings)) ? "true" : "false",
             Placement => InitialPlacement(settings),
             ListBorders => settings.Get(ListBorders) ?? settings.Get("app.show_app_border") ?? field.Default,
-            Language => settings.Get(Language) ?? Presentation.WindowsLanguage,
+            Language => settings.Get(Language) ?? WindowsLanguage,
             ClickMode when settings.Enabled("app.click_copy_only") => "copy",
             _ => settings.Get(field.Key) ?? field.Default
         };
@@ -335,6 +335,14 @@ public sealed class SettingsViewModel : ObservableState
 
     private static string ReadMqttProtocol(AppSettings settings) =>
         (settings.Get(MqttProtocol) ?? "wss://").Trim().TrimEnd(':', '/').ToLowerInvariant() + "://";
+
+    internal static string WindowsLanguage => CultureInfo.CurrentUICulture.Name switch
+    {
+        var code when code.StartsWith("zh-Hant", StringComparison.OrdinalIgnoreCase) ||
+            code is "zh-TW" or "zh-HK" or "zh-MO" => "tw",
+        var code when code.StartsWith("zh", StringComparison.OrdinalIgnoreCase) => "zh",
+        _ => "en"
+    };
 
     private string? InvalidSyncField(IReadOnlyDictionary<string, string> changes)
     {
@@ -403,39 +411,8 @@ public sealed class SettingsViewModel : ObservableState
         input = input.Trim();
         if (input.Length == 0)
             return true;
-        var parts = input.Split('+', StringSplitOptions.TrimEntries);
-        if (parts.Length < 2)
-            return false;
-        var modifiers = new HashSet<string>();
-        foreach (string part in parts[..^1])
-        {
-            string modifier = part.ToUpperInvariant() switch
-            {
-                "CTRL" or "CONTROL" => "Ctrl",
-                "ALT" => "Alt",
-                "SHIFT" => "Shift",
-                "WIN" or "WINDOWS" or "SUPER" => "Win",
-                _ => ""
-            };
-            if (modifier.Length == 0 || !modifiers.Add(modifier))
-                return false;
-        }
-
-        string tail = parts[^1];
-        if (tail.Length == 1 && char.IsAsciiLetterOrDigit(tail[0]))
-            tail = tail.ToUpperInvariant();
-        else
-        {
-            if (tail.Length == 0 || !char.IsAsciiLetter(tail[0]) ||
-                !Enum.TryParse<Key>(tail, true, out var key) || !Enum.IsDefined(key) ||
-                key is Key.None or Key.F12 or Key.LeftCtrl or Key.RightCtrl or Key.LeftAlt or Key.RightAlt
-                    or Key.LeftShift or Key.RightShift or Key.LWin or Key.RWin ||
-                KeyInterop.VirtualKeyFromKey(key) is <= 0 or >= 255)
-                return false;
-            tail = key.ToString();
-        }
-        normalized = string.Join('+', new[] { "Ctrl", "Alt", "Shift", "Win" }.Where(modifiers.Contains).Append(tail));
-        return true;
+        return HotkeyChord.TryParse(input, out uint modifiers, out uint key) &&
+            HotkeyChord.TryFormat(key, modifiers, out normalized);
     }
 
     internal static bool HostOwned(string key) => key is Autostart or ElevatedAutostart or Language or HideTray or

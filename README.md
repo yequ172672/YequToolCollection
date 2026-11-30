@@ -1,22 +1,26 @@
 # YequToolCollection
 
-YequToolCollection hosts clipboard history and a Start menu in one Windows desktop process. Both modules share the Host's tray icon, settings window and keyboard arbitrator.
+YequToolCollection provides clipboard history, a Start menu, Screenshot and the Yanzi launcher. In the unpackaged WinUI 3 distribution, the C++ Runner owns the tray, global input and Windows integration. It supervises UIHost, which presents settings and feature windows and runs the Screenshot workflow.
 
 ## Build and run
 
-Use Windows, the .NET 10 SDK with Windows Desktop support, Visual Studio 2022 x64 C++ build tools and a Windows SDK. The Start Menu project builds the shell hook and watcher into `StartMenu/native` in the Host output. From the repository root run
+Use Windows, the .NET 10 SDK with Windows Desktop support, Visual Studio 2022 x64 C++ build tools and a Windows SDK. The publish script builds and stages the Start Menu shell hook and watcher under `StartMenu/native`. From the repository root run
 
 ```powershell
 dotnet build YequToolCollection.sln
 dotnet test YequToolCollection.sln
-dotnet run --project src/YequToolCollection.Host -- --profile "$env:TEMP\YequToolCollection-dev"
+.\native\Build-Native.ps1 -Configuration Release -Test
+.\publish.ps1 -WinUI
+.\publish\YequToolCollection\YequToolCollection.exe --no-install --profile ".tmp\YequToolCollection-dev"
 ```
 
 The first launch opens Settings. Use `--background` for tray-only startup. The default profile is `%LOCALAPPDATA%\YequToolCollection`. General settings are saved to `host.json` when you choose Apply. Autostart applies to the Windows user. Its Run entry or interactive logon task starts the Host with the chosen profile.
 
 ## Install, update, and uninstall
 
-Run `.\publish.ps1` to build the framework-dependent Windows x64 Release under `publish\YequToolCollection`. Install the x64 .NET 10 Windows Desktop Runtime on the target machine. Distribute the entire directory, which contains `YequToolCollection.exe`, `Uninstall.exe`, `StartMenu\`, and `Licenses\`. The app bundles its managed dependencies and extracts the native SQLite library to the .NET bundle cache on startup.
+Run `.\publish.ps1` to build the unpackaged x64 release under `publish\YequToolCollection`. Distribute the entire directory. The root launcher starts `UI\YequToolCollection.UIHost.exe`, and installer commands use `Maintenance\YequToolCollection.Maintenance.exe`. WinUI uses the bundled Windows App SDK and the x64 .NET 10 Runtime. The Screenshot bridge ships at `UI\Screenshot\native\Screenshot.Native.dll`.
+
+Run `.\tests\Test-WinUIPublish.ps1` to verify the package layout, launch UIHost with disposable profiles, exercise its supervised startup against a private Control.v1 test server, and check the root uninstaller’s Maintenance handoff.
 
 Launch `YequToolCollection.exe` from the published directory to install into `%LOCALAPPDATA%\Programs\YequToolCollection`, register with Windows Installed Apps, and add a Start Menu shortcut. Launch a newer published copy the same way to replace the installed payload, or pass `--update`. Use `--install-dir <path>` to select a dedicated alternate directory. An explicit `--profile <dir>` or `--no-install` keeps an external copy portable, and `--install` overrides that choice. Installed launches repair their Windows registration.
 
@@ -33,17 +37,18 @@ There is one Host per Windows user and interactive session, including when a dif
 | `--activate <module-id> <command>` | Route a command to a running module |
 | `--shutdown` | Stop modules and close the Host |
 
-The current-user message pipe is named `YequToolCollection.{SID}.{SessionId}`. Send one UTF-8 JSON message, such as `{"Kind":"OpenSettings","Command":"about"}`. A byte of 1 acknowledges queueing. A byte of 0 rejects an invalid command. The packaged shell hook uses `YequToolCollection.StartMenu.{SessionId}`. When the legacy name `TileStart.Host` is available, the Host also serves `OPEN` and the short `SHELL_OPEN` acknowledgment/confirmation handshake there. It accepts legacy opens only while the module is running.
+The current-user message pipe is named `YequToolCollection.{SID}.{SessionId}`. Send one UTF-8 JSON message, such as `{"Kind":"OpenSettings","Command":"about"}`. A byte of 1 acknowledges a valid activation. A byte of 0 rejects an invalid command. The packaged shell hook uses `YequToolCollection.StartMenu.{SessionId}`. The compatibility name `TileStart.Host` serves `OPEN` and the short `SHELL_OPEN` acknowledgment/confirmation handshake when it is available. The [Runner v1 protocol](src/YequToolCollection.Contracts/protocol/v1/README.md) documents the control connection and all four endpoints.
 
 ## Adding a feature
 
-1. Implement `IUtilityModule` in the feature assembly and reference Contracts. Return an instance from `BuiltInModules.Create()` in the Host composition root. Use the IDs `clipboard` and `startmenu` and the command `open` for the built-in tray entries.
-2. Keep `ModuleContext` from initialization. Acquire keyboard bindings and other subscriptions in `StartAsync` and release them in `StopAsync`. Pause and resume call these same methods. Register bare Win and Win+V through `IKeyboardArbitrator.Bind` and suspend arbitration while recording a shortcut. Use `IHotkeyService.RegisterBatch` for ordinary chords.
-3. Implement `ISettingsPageProvider` for settings sections and their Apply callbacks. Use globally unique section IDs. Implement `ITrayMenuContribution` for status and action entries. The Host supplies a pause toggle for each registered module.
-4. Use the shared `ShellWindow` style, `ProductIcon` resource and `UsePresentation(context.Theme)` for module windows. Freeze the foreground target before opening a popup and call `IsValid` again before using it. Register internal editable WPF controls or native child HWNDs explicitly and dispose their registrations on teardown.
+UIHost composes feature sessions and routes Runner activation by module ID. The current IDs are `clipboard`, `startmenu`, `screenshot` and `yanzi`. Register settings routes with the Settings window and pass an Apply callback for pages with editable preferences. Publish tray commands and keyboard bindings through Runner, and release subscriptions when a session stops.
 
-The dispatcher owns the message-only HWND for hotkeys and clipboard notifications, and a hidden top-level HWND receives Explorer broadcasts. Clipboard notifications signal the feature to enqueue work on its STA worker. The Clipboard module owns its clipboard-owner HWND and data access. The Host profile keeps module data in the `clipboard` and `startmenu` subdirectories alongside Host settings and diagnostics.
+Use `--activate yanzi open` or Alt+Space to open the launcher. Yanzi uses the Start Menu scanner and shell launcher for application results. The other commands are `panel`, `radial`, `extensions` and `settings`. Yanzi settings control the launcher shortcut, right-button hold timing, exclusions and menu assignments. Local C# and PowerShell extensions run in `UI\ScriptHost\YequToolCollection.Yanzi.ScriptHost.exe`.
+
+WinUI windows use the shared `Presentation` and `WindowChrome`. Freeze the foreground target before showing a paste popup and validate it before sending input. UIHost routes Screenshot commands to the native capture service and exports PNGs using the user's clipboard and save-folder settings.
+
+The Runner's message-only HWND handles hotkeys and clipboard notifications. Its hidden top-level HWND receives Explorer broadcasts. Clipboard notifications signal the feature to enqueue work on its STA worker. The Clipboard module owns its clipboard-owner HWND and data access. The Host profile keeps module data in the `clipboard`, `startmenu`, `screenshot` and `yanzi` subdirectories alongside Host settings and diagnostics.
 
 ## Licensing
 
-The project carries Tier's GPLv3 license. The About & Licenses page reads the same notices and license texts that ship with the executable. See [NOTICE](NOTICE), [LICENSE](LICENSE) and [LICENSES](LICENSES/).
+The project carries Tier's GPLv3 license and includes the upstream GPLv3 text for luoluoluo22/yanzi. The About & Licenses page reads the notices and license texts shipped in the distribution's `Licenses/` directory. See [NOTICE](NOTICE), [LICENSE](LICENSE) and [LICENSES](LICENSES/).

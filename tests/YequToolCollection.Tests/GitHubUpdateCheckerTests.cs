@@ -1,6 +1,6 @@
 using System.Net;
 using System.Net.Http;
-using YequToolCollection.Host;
+using YequToolCollection.UIHost;
 using Xunit;
 
 namespace YequToolCollection.Tests;

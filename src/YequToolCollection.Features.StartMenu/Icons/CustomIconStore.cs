@@ -6,7 +6,7 @@ using System.Xml;
 
 namespace YequToolCollection.Features.StartMenu.Icons;
 
-public sealed class CustomIconStore(string directoryPath)
+public sealed class CustomIconStore(string directoryPath, Func<byte[], string, Task> validateImage)
 {
     public const int MaximumSvgLength = 512 * 1024;
     private const int MaximumNetworkIconBytes = 5 * 1024 * 1024;
@@ -18,7 +18,7 @@ public sealed class CustomIconStore(string directoryPath)
     {
         if (!Uri.TryCreate(sourceUrl, UriKind.Absolute, out var uri) || uri.Scheme is not ("http" or "https"))
         {
-            throw StartMenuPresentation.WithMessage(new InvalidOperationException("Enter a valid HTTP or HTTPS image URL."),
+            throw StartMenuErrors.WithMessage(new InvalidOperationException("Enter a valid HTTP or HTTPS image URL."),
                 "EnterAValidHTTPOrHTTPSImageURL");
         }
 
@@ -27,7 +27,7 @@ public sealed class CustomIconStore(string directoryPath)
         response.EnsureSuccessStatusCode();
         if (response.Content.Headers.ContentLength is > MaximumNetworkIconBytes)
         {
-            throw StartMenuPresentation.WithMessage(new InvalidOperationException("The image must be 5 MB or smaller."),
+            throw StartMenuErrors.WithMessage(new InvalidOperationException("The image must be 5 MB or smaller."),
                 "TheImageMustBe5MBOrSmaller");
         }
 
@@ -44,7 +44,7 @@ public sealed class CustomIconStore(string directoryPath)
 
             if (output.Length + read > MaximumNetworkIconBytes)
             {
-                throw StartMenuPresentation.WithMessage(new InvalidOperationException("The image must be 5 MB or smaller."),
+                throw StartMenuErrors.WithMessage(new InvalidOperationException("The image must be 5 MB or smaller."),
                 "TheImageMustBe5MBOrSmaller");
             }
 
@@ -53,45 +53,47 @@ public sealed class CustomIconStore(string directoryPath)
 
         Directory.CreateDirectory(IconDirectory);
         var extension = ResolveExtension(response.Content.Headers.ContentType?.MediaType, uri.AbsolutePath);
-        var path = Path.Combine(IconDirectory, $"network-{Hash(sourceUrl)}{extension}");
-        await File.WriteAllBytesAsync(path, output.ToArray(), cancellationToken);
-        if (ShellIconLoader.LoadImage(path) is null)
-        {
-            File.Delete(path);
-            throw StartMenuPresentation.WithMessage(new InvalidOperationException("The download is not a supported image or SVG."),
-                "TheDownloadIsNotASupportedImageOrSVG");
-        }
-
+        var data = output.ToArray();
+        if (extension == ".svg") ValidateSvg(Encoding.UTF8.GetString(data));
+        await validateImage(data, extension);
+        var path = Path.Combine(IconDirectory, $"network-{Convert.ToHexString(SHA256.HashData(data))}{extension}");
+        await WriteAssetAsync(path, data, cancellationToken);
         return path;
     }
 
-    public string SaveSvg(string source)
+    public async Task<string> SaveSvgAsync(string source)
     {
         ValidateSvg(source);
         Directory.CreateDirectory(IconDirectory);
         var path = Path.Combine(IconDirectory, $"svg-{Hash(source)}.svg");
-        File.WriteAllText(path, source, new UTF8Encoding(false));
-        if (SvgIconLoader.Load(path) is null)
-        {
-            File.Delete(path);
-            throw StartMenuPresentation.WithMessage(new InvalidOperationException("The SVG could not be rendered. Check the source."),
-                "TheSVGCouldNotBeRenderedCheckTheSource");
-        }
-
+        var data = Encoding.UTF8.GetBytes(source);
+        await validateImage(data, ".svg");
+        await WriteAssetAsync(path, data, default);
         return path;
+    }
+
+    private static async Task WriteAssetAsync(string path, byte[] bytes, CancellationToken token)
+    {
+        string temporary = path + Guid.NewGuid().ToString("N") + ".tmp";
+        try
+        {
+            await File.WriteAllBytesAsync(temporary, bytes, token);
+            File.Move(temporary, path, true);
+        }
+        finally { File.Delete(temporary); }
     }
 
     internal static void ValidateSvg(string source)
     {
         if (string.IsNullOrWhiteSpace(source))
         {
-            throw StartMenuPresentation.WithMessage(new InvalidOperationException("Enter SVG code."),
+            throw StartMenuErrors.WithMessage(new InvalidOperationException("Enter SVG code."),
                 "EnterSVGCode");
         }
 
         if (source.Length > MaximumSvgLength)
         {
-            throw StartMenuPresentation.WithMessage(new InvalidOperationException("SVG code must be 512 KB or smaller."),
+            throw StartMenuErrors.WithMessage(new InvalidOperationException("SVG code must be 512 KB or smaller."),
                 "SVGCodeMustBe512KBOrSmaller");
         }
 
@@ -108,7 +110,7 @@ public sealed class CustomIconStore(string directoryPath)
         if (document.DocumentElement is not { } root
             || !root.LocalName.Equals("svg", StringComparison.OrdinalIgnoreCase))
         {
-            throw StartMenuPresentation.WithMessage(new InvalidOperationException("The root element must be SVG."),
+            throw StartMenuErrors.WithMessage(new InvalidOperationException("The root element must be SVG."),
                 "TheRootElementMustBeSVG");
         }
 
@@ -117,7 +119,7 @@ public sealed class CustomIconStore(string directoryPath)
             if (element.LocalName.Equals("script", StringComparison.OrdinalIgnoreCase)
                 || element.LocalName.Equals("foreignObject", StringComparison.OrdinalIgnoreCase))
             {
-                throw StartMenuPresentation.WithMessage(new InvalidOperationException("SVG cannot contain scripts or embedded web content."),
+                throw StartMenuErrors.WithMessage(new InvalidOperationException("SVG cannot contain scripts or embedded web content."),
                 "SVGCannotContainScriptsOrEmbeddedWebContent");
             }
 
@@ -134,7 +136,7 @@ public sealed class CustomIconStore(string directoryPath)
                     || value.StartsWith("file:", StringComparison.OrdinalIgnoreCase)
                     || value.StartsWith("javascript:", StringComparison.OrdinalIgnoreCase))
                 {
-                    throw StartMenuPresentation.WithMessage(new InvalidOperationException("SVG cannot reference external resources."),
+                    throw StartMenuErrors.WithMessage(new InvalidOperationException("SVG cannot reference external resources."),
                 "SVGCannotReferenceExternalResources");
                 }
             }

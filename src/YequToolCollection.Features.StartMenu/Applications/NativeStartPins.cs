@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.IO;
 using System.Text.Json;
+using YequToolCollection.Features.StartMenu.Persistence;
 using YequToolCollection.Features.StartMenu.Tiles.Layout;
 using YequToolCollection.Features.StartMenu.Tiles.Models;
 using YequToolCollection.Features.StartMenu.Utilities;
@@ -11,6 +12,18 @@ public readonly record struct NativeStartImportResult(int Added, int Existing, i
 
 internal static class NativeStartPins
 {
+    internal static NativeStartImportResult Merge(TileLayoutStore store, TileLayout layout,
+        IReadOnlyList<TileItem> tiles, int unavailable, string groupName, string saveError)
+    {
+        var group = BuildGroup(layout, tiles, groupName);
+        if (group.Tiles.Count != 0)
+        {
+            var updated = new TileLayout { Groups = [.. layout.Groups, group] };
+            if (!store.TrySave(updated)) throw new IOException(saveError);
+            layout.Groups.Add(group);
+        }
+        return new(group.Tiles.Count, tiles.Count - group.Tiles.Count, unavailable);
+    }
 
     public static async Task<string> ExportAsync(CancellationToken cancellationToken)
     {
@@ -33,7 +46,7 @@ internal static class NativeStartPins
             startInfo.Environment["TILESTART_PINS_EXPORT"] = exportPath;
 
             using var export = Process.Start(startInfo)
-                ?? throw StartMenuPresentation.WithMessage(new InvalidOperationException("Windows could not start exporting Start pins."),
+                ?? throw StartMenuErrors.WithMessage(new InvalidOperationException("Windows could not start exporting Start pins."),
                 "WindowsCouldNotStartExportingStartPins");
             using var deadline = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
             deadline.CancelAfter(TimeSpan.FromSeconds(30));
@@ -45,7 +58,7 @@ internal static class NativeStartPins
                 if (export.ExitCode != 0)
                 {
                     DiagnosticLog.Write($"Native Start pins export failed: exit={export.ExitCode}, {error.Trim()}");
-                    throw StartMenuPresentation.WithMessage(new InvalidOperationException("Windows could not export Start pins for this account."),
+                    throw StartMenuErrors.WithMessage(new InvalidOperationException("Windows could not export Start pins for this account."),
                 "WindowsCouldNotExportStartPinsForThisAccount");
                 }
             }
@@ -65,7 +78,7 @@ internal static class NativeStartPins
                 }
 
                 cancellationToken.ThrowIfCancellationRequested();
-                throw StartMenuPresentation.WithMessage(new TimeoutException("Reading Windows Start pins timed out."),
+                throw StartMenuErrors.WithMessage(new TimeoutException("Reading Windows Start pins timed out."),
                 "ReadingWindowsStartPinsTimedOut");
             }
 
@@ -92,7 +105,7 @@ internal static class NativeStartPins
             || !root.TryGetProperty("pinnedList", out var pins)
             || pins.ValueKind != JsonValueKind.Array)
         {
-            throw StartMenuPresentation.WithMessage(new InvalidDataException("The Windows Start layout has no pinned list."),
+            throw StartMenuErrors.WithMessage(new InvalidDataException("The Windows Start layout has no pinned list."),
                 "TheWindowsStartLayoutHasNoPinnedList");
         }
 

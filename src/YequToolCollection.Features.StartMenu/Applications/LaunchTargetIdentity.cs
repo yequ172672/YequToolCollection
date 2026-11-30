@@ -1,6 +1,5 @@
 using System.IO;
 using System.Runtime.InteropServices;
-using YequToolCollection.Features.StartMenu.Shell;
 
 namespace YequToolCollection.Features.StartMenu.Applications;
 
@@ -96,12 +95,10 @@ internal static class LaunchTargetIdentity
 
     private static string NormalizeDisplayName(string launchTarget)
     {
-        var normalized = TaskbarPinner.NormalizeDisplayName(launchTarget);
         const string appsFolderPrefix = "shell:AppsFolder\\";
-        if (!normalized.Equals(launchTarget, StringComparison.Ordinal)
-            || !launchTarget.StartsWith(appsFolderPrefix, StringComparison.OrdinalIgnoreCase))
+        if (!launchTarget.StartsWith(appsFolderPrefix, StringComparison.OrdinalIgnoreCase))
         {
-            return normalized;
+            return launchTarget;
         }
 
         var nestedTarget = launchTarget[appsFolderPrefix.Length..];
@@ -109,7 +106,7 @@ internal static class LaunchTargetIdentity
         return extension.Equals(".exe", StringComparison.OrdinalIgnoreCase)
                || extension.Equals(".lnk", StringComparison.OrdinalIgnoreCase)
             ? nestedTarget
-            : normalized;
+            : launchTarget;
     }
 
     private static void ReleaseComObject(object? value)

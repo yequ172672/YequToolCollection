@@ -3,7 +3,6 @@ using System.Text.Json;
 using YequToolCollection.Features.Clipboard.App;
 using YequToolCollection.Features.Clipboard.Core;
 using Xunit;
-using YequToolCollection.Contracts;
 using YequToolCollection.Features.Clipboard.Infrastructure;
 
 namespace YequToolCollection.Clipboard.Tests;
@@ -13,23 +12,21 @@ public sealed class SettingsViewModelTests
     [Fact]
     public void RecordingTemporarilyReleasesAndRestoresOnlyActiveHotkeys()
     {
-        var native = new ModuleTestHost { Rejected = new(HotkeyModifiers.Control, 'K') };
-        using var runtime = new SettingsEffects(new HostHotkeys(native.Context("")), _ => { },
+        var native = new TestHotkeys();
+        using var runtime = new SettingsEffects(native.Adapter, _ => { },
             _ => Task.FromResult<Func<Task>?>(null), _ => { });
         runtime.Initialize(new AppSettings(new Dictionary<string, string> { [SettingsViewModel.WinV] = "true" }));
-        Assert.Contains(ShellGesture.WinV, native.Shell.Keys);
-        var previous = native.Hotkeys.Keys.ToHashSet();
+        Assert.Contains((8u, (uint)'V'), native.Hotkeys);
+        var previous = native.Hotkeys.ToHashSet();
         Assert.NotEmpty(previous);
 
         runtime.SetHotkeyRecording(true);
         runtime.SetHotkeyRecording(true);
         Assert.Empty(native.Hotkeys);
-        Assert.Empty(native.Shell);
         Assert.Equal(previous.Count, native.Releases);
         Assert.Equal(1, native.Suspensions);
         runtime.SetHotkeyRecording(false);
-        Assert.True(previous.SetEquals(native.Hotkeys.Keys));
-        Assert.Contains(ShellGesture.WinV, native.Shell.Keys);
+        Assert.True(previous.SetEquals(native.Hotkeys));
         Assert.Equal(0, native.Suspensions);
     }
 
@@ -139,8 +136,8 @@ public sealed class SettingsViewModelTests
     public async Task ARejectedNativeRebindKeepsThePreviouslyRegisteredChord()
     {
         var store = new FakeStore();
-        var native = new ModuleTestHost { Rejected = new(HotkeyModifiers.Control, 'K') };
-        using var runtime = new SettingsEffects(new HostHotkeys(native.Context("")), _ => { },
+        var native = new TestHotkeys();
+        using var runtime = new SettingsEffects(native.Adapter, _ => { },
             _ => Task.FromResult<Func<Task>?>(null), _ => { });
         Assert.Empty(runtime.Initialize(new AppSettings()));
         var model = new SettingsViewModel(store, new(), false, runtime.StageAsync);
@@ -152,8 +149,8 @@ public sealed class SettingsViewModelTests
         Assert.Equal("HotkeyConflict", model.Error);
         Assert.Equal("ShowHistory", model.ErrorField);
         Assert.Equal("Alt+C", open.Value);
-        Assert.Contains(new(HotkeyModifiers.Alt, 'C'), native.Hotkeys.Keys);
-        Assert.DoesNotContain(new(HotkeyModifiers.Control, 'K'), native.Hotkeys.Keys);
+        Assert.Contains((1u, (uint)'C'), native.Hotkeys);
+        Assert.DoesNotContain((2u, (uint)'K'), native.Hotkeys);
         Assert.Equal(1, native.Releases);
         Assert.Empty(store.Saved);
     }
@@ -161,13 +158,40 @@ public sealed class SettingsViewModelTests
     [Theory]
     [InlineData("win+F12")]
     [InlineData("Ctrl+Ctrl+A")]
-    [InlineData("A")]
+    [InlineData("Ctrl")]
     [InlineData("Alt+")]
     public void RejectsMalformedOrReservedChord(string chord) =>
         Assert.False(SettingsViewModel.TryNormalizeChord(chord, out _));
 
     private static SettingField Field(SettingsViewModel model, string key) =>
         model.Groups.Values.SelectMany(fields => fields).Single(field => field.Definition.Key == key);
+
+    private sealed class TestHotkeys
+    {
+        public HashSet<(uint Modifiers, uint Key)> Hotkeys { get; } = [];
+        public int Suspensions { get; private set; }
+        public int Releases { get; private set; }
+        public HostHotkeys Adapter => new(Register, Suspend);
+
+        private IDisposable Register(uint modifiers, uint key, Action invoke)
+        {
+            if ((modifiers, key) == (2u, (uint)'K') || !Hotkeys.Add((modifiers, key)))
+                throw new InvalidOperationException("The shortcut is already registered.");
+            return new Lease(() => { Hotkeys.Remove((modifiers, key)); Releases++; });
+        }
+
+        private IDisposable Suspend()
+        {
+            Suspensions++;
+            return new Lease(() => Suspensions--);
+        }
+
+        private sealed class Lease(Action release) : IDisposable
+        {
+            private Action? action = release;
+            public void Dispose() => Interlocked.Exchange(ref action, null)?.Invoke();
+        }
+    }
 
     private sealed class FakeStore : ISettingsStore
     {

@@ -1,11 +1,10 @@
 using System.Runtime.InteropServices;
-using System.Windows.Threading;
 using YequToolCollection.Features.Clipboard.Core;
 
 namespace YequToolCollection.Features.Clipboard.Infrastructure;
 
 /// <summary>Uses the popup's dispatcher to hand foreground permission back to the frozen target.</summary>
-internal sealed class Win32PasteDispatcher(Dispatcher dispatcher, HostPasteTargets targets) : IPasteDispatcher
+internal sealed class Win32PasteDispatcher(SynchronizationContext ui, HostPasteTargets targets) : IPasteDispatcher
 {
     private const uint KeyUp = 2;
     private const uint Unicode = 4;
@@ -19,9 +18,22 @@ internal sealed class Win32PasteDispatcher(Dispatcher dispatcher, HostPasteTarge
         CancellationToken cancellationToken = default) =>
         DispatchAsync(target, method, sequence, text, cancellationToken);
 
-    private Task<bool> DispatchAsync(PasteTarget target, PasteMethod method, uint? sequence, string? text, CancellationToken token) =>
-        dispatcher.InvokeAsync(() => PasteOnDispatcherAsync(target, method, sequence, text, token),
-            DispatcherPriority.Normal, token).Task.Unwrap();
+    private async Task<bool> DispatchAsync(PasteTarget target, PasteMethod method, uint? sequence, string? text, CancellationToken token)
+    {
+        token.ThrowIfCancellationRequested();
+        var completion = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+        ui.Post(async _ =>
+        {
+            try
+            {
+                token.ThrowIfCancellationRequested();
+                completion.TrySetResult(await PasteOnDispatcherAsync(target, method, sequence, text, token));
+            }
+            catch (OperationCanceledException canceled) { completion.TrySetCanceled(canceled.CancellationToken); }
+            catch (Exception error) { completion.TrySetException(error); }
+        }, null);
+        return await completion.Task.ConfigureAwait(false);
+    }
 
     private async Task<bool> PasteOnDispatcherAsync(PasteTarget target, PasteMethod method, uint? sequence,
         string? text, CancellationToken token)
@@ -42,7 +54,7 @@ internal sealed class Win32PasteDispatcher(Dispatcher dispatcher, HostPasteTarge
                 return false;
             if (Win32Windows.IsIconic(target.RootWindow))
                 Win32Windows.ShowWindowAsync(target.RootWindow, 9); // SW_RESTORE
-            Win32Windows.SetForegroundWindow(target.RootWindow);
+            Win32Windows.ActivateWindow(target.RootWindow);
             await Task.Delay(25, token);
         }
 
@@ -51,15 +63,13 @@ internal sealed class Win32PasteDispatcher(Dispatcher dispatcher, HostPasteTarge
             token.ThrowIfCancellationRequested();
             if (!OwnsClipboard() || !TargetIsCurrent() || !targets.IsValid(target))
                 return false;
-            if (Modifiers.All(key => GetAsyncKeyState(key) >= 0) &&
-                (target.FocusedWindow == 0 || Win32Windows.FocusedChild(target.RootWindow) != 0))
+            if (Modifiers.All(key => GetAsyncKeyState(key) >= 0) && Win32Windows.RestorePasteFocus(target))
             {
                 var resolved = PasteTargetPolicy.Resolve(method, Win32Windows.ClassName(target.RootWindow),
                     target.ExecutablePath ?? Win32Windows.ProcessIdentity(target.ProcessId).Name, clipboardOnly: text is null);
                 var inputs = BuildInputs(resolved, text);
-                // Windows restores focus within the root. Some apps recreate or switch their child HWND
-                // on activation, so the old child handle cannot be a requirement for native paste.
-                return inputs.Length != 0 && OwnsClipboard() && TargetIsCurrent() && targets.IsValid(target) &&
+                return inputs.Length != 0 && targets.IsValid(target) && OwnsClipboard() && TargetIsCurrent() &&
+                    (target.FocusedWindow == 0 || Win32Windows.FocusedChild(target.RootWindow) == target.FocusedWindow) &&
                     Modifiers.All(key => GetAsyncKeyState(key) >= 0) && Send(inputs);
             }
             await Task.Delay(20, token);

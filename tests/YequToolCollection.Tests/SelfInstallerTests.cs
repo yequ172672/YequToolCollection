@@ -1,7 +1,7 @@
 using System.IO;
 using Microsoft.Win32;
 using Xunit;
-using YequToolCollection.Host;
+using YequToolCollection.Maintenance;
 
 namespace YequToolCollection.Tests;
 
@@ -42,7 +42,7 @@ public sealed class SelfInstallerTests : IDisposable
     [Fact]
     public void UninstallExecutableSelectsUninstallWithoutArguments()
     {
-        Assert.Equal("YequToolCollection", typeof(SelfInstaller).Assembly.GetName().Name);
+        Assert.Equal("YequToolCollection.Maintenance", typeof(SelfInstaller).Assembly.GetName().Name);
         Assert.True(LaunchOptions.Parse([], Path.Combine(scratch, "YequToolCollection.exe")).ShouldInstall);
         var uninstall = LaunchOptions.Parse(["--quiet", "--purge-profile"], Path.Combine(scratch, "Uninstall.exe"));
         Assert.True(uninstall.Uninstall);
@@ -62,23 +62,31 @@ public sealed class SelfInstallerTests : IDisposable
         Directory.CreateDirectory(licenses);
         File.WriteAllText(Path.Combine(payload, SelfInstaller.Executable), "v1");
         File.WriteAllText(Path.Combine(payload, SelfInstaller.Uninstaller), "uninstaller v1");
-        File.WriteAllText(Path.Combine(native, "hook.dll"), "hook v1");
+        File.WriteAllText(Path.Combine(native, "TileStart.ShellHook.dll"), "hook v1");
+        File.WriteAllText(Path.Combine(native, "TileStart.Injector.exe"), "injector");
         File.WriteAllText(Path.Combine(licenses, "NOTICE"), "license");
+        foreach (string relative in new[] { "UI/YequToolCollection.UIHost.exe", "UI/YequToolCollection.UIHost.pri",
+            "UI/Screenshot/native/Screenshot.Native.dll", "Maintenance/YequToolCollection.Maintenance.exe" })
+        {
+            string file = Path.Combine(payload, relative);
+            Directory.CreateDirectory(Path.GetDirectoryName(file)!);
+            File.WriteAllText(file, relative);
+        }
         SelfInstaller.ValidatePayload(payload);
         await SelfInstaller.ReplacePayloadAsync(payload, install);
         Assert.Equal("v1", File.ReadAllText(Path.Combine(install, SelfInstaller.Executable)));
-        Assert.Equal("hook v1", File.ReadAllText(Path.Combine(install, "StartMenu", "native", "hook.dll")));
+        Assert.Equal("hook v1", File.ReadAllText(Path.Combine(install, "StartMenu", "native", "TileStart.ShellHook.dll")));
 
         File.WriteAllText(Path.Combine(payload, SelfInstaller.Executable), "v2");
         File.WriteAllText(Path.Combine(payload, SelfInstaller.Uninstaller), "uninstaller v2");
-        File.WriteAllText(Path.Combine(native, "hook.dll"), "hook v2");
+        File.WriteAllText(Path.Combine(native, "TileStart.ShellHook.dll"), "hook v2");
         File.WriteAllText(Path.Combine(install, "obsolete.dll"), "obsolete");
         File.WriteAllText(Path.Combine(install, "YequToolCollection.Host.exe"), "old launcher");
         File.WriteAllText(Path.Combine(install, ".yequ-install"), "old marker");
         await SelfInstaller.ReplacePayloadAsync(payload, install);
 
         Assert.Equal("v2", File.ReadAllText(Path.Combine(install, SelfInstaller.Executable)));
-        Assert.Equal("hook v2", File.ReadAllText(Path.Combine(install, "StartMenu", "native", "hook.dll")));
+        Assert.Equal("hook v2", File.ReadAllText(Path.Combine(install, "StartMenu", "native", "TileStart.ShellHook.dll")));
         Assert.Equal("license", File.ReadAllText(Path.Combine(install, "Licenses", "NOTICE")));
         Assert.Equal("uninstaller v2", File.ReadAllText(Path.Combine(install, SelfInstaller.Uninstaller)));
         Assert.Equal(new[] { "Uninstall.exe", "YequToolCollection.exe" },

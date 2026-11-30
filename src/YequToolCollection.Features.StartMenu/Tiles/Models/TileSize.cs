@@ -6,6 +6,7 @@ public enum TileSize
     Medium,
     Wide,
     Large,
+    CompactWide,
 }
 
 public static class TileSizeExtensions
@@ -13,6 +14,7 @@ public static class TileSizeExtensions
     public static int ColumnSpan(this TileSize size) => size switch
     {
         TileSize.Small => 1,
+        TileSize.CompactWide => 2,
         TileSize.Medium => 2,
         TileSize.Wide => 4,
         TileSize.Large => 4,
@@ -21,6 +23,7 @@ public static class TileSizeExtensions
 
     public static int RowSpan(this TileSize size) => size switch
     {
+        TileSize.CompactWide => 1,
         TileSize.Small => 1,
         TileSize.Medium => 2,
         TileSize.Wide => 2,

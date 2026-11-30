@@ -2,7 +2,6 @@ using System.Buffers.Binary;
 using System.ComponentModel;
 using System.Runtime.InteropServices;
 using System.Text;
-using System.Windows.Threading;
 using YequToolCollection.Features.Clipboard.Core;
 using static YequToolCollection.Features.Clipboard.Infrastructure.ClipboardOwnerWindow;
 
@@ -61,7 +60,7 @@ public sealed class Win32ClipboardPort : ITransientClipboardPort, IAsyncDisposab
             using (var window = new ClipboardOwnerWindow())
             {
                 ready.SetResult(window);
-                Dispatcher.Run();
+                window.Run();
             }
             stopped.SetResult();
         }
@@ -128,8 +127,7 @@ public sealed class Win32ClipboardPort : ITransientClipboardPort, IAsyncDisposab
     {
         ObjectDisposedException.ThrowIf(Volatile.Read(ref disposing) != 0, this);
         var window = await ready.Task.WaitAsync(token).ConfigureAwait(false);
-        return await window.Dispatcher.InvokeAsync(() => work(window, token), DispatcherPriority.Normal, token)
-            .Task.Unwrap().ConfigureAwait(false);
+        return await window.InvokeAsync(() => work(window, token), token).ConfigureAwait(false);
     }
 
     private async Task<ClipboardSnapshot?> ReadOnStaAsync(nint window, ClipboardChange change, CancellationToken token)
@@ -376,12 +374,15 @@ public sealed class Win32ClipboardPort : ITransientClipboardPort, IAsyncDisposab
                             error = 31;
                     }
                 }
-                // This operation still owns the lock, so a later third-party write cannot
-                // be accidentally labeled as our write or used as our restore guard.
                 sequence = GetClipboardSequenceNumber();
-                selfSequence = markSelf ? sequence : null;
             }
             finally { Native.CloseClipboard(); }
+            // CloseClipboard synthesizes companion formats (e.g. CF_TEXT for CF_UNICODETEXT)
+            // and advances the sequence. Only adopt that receipt while our HWND still owns it.
+            // Keep this on the owner STA with no await between closing and checking ownership.
+            uint committed = GetClipboardSequenceNumber();
+            if (GetClipboardOwner() == window) sequence = committed;
+            selfSequence = markSelf ? sequence : null;
             if (error != 0)
                 throw new Win32Exception(error, "Some clipboard formats could not be published.");
             return sequence;
@@ -529,7 +530,7 @@ public sealed class Win32ClipboardPort : ITransientClipboardPort, IAsyncDisposab
         if (Interlocked.Exchange(ref disposing, 1) == 0)
         {
             var window = await ready.Task.ConfigureAwait(false);
-            window.Dispatcher.BeginInvokeShutdown(DispatcherPriority.Send);
+            window.Stop();
         }
         await stopped.Task.ConfigureAwait(false);
     }

@@ -1,9 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0-windows</TargetFramework>
-    <UseWPF>true</UseWPF>
     <IsTestProject>true</IsTestProject>
     <IsPackable>false</IsPackable>
+    <StartMenuNativeRoot>$(MSBuildThisFileDirectory)..\..\native</StartMenuNativeRoot>
+    <StartMenuNativeConfiguration Condition="'$(Configuration)' == 'Debug'">Debug</StartMenuNativeConfiguration>
+    <StartMenuNativeConfiguration Condition="'$(StartMenuNativeConfiguration)' == ''">Release</StartMenuNativeConfiguration>
   </PropertyGroup>
   <ItemGroup>
     <Using Include="Xunit" />
@@ -13,9 +15,16 @@
     <Using Include="YequToolCollection.Features.StartMenu.Tiles.Layout" />
     <Using Include="YequToolCollection.Features.StartMenu.Persistence" />
     <ProjectReference Include="../../src/YequToolCollection.Features.StartMenu/YequToolCollection.Features.StartMenu.csproj" />
-    <ProjectReference Include="../../src/YequToolCollection.Windows/YequToolCollection.Windows.csproj" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
     <PackageReference Include="xunit" Version="2.9.3" />
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" PrivateAssets="all" />
   </ItemGroup>
+  <ItemGroup>
+    <Content Include="$(StartMenuNativeRoot)\out\$(StartMenuNativeConfiguration)\x64\TileStart.Injector.exe;$(StartMenuNativeRoot)\out\$(StartMenuNativeConfiguration)\x64\TileStart.ShellHook.dll"
+             Link="StartMenu/native/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="BuildStartMenuNativeRuntime" BeforeTargets="AssignTargetPaths"
+          Condition="'$(OS)' == 'Windows_NT' and '$(DesignTimeBuild)' != 'true'">
+    <Exec Command="powershell.exe -NoProfile -File &quot;$(StartMenuNativeRoot)\Build-StartMenuNative.ps1&quot; -Configuration $(StartMenuNativeConfiguration)" />
+  </Target>
 </Project>

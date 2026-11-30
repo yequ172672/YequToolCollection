@@ -1,6 +1,4 @@
-using System.Windows;
-
-namespace YequToolCollection.Contracts;
+namespace YequToolCollection.Contracts.Core;
 
 public interface IUtilityModule : IAsyncDisposable
 {
@@ -12,25 +10,5 @@ public interface IUtilityModule : IAsyncDisposable
     Task StopAsync(CancellationToken cancellationToken);
 }
 
-public sealed record ModuleContext(string ProfileDirectory, IThemeService Theme,
-    ILocalizationService Localization, IHotkeyService Hotkeys, IKeyboardArbitrator Keyboard,
-    IForegroundTargetService Foreground, IWindowManager Windows, ISettingsNavigator Settings,
-    IHostLifecycle Host, IClipboardNotifications ClipboardNotifications);
-
+public sealed record ModuleContext(string ProfileDirectory, IRunnerServices Runner);
 public sealed record ModuleCommand(string ModuleId, string Command);
-public sealed record SettingsSectionDescriptor(string Id, string Title, Func<FrameworkElement> CreateView,
-    Func<CancellationToken, Task>? ApplyAsync = null)
-{
-    public string? TitleResourceKey { get; init; }
-}
-
-public interface ISettingsPageProvider
-{
-    IEnumerable<SettingsSectionDescriptor> GetSettingsPages();
-}
-
-public sealed record TrayAction(string Label, ModuleCommand Command, bool Enabled = true, bool Checked = false);
-public interface ITrayMenuContribution
-{
-    IEnumerable<TrayAction> GetTrayActions();
-}

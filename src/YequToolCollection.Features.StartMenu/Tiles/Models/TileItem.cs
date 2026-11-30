@@ -3,9 +3,6 @@ using System.ComponentModel;
 using System.Collections.Specialized;
 using System.Runtime.CompilerServices;
 using System.Text.Json.Serialization;
-using System.Windows.Media;
-using MediaBrush = System.Windows.Media.Brush;
-using MediaBrushes = System.Windows.Media.Brushes;
 using YequToolCollection.Features.StartMenu.Icons;
 
 namespace YequToolCollection.Features.StartMenu.Tiles.Models;
@@ -18,51 +15,6 @@ public sealed class TileItem : INotifyPropertyChanged
     /// </summary>
     public static string ThemeDefaultBackgroundColor { get; private set; } = "#3A3A3A";
 
-    private static MediaBrush ThemeDefaultBackgroundBrush { get; set; } = CreateFrozenBrush("#3A3A3A");
-    private static MediaBrush ThemeDefaultForegroundBrush { get; set; } = MediaBrushes.White;
-    private static readonly object ThemeFollowersLock = new();
-    private static readonly List<WeakReference<TileItem>> ThemeFollowers = [];
-
-    /// <summary>
-    /// Applies the active theme's default tile colour. Tiles whose
-    /// <see cref="HasCustomBackgroundColor"/> is false follow it.
-    /// </summary>
-    public static void SetThemeDefaultBackgroundColor(string color, double opacity = 1, MediaBrush? foreground = null)
-    {
-        if (string.IsNullOrWhiteSpace(color))
-        {
-            return;
-        }
-
-        var normalizedColor = color.Trim();
-        var backgroundBrush = CreateFrozenBrush(normalizedColor, opacity);
-        TileItem[] followers;
-        lock (ThemeFollowersLock)
-        {
-            ThemeDefaultBackgroundColor = normalizedColor;
-            ThemeDefaultBackgroundBrush = backgroundBrush;
-            ThemeDefaultForegroundBrush = foreground ?? MediaBrushes.White;
-            var liveFollowers = new List<TileItem>(ThemeFollowers.Count);
-            for (var index = ThemeFollowers.Count - 1; index >= 0; index--)
-            {
-                if (!ThemeFollowers[index].TryGetTarget(out var tile))
-                {
-                    ThemeFollowers.RemoveAt(index);
-                    continue;
-                }
-
-                liveFollowers.Add(tile);
-            }
-
-            followers = liveFollowers.ToArray();
-        }
-
-        foreach (var tile in followers)
-        {
-            tile.ApplyThemeDefaultBackgroundBrush(backgroundBrush);
-        }
-    }
-
     private int _column;
     private int _row;
     private TileSize _size;
@@ -71,8 +23,6 @@ public sealed class TileItem : INotifyPropertyChanged
     private string _backgroundColor = string.Empty;
     private bool _hasCustomBackgroundColor;
     private string _foregroundColor = "#FFFFFF";
-    private MediaBrush _backgroundBrush = ThemeDefaultBackgroundBrush;
-    private MediaBrush _foregroundBrush = MediaBrushes.White;
     private string _iconPath = string.Empty;
     private string _backgroundImagePath = string.Empty;
     private double _backgroundImageScale = 1;
@@ -80,8 +30,6 @@ public sealed class TileItem : INotifyPropertyChanged
     private TileTitlePosition _titlePosition;
     private double _iconSize = 32;
     private TileIconPosition _iconPosition;
-    private ImageSource? _icon;
-    private ImageSource? _backgroundImage;
     private bool _usesFullTileLogo;
     private bool _isTileFolder;
     private ObservableCollection<TileItem> _folderTiles = [];
@@ -99,10 +47,6 @@ public sealed class TileItem : INotifyPropertyChanged
     {
         FolderPreviewTiles = new ReadOnlyObservableCollection<TileItem>(_folderPreviewTiles);
         AttachFolderTiles(_folderTiles);
-        lock (ThemeFollowersLock)
-        {
-            ThemeFollowers.Add(new WeakReference<TileItem>(this));
-        }
     }
 
     public string Id { get; set; } = Guid.NewGuid().ToString("N");
@@ -254,11 +198,10 @@ public sealed class TileItem : INotifyPropertyChanged
 
             _backgroundColor = value;
             _hasCustomBackgroundColor = true;
-            _backgroundBrush = ParseBrush(value, ThemeDefaultBackgroundBrush);
             OnPropertyChanged();
             OnPropertyChanged(nameof(HasCustomBackgroundColor));
-            OnPropertyChanged(nameof(BackgroundBrush));
-            OnPropertyChanged(nameof(ForegroundBrush));
+            OnPropertyChanged("BackgroundBrush");
+            OnPropertyChanged("ForegroundBrush");
         }
     }
 
@@ -278,44 +221,27 @@ public sealed class TileItem : INotifyPropertyChanged
             }
 
             _hasCustomBackgroundColor = value;
-            _backgroundBrush = value
-                ? ParseBrush(_backgroundColor, ThemeDefaultBackgroundBrush)
-                : ThemeDefaultBackgroundBrush;
             OnPropertyChanged();
             OnPropertyChanged(nameof(BackgroundColor));
-            OnPropertyChanged(nameof(BackgroundBrush));
-            OnPropertyChanged(nameof(ForegroundBrush));
+            OnPropertyChanged("BackgroundBrush");
+            OnPropertyChanged("ForegroundBrush");
         }
     }
 
     /// <summary>Drops the per-tile colour so the tile follows the active theme again.</summary>
     public void ClearCustomBackgroundColor()
     {
-        if (!_hasCustomBackgroundColor && _backgroundBrush == ThemeDefaultBackgroundBrush)
+        if (!_hasCustomBackgroundColor)
         {
             return;
         }
 
         _hasCustomBackgroundColor = false;
         _backgroundColor = string.Empty;
-        _backgroundBrush = ThemeDefaultBackgroundBrush;
         OnPropertyChanged(nameof(BackgroundColor));
         OnPropertyChanged(nameof(HasCustomBackgroundColor));
-        OnPropertyChanged(nameof(BackgroundBrush));
-        OnPropertyChanged(nameof(ForegroundBrush));
-    }
-
-    private void ApplyThemeDefaultBackgroundBrush(MediaBrush backgroundBrush)
-    {
-        if (_hasCustomBackgroundColor)
-        {
-            return;
-        }
-
-        _backgroundBrush = backgroundBrush;
-        OnPropertyChanged(nameof(BackgroundColor));
-        OnPropertyChanged(nameof(BackgroundBrush));
-        OnPropertyChanged(nameof(ForegroundBrush));
+        OnPropertyChanged("BackgroundBrush");
+        OnPropertyChanged("ForegroundBrush");
     }
 
     public string ForegroundColor
@@ -330,9 +256,8 @@ public sealed class TileItem : INotifyPropertyChanged
             }
 
             _foregroundColor = value;
-            _foregroundBrush = ParseBrush(value, MediaBrushes.White);
             OnPropertyChanged();
-            OnPropertyChanged(nameof(ForegroundBrush));
+            OnPropertyChanged("ForegroundBrush");
         }
     }
 
@@ -345,7 +270,7 @@ public sealed class TileItem : INotifyPropertyChanged
             SetText(ref _backgroundImagePath, value);
             if (previous != _backgroundImagePath)
             {
-                OnPropertyChanged(nameof(ForegroundBrush));
+                OnPropertyChanged("ForegroundBrush");
             }
         }
     }
@@ -495,32 +420,6 @@ public sealed class TileItem : INotifyPropertyChanged
     [JsonIgnore]
     public string Initial => string.IsNullOrWhiteSpace(Name) ? "?" : Name.Trim()[0].ToString().ToUpperInvariant();
 
-    [JsonIgnore] public MediaBrush BackgroundBrush => _backgroundBrush;
-
-    // Existing layouts use #FFFFFF for the default. On an undecorated tile,
-    // follow the theme so that default text stays legible on a light backdrop.
-    [JsonIgnore] public MediaBrush ForegroundBrush =>
-        !_hasCustomBackgroundColor && _backgroundImagePath.Length == 0
-            && _foregroundColor.Equals("#FFFFFF", StringComparison.OrdinalIgnoreCase)
-            ? ThemeDefaultForegroundBrush
-            : _foregroundBrush;
-
-    [JsonIgnore]
-    public ImageSource? Icon
-    {
-        get => _icon;
-        set
-        {
-            if (ReferenceEquals(_icon, value))
-            {
-                return;
-            }
-
-            _icon = value;
-            OnPropertyChanged();
-        }
-    }
-
     [JsonIgnore]
     public bool UsesFullTileLogo
     {
@@ -533,22 +432,6 @@ public sealed class TileItem : INotifyPropertyChanged
             }
 
             _usesFullTileLogo = value;
-            OnPropertyChanged();
-        }
-    }
-
-    [JsonIgnore]
-    public ImageSource? BackgroundImage
-    {
-        get => _backgroundImage;
-        set
-        {
-            if (ReferenceEquals(_backgroundImage, value))
-            {
-                return;
-            }
-
-            _backgroundImage = value;
             OnPropertyChanged();
         }
     }
@@ -651,32 +534,6 @@ public sealed class TileItem : INotifyPropertyChanged
         {
             _folderContentHeight = contentHeight;
             OnPropertyChanged(nameof(FolderContentHeight));
-        }
-    }
-
-    private static MediaBrush CreateFrozenBrush(string value, double opacity = 1)
-    {
-        var brush = (MediaBrush)new BrushConverter().ConvertFromString(value)!;
-        brush.Opacity = double.IsFinite(opacity) ? Math.Clamp(opacity, 0, 1) : 1;
-        brush.Freeze();
-        return brush;
-    }
-
-    private static MediaBrush ParseBrush(string value, MediaBrush fallback)
-    {
-        try
-        {
-            var brush = (MediaBrush?)new BrushConverter().ConvertFromString(value);
-            if (brush is not null && brush.CanFreeze)
-            {
-                brush.Freeze();
-            }
-
-            return brush ?? fallback;
-        }
-        catch (Exception exception) when (exception is FormatException or NotSupportedException)
-        {
-            return fallback;
         }
     }
 

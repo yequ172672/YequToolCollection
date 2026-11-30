@@ -1,30 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0-windows</TargetFramework>
-    <UseWPF>true</UseWPF>
-    <UseWindowsForms>true</UseWindowsForms>
-    <BuildStartMenuNative Condition="'$(BuildStartMenuNative)' == '' and '$(OS)' == 'Windows_NT'">true</BuildStartMenuNative>
-    <StartMenuNativeRoot>$(MSBuildThisFileDirectory)..\..\native</StartMenuNativeRoot>
-    <StartMenuNativeConfiguration Condition="'$(Configuration)' == 'Debug'">Debug</StartMenuNativeConfiguration>
-    <StartMenuNativeConfiguration Condition="'$(StartMenuNativeConfiguration)' == ''">Release</StartMenuNativeConfiguration>
   </PropertyGroup>
   <ItemGroup>
-    <Using Remove="System.Windows.Forms" />
-    <Using Remove="System.Drawing" />
-    <ProjectReference Include="../YequToolCollection.Contracts/YequToolCollection.Contracts.csproj" />
-    <ProjectReference Include="../YequToolCollection.UI/YequToolCollection.UI.csproj" />
-    <PackageReference Include="SharpVectors.Wpf" Version="1.8.5" />
-    <PackageReference Include="WpfAnimatedGif" Version="2.0.2" />
-    <Resource Include="Assets/TileStart-icon-master.png;Assets/AcrylicNoise.png;Assets/Win10NavigationDropShadow.png" />
-    <None Update="NOTICE;LICENSE.TileStart;LICENSE.AcrylicNoise" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" TargetPath="StartMenu/%(Filename)%(Extension)" ExcludeFromSingleFile="true" />
+    <Compile Remove="WinUI/**/*.cs" />
+    <InternalsVisibleTo Include="YequToolCollection.Features.StartMenu.WinUI" />
+    <InternalsVisibleTo Include="YequToolCollection.StartMenu.Tests" />
   </ItemGroup>
-  <ItemGroup Condition="'$(BuildStartMenuNative)' == 'true'">
-    <Content Include="$(StartMenuNativeRoot)\out\$(StartMenuNativeConfiguration)\x64\TileStart.Injector.exe;$(StartMenuNativeRoot)\out\$(StartMenuNativeConfiguration)\x64\TileStart.ShellHook.dll"
-             Link="StartMenu/native/%(Filename)%(Extension)"
-             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
-  </ItemGroup>
-  <Target Name="BuildStartMenuNativeRuntime" BeforeTargets="AssignTargetPaths"
-          Condition="'$(BuildStartMenuNative)' == 'true' and '$(DesignTimeBuild)' != 'true'">
-    <Exec Command="powershell.exe -NoProfile -File &quot;$(StartMenuNativeRoot)\Build-StartMenuNative.ps1&quot; -Configuration $(StartMenuNativeConfiguration)" />
-  </Target>
 </Project>

@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../Directory.WinUI.props" />
+  <ItemGroup>
+    <ProjectReference Include="../YequToolCollection.Features.Yanzi.csproj" />
+    <ProjectReference Include="../ScriptHost/YequToolCollection.Yanzi.ScriptHost.csproj" Condition="'$(PublishYanziWorkerSeparately)' != 'true'" />
+    <ProjectReference Include="../../YequToolCollection.Windows/YequToolCollection.Windows.Ipc.csproj" />
+    <ProjectReference Include="../../YequToolCollection.UI/YequToolCollection.UI.csproj" />
+  </ItemGroup>
+</Project>

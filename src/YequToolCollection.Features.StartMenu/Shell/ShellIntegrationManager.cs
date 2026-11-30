@@ -10,7 +10,7 @@ internal interface IShellIntegration : IAsyncDisposable
     bool Start();
 }
 
-internal sealed class ShellIntegrationManager : IShellIntegration
+internal sealed class ShellIntegrationManager(string? distribution = null) : IShellIntegration
 {
     private const string Injector = "TileStart.Injector.exe";
     private const string Hook = "TileStart.ShellHook.dll";
@@ -21,7 +21,7 @@ internal sealed class ShellIntegrationManager : IShellIntegration
 
     public bool Start()
     {
-        var native = Path.Combine(AppContext.BaseDirectory, "StartMenu", "native");
+        var native = Path.Combine(distribution ?? AppContext.BaseDirectory, "StartMenu", "native");
         var path = Path.Combine(native, Injector);
         if (!File.Exists(path) || !File.Exists(Path.Combine(native, Hook))) return false;
 
