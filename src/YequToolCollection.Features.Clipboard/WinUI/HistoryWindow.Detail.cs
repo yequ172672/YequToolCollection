@@ -2,6 +2,7 @@ using System.Text;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Data;
+using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using YequToolCollection.Features.Clipboard.App;
 using YequToolCollection.Features.Clipboard.Core;
@@ -57,6 +58,7 @@ public sealed partial class HistoryWindow
     private TextBox? activeNote, activeTags;
     private Action<bool>? toggleAnnotation;
     private ScrollViewer? imageZoomViewer;
+    private Action? cancelImagePan;
     private bool EditingAnnotation => activeNote?.FocusState is FocusState.Keyboard or FocusState.Pointer or FocusState.Programmatic ||
         activeTags?.FocusState is FocusState.Keyboard or FocusState.Pointer or FocusState.Programmatic;
 
@@ -73,8 +75,10 @@ public sealed partial class HistoryWindow
             await SaveFileAsync(full.Content, true);
     });
 
-    private void SetPreview(FrameworkElement? content, ScrollViewer? imageViewer = null)
+    private void SetPreview(FrameworkElement? content, ScrollViewer? imageViewer = null, Action? cancelPan = null)
     {
+        cancelImagePan?.Invoke();
+        cancelImagePan = cancelPan;
         imageZoomViewer = imageViewer;
         Preview.Content = content;
         UpdateActions();
@@ -83,11 +87,12 @@ public sealed partial class HistoryWindow
     private void ZoomClick(object sender, RoutedEventArgs args)
     {
         if (imageZoomViewer is not { } viewer) return;
-        var zoom = new Slider { Width = 160, Minimum = 0.25, Maximum = 4, StepFrequency = 0.05, Value = viewer.ZoomFactor };
+        var zoom = new Slider { Width = 160, Minimum = viewer.MinZoomFactor, Maximum = viewer.MaxZoomFactor, StepFrequency = 0.05, Value = viewer.ZoomFactor };
         var level = new TextBlock { Text = viewer.ZoomFactor.ToString("P0"), VerticalAlignment = VerticalAlignment.Center };
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(zoom, presentation.Text("ZoomIn"));
         zoom.ValueChanged += (_, args) =>
         {
+            if (imageZoomViewer != viewer) return;
             viewer.ChangeView(null, null, (float)args.NewValue, true);
             level.Text = args.NewValue.ToString("P0");
         };
@@ -183,7 +188,88 @@ public sealed partial class HistoryWindow
         }
     }
 
-    private async Task<(FrameworkElement Content, ScrollViewer? ImageViewer)> BuildDetailAsync(ClipboardEntry entry)
+    private static Action AttachImageNavigation(ScrollViewer viewer, Viewbox fit)
+    {
+        Pointer? captured = null;
+        global::Windows.Foundation.Point dragStart = default;
+        double startX = 0, startY = 0;
+
+        void CancelPan()
+        {
+            if (captured is not { } pointer) return;
+            captured = null;
+            viewer.ReleasePointerCapture(pointer);
+        }
+
+        void ZoomWithWheel(object sender, PointerRoutedEventArgs args)
+        {
+            var point = args.GetCurrentPoint(viewer);
+            var wheel = point.Properties;
+            if (wheel.IsHorizontalMouseWheel || wheel.MouseWheelDelta == 0) return;
+            args.Handled = true;
+            CancelPan();
+            float current = viewer.ZoomFactor;
+            float next = Math.Clamp(current * (float)Math.Pow(1.2, wheel.MouseWheelDelta / 120d),
+                viewer.MinZoomFactor, viewer.MaxZoomFactor);
+            if (next == current) return;
+            double x = ZoomOffset(point.Position.X, viewer.HorizontalOffset, fit.ActualWidth, viewer.ViewportWidth);
+            double y = ZoomOffset(point.Position.Y, viewer.VerticalOffset, fit.ActualHeight, viewer.ViewportHeight);
+            viewer.ChangeView(x, y, next, disableAnimation: true);
+
+            double ZoomOffset(double cursor, double offset, double size, double viewport)
+            {
+                double margin = Math.Max(0, (viewport - size * current) / 2);
+                double anchor = Math.Clamp((cursor + offset - margin) / current, 0, size);
+                return Math.Clamp(anchor * next - cursor, 0, Math.Max(0, size * next - viewport));
+            }
+        }
+
+        // The content sees the routed wheel event before the viewer's scroll handling.
+        fit.PointerWheelChanged += ZoomWithWheel;
+        viewer.PointerWheelChanged += ZoomWithWheel;
+        fit.PointerPressed += (_, args) =>
+        {
+            if (captured != null || (viewer.ScrollableWidth <= 0 && viewer.ScrollableHeight <= 0)) return;
+            var point = args.GetCurrentPoint(viewer);
+            if (!point.Properties.IsLeftButtonPressed || !viewer.CapturePointer(args.Pointer)) return;
+            captured = args.Pointer;
+            dragStart = point.Position;
+            startX = viewer.HorizontalOffset;
+            startY = viewer.VerticalOffset;
+        };
+        viewer.PointerMoved += (_, args) =>
+        {
+            if (captured?.PointerId != args.Pointer.PointerId) return;
+            var point = args.GetCurrentPoint(viewer);
+            if (!point.Properties.IsLeftButtonPressed)
+            {
+                CancelPan();
+                return;
+            }
+            double x = Math.Clamp(startX + dragStart.X - point.Position.X, 0, viewer.ScrollableWidth);
+            double y = Math.Clamp(startY + dragStart.Y - point.Position.Y, 0, viewer.ScrollableHeight);
+            viewer.ChangeView(x, y, null, disableAnimation: true);
+            args.Handled = true;
+        };
+        void FinishPan(object sender, PointerRoutedEventArgs args)
+        {
+            if (captured?.PointerId == args.Pointer.PointerId) CancelPan();
+        }
+        viewer.PointerReleased += FinishPan;
+        viewer.PointerCanceled += FinishPan;
+        viewer.PointerCaptureLost += FinishPan;
+        viewer.Unloaded += (_, _) => CancelPan();
+        viewer.DoubleTapped += (_, args) =>
+        {
+            if (args.PointerDeviceType != Microsoft.UI.Input.PointerDeviceType.Mouse) return;
+            CancelPan();
+            viewer.ChangeView(0, 0, 1, disableAnimation: true);
+            args.Handled = true;
+        };
+        return CancelPan;
+    }
+
+    private async Task<(FrameworkElement Content, ScrollViewer? ImageViewer, Action? CancelPan)> BuildDetailAsync(ClipboardEntry entry)
     {
         var preview = await ClipboardPreview.CreateAsync(entry, 1000, presentation);
         var panel = new StackPanel
@@ -192,6 +278,7 @@ public sealed partial class HistoryWindow
             Background = new SolidColorBrush(Microsoft.UI.Colors.Transparent)
         };
         ScrollViewer? imageViewer = null;
+        Action? cancelPan = null;
         if (preview is Image image)
         {
             image.Stretch = Stretch.Uniform;
@@ -206,6 +293,7 @@ public sealed partial class HistoryWindow
             fit.SetBinding(FrameworkElement.MaxWidthProperty, new Binding { Source = viewer, Path = new PropertyPath(nameof(viewer.ViewportWidth)) });
             fit.SetBinding(FrameworkElement.MaxHeightProperty, new Binding { Source = viewer, Path = new PropertyPath(nameof(viewer.ViewportHeight)) });
             imageViewer = viewer;
+            cancelPan = AttachImageNavigation(viewer, fit);
         }
         else
         {
@@ -253,7 +341,7 @@ public sealed partial class HistoryWindow
         }
         AddAnnotationEditor(panel, entry);
         var details = new ScrollViewer { Content = panel, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
-        if (imageViewer is null) return (details, null);
+        if (imageViewer is null) return (details, null, null);
 
         var layout = new Grid();
         layout.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
@@ -263,7 +351,7 @@ public sealed partial class HistoryWindow
         layout.Children.Add(details);
         // Keep long notes and the annotation editor from consuming the image viewport.
         layout.SizeChanged += (_, args) => details.MaxHeight = args.NewSize.Height / 2;
-        return (layout, imageViewer);
+        return (layout, imageViewer, cancelPan);
     }
 
     private async Task TranslateAsync(ClipboardEntry entry)

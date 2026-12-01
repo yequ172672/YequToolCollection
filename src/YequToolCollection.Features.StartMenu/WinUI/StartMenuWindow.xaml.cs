@@ -35,6 +35,7 @@ public sealed partial class StartMenuWindow : Window
     private AppThemeStyle menuStyle;
     private long lastScroll;
     private readonly HashSet<string> expandedAppFolders = new(StringComparer.OrdinalIgnoreCase);
+    private readonly HashSet<string> expandedRecentSections = [];
     private (TileGroup Group, TileItem Tile, TileItem? Folder)? draggedTile;
     private AppEntry? draggedApp;
     private TileGroup? draggedGroup;
@@ -186,19 +187,35 @@ public sealed partial class StartMenuWindow : Window
 
     internal void VerifyAppFolder(AppEntry fixture)
     {
-        if (Applications.Items.Count != 1 || Applications.Items[0] is not StartMenuAppRow { Entry.IsFolder: true } folder)
+        VerifyRecentGroups("RecentlyAdded");
+        if (Applications.Items.OfType<StartMenuAppRow>().SingleOrDefault(row => row.Entry.IsFolder) is not { } folder)
             throw new InvalidOperationException("The app catalog lost its folder.");
         ToggleAppFolder(folder);
         if (!Applications.Items.OfType<StartMenuAppRow>().Any(row => row.Entry == fixture && row.Depth == 1))
             throw new InvalidOperationException("The Start Menu did not expand the app folder.");
         RefreshCatalog(fixture.Name);
+        VerifyRecentGroups();
         if (Applications.Items.Count != 1 || Applications.Items[0] is not StartMenuAppRow { Depth: 0 } result || result.Entry != fixture)
             throw new InvalidOperationException("Start Menu search missed the nested app.");
         RefreshCatalog("");
-        var expanded = Applications.Items.OfType<StartMenuAppRow>().First();
+        VerifyRecentGroups("RecentlyAdded");
+        var expanded = Applications.Items.OfType<StartMenuAppRow>().Single(row => row.Entry.IsFolder);
         ToggleAppFolder(expanded);
-        if (Applications.Items.Count != 1)
+        if (Applications.Items.OfType<StartMenuAppRow>().Any(row => row.Depth > 0))
             throw new InvalidOperationException("The Start Menu did not collapse the app folder.");
+    }
+
+    internal void VerifyRecentGroups(params string[] expected)
+    {
+        var sections = apps.View?.CollectionGroups
+            .OfType<ICollectionViewGroup>()
+            .Select(group => group.Group)
+            .OfType<StartMenuAppGroup>()
+            .Select(group => group.Section)
+            .ToArray() ?? [];
+        if (!sections.Take(expected.Length).SequenceEqual(expected) ||
+            sections.Skip(expected.Length).Any(section => section != null))
+            throw new InvalidOperationException("The Start Menu did not display its recent groups in order.");
     }
 
     internal async Task VerifyTileVisualsAsync(TileItem tile)
@@ -233,19 +250,48 @@ public sealed partial class StartMenuWindow : Window
 
     private void RefreshCatalog(string text)
     {
+        RefreshAppList(text);
+        RenderTiles();
+    }
+
+    internal void RefreshAppList() => RefreshAppList(Search.Text.Trim());
+
+    private void RefreshAppList(string text)
+    {
+        var groups = new List<StartMenuAppGroup>();
+        if (text.Length == 0)
+        {
+            var appearance = session.Appearance;
+            if (appearance.ShowRecentlyAdded) AddRecentGroup("RecentlyAdded", RecentAppLists.Added(session.Apps));
+            if (appearance.ShowRecentlyUsed) AddRecentGroup("RecentlyUsed", session.RecentlyUsed());
+        }
+
         var entries = text.Length == 0 ? session.Catalog : session.Apps.Where(app => Matches(app.Name, text));
-        var items = entries
+        groups.AddRange(entries
             .OrderBy(app => app.SortName, StringComparer.CurrentCultureIgnoreCase)
             .GroupBy(app => app.SortLetter)
             .OrderBy(group => group.Key == "#" ? 1 : 0)
             .ThenBy(group => group.Key, StringComparer.CurrentCultureIgnoreCase)
-            .SelectMany(group => AppRows(group, "", 0).Select(row => (group.Key, Row: row)))
-            .GroupBy(item => item.Key, item => item.Row)
-            .ToArray();
-        apps.Source = items;
+            .Select(group => new StartMenuAppGroup(group.Key, AppRows(group, "", 0))));
+        apps.Source = groups;
         Applications.ItemsSource = apps.View;
         AppIndex.ItemsSource = apps.View?.CollectionGroups;
-        RenderTiles();
+
+        void AddRecentGroup(string section, AppEntry[] candidates)
+        {
+            if (candidates.Length == 0) return;
+            bool expanded = expandedRecentSections.Contains(section);
+            int count = expanded ? RecentAppLists.ExpandedCount : RecentAppLists.CollapsedCount;
+            string? label = candidates.Length > RecentAppLists.CollapsedCount ? Text(expanded ? "Collapse" : "Expand") : null;
+            groups.Add(new(Text(section), AppRows(candidates.Take(count), section, 0), section, label));
+        }
+    }
+
+    private void ToggleRecentSection(object sender, RoutedEventArgs args)
+    {
+        if (sender is not Button { DataContext: StartMenuAppGroup { Section: { } section } }) return;
+        if (!expandedRecentSections.Add(section)) expandedRecentSections.Remove(section);
+        RefreshAppList();
     }
 
     private IEnumerable<StartMenuAppRow> AppRows(IEnumerable<AppEntry> entries, string parent, int depth)
@@ -461,7 +507,7 @@ public sealed partial class StartMenuWindow : Window
                 openedFolder = openedFolder == tile.Id ? null : tile.Id;
                 RenderTiles();
             }
-            else Launch(() => AppLauncher.Launch(tile), tile.Name);
+            else LaunchTile(tile, () => AppLauncher.Launch(tile));
         };
         button.DragStarting += (_, args) =>
         {
@@ -529,7 +575,7 @@ public sealed partial class StartMenuWindow : Window
         if (!tile.IsTileFolder && tile.TargetType != TileTargetType.Folder)
         {
             var admin = new MenuFlyoutItem { Text = Text("RunAsAdministrator") };
-            admin.Click += (_, _) => Launch(() => AppLauncher.LaunchAsAdministrator(tile), tile.Name);
+            admin.Click += (_, _) => LaunchTile(tile, () => AppLauncher.LaunchAsAdministrator(tile));
             menu.Items.Add(admin);
         }
         if (AppLauncher.CanOpenFileLocation(tile, session.Apps))
@@ -949,12 +995,22 @@ public sealed partial class StartMenuWindow : Window
     {
         if (args.ClickedItem is not StartMenuAppRow row) return;
         if (row.Entry.IsFolder) ToggleAppFolder(row);
-        else Launch(() => AppLauncher.Launch(row.Entry), row.Entry.Name);
+        else Launch(() => AppLauncher.Launch(row.Entry), row.Entry.Name, () => session.RecordAppLaunch(row.Entry));
     }
 
-    private void Launch(Func<bool> start, string name) => Run(() =>
+    private void LaunchTile(TileItem tile, Func<bool> start) => Launch(start, tile.Name, () =>
     {
-        if (start()) HideMenu();
+        if (RecentAppLists.FindTarget(session.Apps, tile.LaunchTarget) is { } app)
+            session.RecordAppLaunch(app);
+    });
+
+    private void Launch(Func<bool> start, string name, Action? launched = null) => Run(() =>
+    {
+        if (start())
+        {
+            HideMenu();
+            launched?.Invoke();
+        }
         else Status.Text = Text("LaunchFailed") + " " + name;
     });
 
@@ -972,6 +1028,7 @@ public sealed partial class StartMenuWindow : Window
         AutomationProperties.SetName(ListDivider, Text("ResizeAppList"));
         RefreshRail();
         presentation.ApplyTo(Root);
+        RefreshAppList();
         RenderTiles();
     }
 

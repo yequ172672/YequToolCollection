@@ -164,6 +164,27 @@ public sealed partial class HistoryWindow
             MoreButton.TransformToVisual(Root).TransformPoint(default).X)
             throw new InvalidOperationException("Back to Top did not precede Load More in the history footer.");
 
+        viewer.ChangeView(null, null, 3, disableAnimation: true);
+        for (int i = 0; i < 100 && (viewer.ZoomFactor != 3 ||
+            Math.Max(viewer.ScrollableWidth, viewer.ScrollableHeight) <= 1); i++) await Task.Delay(25);
+        if (viewer.ZoomFactor != 3 || Math.Max(viewer.ScrollableWidth, viewer.ScrollableHeight) <= 1)
+            throw new InvalidOperationException("The Clipboard image could not be zoomed beyond the viewport.");
+        viewer.ChangeView(viewer.ScrollableWidth / 2, viewer.ScrollableHeight / 2, null, disableAnimation: true);
+        for (int i = 0; i < 100 && viewer.HorizontalOffset <= 0 && viewer.VerticalOffset <= 0; i++) await Task.Delay(25);
+        if (viewer.HorizontalOffset <= 0 && viewer.VerticalOffset <= 0)
+            throw new InvalidOperationException("The zoomed Clipboard image could not be panned.");
+
+        var imageEntry = model.Items.Single(entry => entry.Id == imageId);
+        await model.SelectAsync(model.Items.Single(entry => entry.Id == textId));
+        if (model.Detail?.Id != textId || imageZoomViewer != null)
+            throw new InvalidOperationException("Selecting text did not clear the image viewport.");
+        await model.SelectAsync(imageEntry);
+        for (int i = 0; i < 100 && imageZoomViewer is not { ViewportWidth: > 0, ViewportHeight: > 0 }; i++)
+            await Task.Delay(25);
+        if (model.Detail?.Id != imageId || ReferenceEquals(imageZoomViewer, viewer) ||
+            imageZoomViewer is not { ZoomFactor: 1, HorizontalOffset: 0, VerticalOffset: 0, ViewportWidth: > 0, ViewportHeight: > 0 })
+            throw new InvalidOperationException("Returning to the Clipboard image did not reset zoom and pan.");
+
         hoverCard = textCard;
         await PreviewHoverAsync();
         Root.UpdateLayout();

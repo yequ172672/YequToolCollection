@@ -23,7 +23,11 @@
                             <GroupStyle>
                                 <GroupStyle.HeaderTemplate>
                                     <DataTemplate>
-                                        <Button Content="{Binding Key}" FontSize="14" Style="{StaticResource SubtleButtonStyle}" Click="OpenIndex"/>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button Content="{Binding Key}" FontSize="14" Style="{StaticResource SubtleButtonStyle}" Click="OpenIndex"/>
+                                            <Button Content="{Binding ExpandLabel}" Visibility="{Binding ExpandVisibility}" FontSize="12"
+                                                    Style="{StaticResource SubtleButtonStyle}" Click="ToggleRecentSection"/>
+                                        </StackPanel>
                                     </DataTemplate>
                                 </GroupStyle.HeaderTemplate>
                             </GroupStyle>
@@ -43,7 +47,7 @@
                     <GridView x:Name="AppIndex" IsItemClickEnabled="True" SelectionMode="None">
                         <GridView.ItemTemplate>
                             <DataTemplate>
-                                <TextBlock Text="{Binding Group.Key}" Style="{StaticResource SubtitleTextBlockStyle}" />
+                                <TextBlock Text="{Binding Group.Key}" TextWrapping="Wrap" Style="{StaticResource SubtitleTextBlockStyle}" />
                             </DataTemplate>
                         </GridView.ItemTemplate>
                     </GridView>

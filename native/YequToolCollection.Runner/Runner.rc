@@ -1,10 +1,11 @@
 #include <windows.h>
+#include "RunnerVersion.h"
 
 101 ICON "../../src/YequToolCollection.UIHost/Assets/app.ico"
 
 VS_VERSION_INFO VERSIONINFO
- FILEVERSION 1,0,0,0
- PRODUCTVERSION 1,0,0,0
+ FILEVERSION YEQU_FILE_VERSION
+ PRODUCTVERSION YEQU_FILE_VERSION
  FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
 #ifdef _DEBUG
  FILEFLAGS VS_FF_DEBUG
@@ -19,11 +20,11 @@ BEGIN
         BLOCK "040904b0"
         BEGIN
             VALUE "FileDescription", "YequToolCollection\0"
-            VALUE "FileVersion", "1.0.0.0\0"
+            VALUE "FileVersion", YEQU_FILE_VERSION_TEXT
             VALUE "InternalName", "YequToolCollection.Runner\0"
             VALUE "OriginalFilename", "YequToolCollection.exe\0"
             VALUE "ProductName", "YequToolCollection\0"
-            VALUE "ProductVersion", "1.0.0\0"
+            VALUE "ProductVersion", YEQU_PRODUCT_VERSION_TEXT
         END
     END
     BLOCK "VarFileInfo"

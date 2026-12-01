@@ -155,6 +155,7 @@ public sealed partial class HistoryWindow : Window
         }
         RememberPlacement();
         StopHover();
+        cancelImagePan?.Invoke();
         composing = false;
         IsVisible = false;
         model.Hide();
@@ -326,10 +327,10 @@ public sealed partial class HistoryWindow : Window
         }
         try
         {
-            var (preview, imageViewer) = await BuildDetailAsync(entry);
+            var (preview, imageViewer, cancelPan) = await BuildDetailAsync(entry);
             if (!closed && IsVisible && SplitOption.IsOn && ReferenceEquals(model.Detail, entry) &&
                 (!PrivacyMaskingPolicy.ShouldMask(entry, currentSettings()) || model.RevealedId == entry.Id))
-                SetPreview(preview, imageViewer);
+                SetPreview(preview, imageViewer, cancelPan);
         }
         catch (OperationCanceledException) when (closed) { }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException or COMException or ArgumentException or NotSupportedException)

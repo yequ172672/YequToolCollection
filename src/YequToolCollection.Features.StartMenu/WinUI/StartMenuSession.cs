@@ -19,6 +19,7 @@ public sealed class StartMenuSession : IAsyncDisposable
     private readonly AppearancePreferencesStore preferences;
     private readonly CustomAppStore custom;
     private readonly AppVisibilityStore visibility;
+    private readonly RecentUsageStore usage;
     private readonly CancellationTokenSource lifetime = new();
     private NativeStartPinWatcher? watcher;
     private ShellIntegrationManager? shellIntegration;
@@ -38,6 +39,7 @@ public sealed class StartMenuSession : IAsyncDisposable
         preferences = new(DataRoot);
         custom = new(DataRoot);
         visibility = new(DataRoot);
+        usage = new(DataRoot);
         Layout = tiles.Load() ?? new();
         EnsureGroupCoordinates();
         QueuePreload();
@@ -49,6 +51,7 @@ public sealed class StartMenuSession : IAsyncDisposable
     internal IReadOnlyList<AppEntry> Apps { get; private set; } = [];
     internal IReadOnlyList<AppEntry> Catalog { get; private set; } = [];
     internal AppThemeStyle Style => preferences.Load().ThemeStyle;
+    internal AppearancePreferences Appearance => preferences.Load();
     private int WorkspaceColumns => Math.Max(TileWorkspaceMetrics.LegacyGroupWidthUnits,
         Layout.Groups.Select(group => group.GroupColumn + group.WidthUnits).DefaultIfEmpty().Max());
     public bool TakeoverEnabled => preferences.Load().TakeoverEnabled;
@@ -192,9 +195,17 @@ public sealed class StartMenuSession : IAsyncDisposable
     internal async Task<NativeStartImportResult> ImportPinsAsync(CancellationToken token)
     {
         using var request = CancellationTokenSource.CreateLinkedTokenSource(token, lifetime.Token);
-        string json = await NativeStartPins.ExportAsync(request.Token);
         var read = catalogRead is { IsCompleted: false } pending ? pending : StartAppScanner.ScanAsync();
+        catalogRead = read;
         var scanned = await read.WaitAsync(request.Token);
+        request.Token.ThrowIfCancellationRequested();
+        if (ReferenceEquals(catalogRead, read) && !ReferenceEquals(catalog, scanned))
+        {
+            catalog = scanned;
+            RefreshApps();
+        }
+
+        string json = await NativeStartPins.ExportAsync(request.Token);
         var resolved = NativeStartPins.Resolve(json, AppEntry.FlattenApplications(scanned).ToArray());
         await Operations.WaitAsync(request.Token);
         try
@@ -202,9 +213,7 @@ public sealed class StartMenuSession : IAsyncDisposable
             request.Token.ThrowIfCancellationRequested();
             var result = NativeStartPins.Merge(tiles, Layout, resolved.Tiles, resolved.Unavailable,
                 Text("Windows11Pins"), Text("CouldNotSaveTheTileLayout"));
-            catalogRead = read;
-            catalog = scanned;
-            RefreshApps();
+            window?.RefreshLayout();
             return result;
         }
         finally { Operations.Release(); }
@@ -219,6 +228,27 @@ public sealed class StartMenuSession : IAsyncDisposable
     }
 
     internal void RefreshStyle() => window?.RefreshPresentation();
+
+    internal AppEntry[] RecentlyUsed() => RecentAppLists.Used(Apps, usage.Load());
+
+    internal void RecordAppLaunch(AppEntry app)
+    {
+        try
+        {
+            usage.Record(RecentAppLists.Identity(app), DateTimeOffset.UtcNow);
+            window?.RefreshAppList();
+        }
+        catch (Exception error)
+        {
+            DiagnosticLog.Write($"Unable to record recent Start Menu usage: {error.Message}");
+        }
+    }
+
+    internal void ClearRecentlyUsed()
+    {
+        usage.Clear();
+        window?.RefreshAppList();
+    }
 
     internal void Pin(AppEntry app, TileGroup? group = null, int col = 0, int row = 0, TileItem? folder = null) =>
         ChangeLayout(() => PinCore(app, group, col, row, folder));
@@ -356,6 +386,10 @@ public sealed class StartMenuSession : IAsyncDisposable
         if (window is not { IsMenuVisible: true, DisplayedApplicationCount: > 0, RenderedTileGroupCount: > 0 })
             throw new InvalidOperationException("The WinUI Start Menu did not display its application list and tile group.");
         window.VerifyAppFolder(fixture);
+        RecordAppLaunch(fixture);
+        window.VerifyRecentGroups("RecentlyAdded", "RecentlyUsed");
+        ClearRecentlyUsed();
+        window.VerifyRecentGroups("RecentlyAdded");
         var group = Layout.Groups.Single();
         var tile = group.Tiles.Single();
         AddGroup("Second fixture");

@@ -13,6 +13,7 @@ using YequToolCollection.Features.Clipboard.Infrastructure;
 using YequToolCollection.Features.Screenshot;
 using YequToolCollection.Features.Screenshot.Models;
 using YequToolCollection.Features.Yanzi.WinUI;
+using YequToolCollection.Maintenance;
 using YequToolCollection.UI;
 using YequToolCollection.Windows;
 using YequToolCollection.Windows.Ipc;
@@ -45,6 +46,7 @@ public partial class App : Application
     private ContentControl? clipboardSettingsHost;
     private ClipboardSettingsPage? clipboardSettings;
     private HostPreferences preferences = new();
+    private HostUpdates updates = null!;
     private string profile = null!;
     private string distribution = null!;
     private bool closing;
@@ -70,6 +72,7 @@ public partial class App : Application
             distribution = Path.GetFileName(appDirectory).Equals("UI", StringComparison.OrdinalIgnoreCase)
                 ? Path.GetDirectoryName(appDirectory)! : appDirectory;
             preferences = HostPreferences.Load(profile);
+            updates = new(profile, distribution, installed: false, () => preferences, lifetime.Token);
             presentation = new(Path.Combine(appDirectory, "YequToolCollection.UIHost.pri"));
             presentation.Apply(preferences.Theme, preferences.Language);
             windows = new(presentation);
@@ -143,7 +146,16 @@ public partial class App : Application
         await InitializeYanziAsync();
         if (!screenshotPaused) await RestoreScreenshotPinsAsync();
         await PublishTrayAsync();
+        if (!runnerSmoke)
+        {
+            using var runnerProcess = Process.GetProcessById(checked((int)hello.ProcessId));
+            bool installed = PayloadLayout.IsInstalled(distribution) &&
+                string.Equals(runnerProcess.MainModule?.FileName, Path.Combine(distribution, PayloadLayout.Executable),
+                    StringComparison.OrdinalIgnoreCase);
+            updates = new(profile, distribution, installed, () => preferences, lifetime.Token);
+        }
         await RequestAsync("ready", new Wire.Ready(StartMenuAvailable: true));
+        _ = updates.RunAsync();
     }
 
     private async Task InitializeYanziAsync()
@@ -375,7 +387,7 @@ public partial class App : Application
         {
             StartMenuPages? startMenu = null;
             StartMenuPages StartMenu() => startMenu ??= new(settings!, presentation, this.startMenu!, RefreshStartMenuTakeoverAsync);
-            var window = new SettingsWindow(presentation, preferences, SaveAsync, SetModulePausedAsync, Path.Combine(distribution, "Licenses"),
+            var window = new SettingsWindow(presentation, preferences, SaveAsync, SetModulePausedAsync, updates, Path.Combine(distribution, "Licenses"),
                 [new("clipboard", "Clipboard", Symbol.Paste, CreateClipboardRoute, ApplyClipboardAsync),
                  new("startmenu", "StartMenu_Title", Symbol.AllApps, () => StartMenu().CreateSettings(), token => StartMenu().ApplySettingsAsync(token)),
                  new("startmenu.backup", "StartMenu_BackupTitle", Symbol.Save, () => StartMenu().CreateBackup()),
@@ -565,6 +577,7 @@ public partial class App : Application
         }
         catch { preferences.Save(profile); throw; }
         preferences = next;
+        updates.PreferencesChanged();
         presentation.Apply(next.Theme, next.Language);
         await PublishTrayAsync();
     }

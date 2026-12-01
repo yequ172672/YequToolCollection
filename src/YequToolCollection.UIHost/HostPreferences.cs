@@ -5,9 +5,15 @@ using YequToolCollection.UI;
 
 namespace YequToolCollection.UIHost;
 
-internal sealed record HostPreferences(ThemeMode Theme = ThemeMode.System, string? Language = null,
-    GitHubUpdateRepository? UpdateRepository = null)
+internal sealed record HostPreferences(ThemeMode Theme = ThemeMode.System, string? Language = null)
 {
+    internal const int DefaultUpdateIntervalHours = 4;
+    internal const int MaximumUpdateIntervalHours = 168;
+    public bool IncludePrereleases { get; init; }
+    public int UpdateIntervalHours { get; init; } = DefaultUpdateIntervalHours;
+    public bool IdleAutoUpdate { get; init; }
+    internal int EffectiveUpdateIntervalHours => UpdateIntervalHours is >= 1 and <= MaximumUpdateIntervalHours
+        ? UpdateIntervalHours : DefaultUpdateIntervalHours;
     public string[] PausedModules { get; init; } = [];
 
     public bool IsPaused(string id) => PausedModules.Contains(id, StringComparer.OrdinalIgnoreCase);
@@ -28,8 +34,15 @@ internal sealed record HostPreferences(ThemeMode Theme = ThemeMode.System, strin
     public static HostPreferences Load(string directory)
     {
         var path = Path.Combine(directory, "host.json");
-        return File.Exists(path) ? JsonSerializer.Deserialize<HostPreferences>(File.ReadAllText(path), Options)
-            ?? throw new InvalidDataException("Invalid host settings.") : new();
+        if (!File.Exists(path)) return new();
+        using var json = JsonDocument.Parse(File.ReadAllText(path));
+        var settings = json.RootElement.Deserialize<HostPreferences>(Options)
+            ?? throw new InvalidDataException("Invalid host settings.");
+        if (!json.RootElement.TryGetProperty(nameof(IncludePrereleases), out _) &&
+            json.RootElement.TryGetProperty("UpdateRepository", out var old) && old.ValueKind == JsonValueKind.Object &&
+            old.TryGetProperty(nameof(IncludePrereleases), out var preview) && preview.ValueKind == JsonValueKind.True)
+            settings = settings with { IncludePrereleases = true };
+        return settings;
     }
 
     public void Save(string directory)

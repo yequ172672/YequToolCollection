@@ -6,6 +6,9 @@ $output = Join-Path $publishRoot 'YequToolCollection'
 $suffix = [Guid]::NewGuid().ToString('N')
 $staging = Join-Path $publishRoot ".stage-$suffix"
 $backup = Join-Path $publishRoot ".old-$suffix"
+$zipName = 'YequToolCollection-win-x64.zip'
+$zip = Join-Path $publishRoot $zipName
+$zipStaging = Join-Path $publishRoot ".package-$suffix.zip"
 
 function Publish-Managed([string] $Name, [string] $Destination, [string[]] $Options = @(), [string] $ProjectDirectory = $Name) {
     $managedProject = Join-Path $PSScriptRoot "src/$ProjectDirectory/$Name.csproj"
@@ -63,6 +66,12 @@ try {
         Where-Object Name -NotIn 'YequToolCollection.exe', 'Uninstall.exe')
     if ($unexpectedFiles.Count) { throw "Unexpected files at the publish root: $($unexpectedFiles.Name -join ', ')" }
 
+    $runnerVersion = [Diagnostics.FileVersionInfo]::GetVersionInfo($launcher).ProductVersion
+    $hostVersion = [Diagnostics.FileVersionInfo]::GetVersionInfo((Join-Path $staging 'UI/YequToolCollection.UIHost.dll')).ProductVersion.Split('+')[0]
+    if ($runnerVersion -cne $hostVersion) { throw "Runner version $runnerVersion differs from UIHost version $hostVersion." }
+    [IO.Compression.ZipFile]::CreateFromDirectory($staging, $zipStaging)
+    $sha256 = (Get-FileHash -LiteralPath $zipStaging -Algorithm SHA256).Hash.ToLowerInvariant()
+
     if ([IO.Directory]::Exists($output)) { [IO.Directory]::Move($output, $backup) }
     try { [IO.Directory]::Move($staging, $output) }
     catch {
@@ -70,8 +79,11 @@ try {
         throw
     }
     if ([IO.Directory]::Exists($backup)) { [IO.Directory]::Delete($backup, $true) }
+    [IO.File]::Move($zipStaging, $zip, $true)
+    [IO.File]::WriteAllText("$zip.sha256", "$sha256  $zipName`n")
     Write-Output "Published framework-dependent win-x64 Release to $output"
 }
 finally {
+    if ([IO.File]::Exists($zipStaging)) { [IO.File]::Delete($zipStaging) }
     if ([IO.Directory]::Exists($staging)) { [IO.Directory]::Delete($staging, $true) }
 }

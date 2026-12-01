@@ -35,8 +35,21 @@ public sealed class SelfInstallerTests : IDisposable
         Assert.True(update.Update);
         Assert.True(update.ShouldInstall);
         Assert.False(LaunchOptions.Parse(["--update", "--profile", scratch]).ShouldInstall);
+        Assert.True(LaunchOptions.Parse(["--install", "--update", "--profile", scratch]).ShouldInstall);
         Assert.False(LaunchOptions.Parse(["--no-install"]).ShouldInstall);
         Assert.False(LaunchOptions.Parse(["--shutdown"]).ShouldInstall);
+    }
+
+    [Fact]
+    public void RegistrationFailureRestoresPreviousPayload()
+    {
+        var previous = Directory.CreateDirectory(Path.Combine(scratch, "previous")).FullName;
+        var candidate = Directory.CreateDirectory(Path.Combine(scratch, "candidate")).FullName;
+        File.WriteAllText(Path.Combine(previous, "version"), "old");
+        File.WriteAllText(Path.Combine(candidate, "version"), "new");
+        Assert.Throws<IOException>(() => SelfInstaller.CommitPayload(candidate, previous, () => throw new IOException("test failure")));
+        Assert.Equal("old", File.ReadAllText(Path.Combine(previous, "version")));
+        Assert.Equal("new", File.ReadAllText(Path.Combine(candidate, "version")));
     }
 
     [Fact]

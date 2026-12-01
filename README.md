@@ -107,6 +107,8 @@ dotnet test YequToolCollection.sln
 
 - **验证发布包布局**：运行 `.\tests\Test-WinUIPublish.ps1` 可校验目录结构、隔离配置启动、私有 `Control.v1` 管道握手及卸载交接流程。
 - **安装 / 覆盖更新**：直接双击运行 `publish\YequToolCollection\YequToolCollection.exe` 即可自动安装至 `%LOCALAPPDATA%\Programs\YequToolCollection`，并注册 Windows 已安装应用与开始菜单快捷方式；使用新版程序启动或传入 `--update` 可完成更新，传入 `--install-dir <path>` 可指定安装目录。
+- **应用内更新**：已安装版本默认每 4 小时检查一次 [GitHub Releases](https://github.com/yequ172672/YequToolCollection/releases)，也可在「常规」手动检查和安装。「闲置自动更新」默认关闭，开启后在至少 1 小时无输入且 Windows 未检测到全屏或演示活动时安装并重启。
+- **发布资产**：在 `Directory.Build.props` 设置 `YequProductVersion`，以匹配的 `v<版本>` 标签发布。把 `publish.ps1` 生成的 `publish/YequToolCollection-win-x64.zip` 和 `publish/YequToolCollection-win-x64.zip.sha256` 上传到同一个 Release。
 - **卸载**：可通过 Windows「已安装的应用」卸载，或运行安装目录下的 `Uninstall.exe` / `YequToolCollection.exe --uninstall`（附加 `--quiet` 可静默卸载，附加 `--purge-profile` 将一并清理用户配置数据）。
 
 ### 命令行激活参数

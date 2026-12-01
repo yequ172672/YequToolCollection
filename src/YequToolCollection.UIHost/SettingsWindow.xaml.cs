@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using YequToolCollection.UI;
@@ -11,7 +10,7 @@ internal sealed record SettingsSection(string Id, string TitleKey, Symbol Icon, 
 
 public sealed partial class SettingsWindow : Window
 {
-    private static readonly GitHubUpdateChecker Updates = new(new HttpClient());
+    private readonly HostUpdates updates;
     private readonly Presentation presentation;
     private readonly Dictionary<string, (SettingsSection Descriptor, NavigationViewItem Item, FrameworkElement? View)> sections = [];
     private readonly List<Action> translations = [];
@@ -24,18 +23,19 @@ public sealed partial class SettingsWindow : Window
     private SettingsSection? selected;
     private StartupMode? currentStartup;
     private ComboBox theme = null!, language = null!, startup = null!;
-    private TextBox repository = null!;
-    private CheckBox prereleases = null!;
+    private CheckBox prereleases = null!, idleUpdates = null!;
+    private NumberBox updateInterval = null!;
     private bool applying;
 
     internal SettingsWindow(Presentation presentation, HostPreferences preferences,
         Func<HostPreferences, StartupMode?, Task> save, Func<string, bool, Task> setModulePaused,
-        string licenses, IEnumerable<SettingsSection> featureSections)
+        HostUpdates updates, string licenses, IEnumerable<SettingsSection> featureSections)
     {
         this.presentation = presentation;
         this.preferences = preferences;
         this.save = save;
         this.setModulePaused = setModulePaused;
+        this.updates = updates;
         this.licenses = licenses;
         InitializeComponent();
         AppWindow.Resize(WindowChrome.ToPhysicalSize(this, 960, 680));
@@ -127,68 +127,71 @@ public sealed partial class SettingsWindow : Window
             panel.Children.Add(pause);
         }
         panel.Children.Add(Heading("HostUpdates"));
-        repository = new TextBox { MaxWidth = 440, HorizontalAlignment = HorizontalAlignment.Left, MinWidth = 280 };
-        Localize("HostUpdateRepository", text => repository.Header = text);
-        if (preferences.UpdateRepository is { } update) repository.Text = $"{update.Owner}/{update.Repository}";
-        prereleases = new CheckBox { IsChecked = preferences.UpdateRepository?.IncludePrereleases ?? false };
+        prereleases = new CheckBox { IsChecked = preferences.IncludePrereleases };
         Localize("HostUpdatePrereleases", text => prereleases.Content = text);
-        panel.Children.Add(repository);
         panel.Children.Add(prereleases);
+        updateInterval = new NumberBox
+        {
+            Minimum = 1, Maximum = HostPreferences.MaximumUpdateIntervalHours,
+            Value = preferences.EffectiveUpdateIntervalHours, SpinButtonPlacementMode = NumberBoxSpinButtonPlacementMode.Inline,
+            HorizontalAlignment = HorizontalAlignment.Left, MinWidth = 180
+        };
+        Localize("HostUpdateInterval", text => updateInterval.Header = text);
+        panel.Children.Add(updateInterval);
+        idleUpdates = new CheckBox { IsChecked = preferences.IdleAutoUpdate, IsEnabled = updates.IsInstalled };
+        Localize("IdleAutoUpdate", text => idleUpdates.Content = text);
+        panel.Children.Add(idleUpdates);
 
         var row = new StackPanel { Spacing = 8, Orientation = Orientation.Horizontal };
         var check = new Button();
         Localize("HostUpdateCheck", text => check.Content = text);
+        var install = new Button();
+        Localize("HostUpdateInstall", text => install.Content = text);
         var open = new HyperlinkButton { Visibility = Visibility.Collapsed };
         Localize("HostUpdateOpen", text => open.Content = text);
         var result = new TextBlock { TextWrapping = TextWrapping.Wrap };
-        string? resultKey = null;
-        string suffix = "";
-        translations.Add(() => result.Text = resultKey is null ? "" : presentation.Text(resultKey) + suffix);
-        check.Click += async (_, _) =>
+        var notes = new TextBlock { TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true };
+        void Refresh()
         {
-            CancellationToken token = lifetime.Token;
-            check.IsEnabled = repository.IsEnabled = prereleases.IsEnabled = false;
-            open.Visibility = Visibility.Collapsed;
-            SetResult("HostUpdateChecking");
-            try
-            {
-                var response = await Updates.CheckAsync(GitHubUpdateChecker.InstalledVersion, ReadRepository(), token);
-                if (response is { Status: UpdateCheckStatus.Available, Release: { } release })
-                {
-                    open.NavigateUri = release.Url;
-                    open.Visibility = Visibility.Visible;
-                    SetResult("HostUpdateAvailable", " " + release.Tag);
-                }
-                else SetResult("HostUpdate" + response.Status);
-            }
-            catch (OperationCanceledException) when (token.IsCancellationRequested) { }
-            catch (ArgumentException) { SetResult("HostUpdateRepositoryInvalid"); }
-            catch (Exception error) { Trace.TraceError(error.ToString()); SetResult("HostUpdateFailed"); }
-            finally { check.IsEnabled = repository.IsEnabled = prereleases.IsEnabled = true; }
-        };
-        repository.TextChanged += (_, _) => Reset();
-        prereleases.Checked += (_, _) => Reset();
-        prereleases.Unchecked += (_, _) => Reset();
+            var release = updates.Available;
+            check.IsEnabled = install.IsEnabled = !updates.Busy;
+            install.Visibility = updates.CanInstall ? Visibility.Visible : Visibility.Collapsed;
+            open.Visibility = release is not null ? Visibility.Visible : Visibility.Collapsed;
+            if (release is not null) open.NavigateUri = release.Url;
+            result.Text = updates.StatusKey is { } key ? presentation.Text(key) : "";
+            if (release is not null) result.Text = (result.Text + " " + release.Tag).Trim();
+            notes.Text = release?.Notes ?? "";
+            notes.Visibility = notes.Text.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
+        }
+        check.Click += async (_, _) => await updates.CheckAsync();
+        install.Click += async (_, _) => await updates.InstallAsync();
+        updates.Changed += Refresh;
+        Closed += (_, _) => updates.Changed -= Refresh;
+        translations.Add(Refresh);
+        Refresh();
         row.Children.Add(check);
+        row.Children.Add(install);
         row.Children.Add(open);
         panel.Children.Add(row);
         panel.Children.Add(result);
+        panel.Children.Add(notes);
         return panel;
-
-        void Reset() { open.Visibility = Visibility.Collapsed; SetResult(null); }
-        void SetResult(string? key, string detail = "")
-        {
-            resultKey = key;
-            suffix = detail;
-            result.Text = key is null ? "" : presentation.Text(key) + detail;
-        }
     }
 
     private async Task ApplyGeneralAsync(CancellationToken token)
     {
         token.ThrowIfCancellationRequested();
-        var next = new HostPreferences((ThemeMode)theme.SelectedIndex,
-            language.SelectedIndex switch { 1 => "en", 2 => "zh", 3 => "tw", _ => null }, ReadRepository());
+        double hours = updateInterval.Value;
+        if (double.IsNaN(hours) || hours < 1 || hours > HostPreferences.MaximumUpdateIntervalHours || hours != Math.Truncate(hours))
+            throw new ArgumentException(presentation.Text("HostUpdateIntervalInvalid"));
+        var next = preferences with
+        {
+            Theme = (ThemeMode)theme.SelectedIndex,
+            Language = language.SelectedIndex switch { 1 => "en", 2 => "zh", 3 => "tw", _ => null },
+            IncludePrereleases = prereleases.IsChecked == true,
+            UpdateIntervalHours = (int)hours,
+            IdleAutoUpdate = idleUpdates.IsChecked == true
+        };
         var nextStartup = startup.IsEnabled ? (StartupMode?)startup.SelectedIndex : null;
         await save(next, nextStartup != currentStartup ? nextStartup : null);
         currentStartup = nextStartup;
@@ -201,21 +204,18 @@ public sealed partial class SettingsWindow : Window
         if (pauseBoxes.TryGetValue(id, out var box)) box.IsChecked = paused;
     }
 
-    private GitHubUpdateRepository? ReadRepository()
-    {
-        string value = repository.Text.Trim();
-        if (value.Length == 0) return null;
-        var parts = value.Split('/', StringSplitOptions.TrimEntries);
-        if (parts.Length != 2 || parts.Any(string.IsNullOrWhiteSpace))
-            throw new ArgumentException(presentation.Text("HostUpdateRepositoryInvalid"));
-        return new(parts[0], parts[1], prereleases.IsChecked == true);
-    }
-
     private FrameworkElement CreateAbout()
     {
         var panel = new StackPanel { Spacing = 12 };
         panel.Children.Add(Heading("AboutLicenses"));
         panel.Children.Add(new TextBlock { Text = $"{GitHubUpdateChecker.ProductName} {GitHubUpdateChecker.InstalledVersion}" });
+        var project = new StackPanel { Spacing = 8 };
+        project.Children.Add(Heading("HostProjectInfo"));
+        project.Children.Add(LinkRow("HostProjectRepository", (GitHubUpdateChecker.Repository, GitHubUpdateChecker.RepositoryUrl)));
+        project.Children.Add(LinkRow("HostProjectAuthor", ("Yequ (@yequ172672)", "https://github.com/" + GitHubUpdateChecker.Owner),
+            ("夜曲_flac", "https://space.bilibili.com/93825767")));
+        panel.Children.Add(project);
+        panel.Children.Add(Heading("HostLicenses"));
         var files = Directory.Exists(licenses) ? Directory.EnumerateFiles(licenses).Select(Path.GetFileName).Order().ToArray() : [];
         var select = new ComboBox { ItemsSource = files };
         var contents = new TextBlock { TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true };
@@ -227,6 +227,17 @@ public sealed partial class SettingsWindow : Window
         panel.Children.Add(contents);
         select.SelectedItem = files.Contains("NOTICE") ? "NOTICE" : files.FirstOrDefault();
         return panel;
+
+        StackPanel LinkRow(string key, params (string Label, string Url)[] links)
+        {
+            var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
+            var title = new TextBlock { VerticalAlignment = VerticalAlignment.Center };
+            Localize(key, text => title.Text = text);
+            row.Children.Add(title);
+            foreach (var (label, url) in links)
+                row.Children.Add(new HyperlinkButton { Content = label, NavigateUri = new Uri(url) });
+            return row;
+        }
     }
 
     internal Func<IDisposable?>? BeginRecording { private get; set; }

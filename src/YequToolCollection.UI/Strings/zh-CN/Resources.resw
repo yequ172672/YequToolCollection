@@ -803,7 +803,7 @@
     <value>测试版</value>
   </data>
   <data name="IdleAutoUpdate" xml:space="preserve">
-    <value>闲置时自动检查更新</value>
+    <value>闲置自动更新</value>
   </data>
   <data name="UpdateRepoHint" xml:space="preserve">
     <value>填写 GitHub Releases 的所有者和仓库。发布仓库可用前请留空。</value>
@@ -1197,6 +1197,36 @@
   </data>
   <data name="StartupTask" xml:space="preserve">
     <value>计划任务</value>
+  </data>
+  <data name="HostUpdateInterval" xml:space="preserve">
+    <value>检查间隔（小时）</value>
+  </data>
+  <data name="HostUpdateIntervalInvalid" xml:space="preserve">
+    <value>请输入 1 到 168 之间的整数。</value>
+  </data>
+  <data name="HostUpdateInstall" xml:space="preserve">
+    <value>下载并重启安装</value>
+  </data>
+  <data name="HostUpdateDownloading" xml:space="preserve">
+    <value>正在下载并验证更新…</value>
+  </data>
+  <data name="HostUpdateInstalling" xml:space="preserve">
+    <value>正在安装更新…</value>
+  </data>
+  <data name="HostUpdateInstallFailed" xml:space="preserve">
+    <value>更新安装失败，请重试或打开发布页面。</value>
+  </data>
+  <data name="HostProjectInfo" xml:space="preserve">
+    <value>项目信息</value>
+  </data>
+  <data name="HostProjectRepository" xml:space="preserve">
+    <value>仓库</value>
+  </data>
+  <data name="HostProjectAuthor" xml:space="preserve">
+    <value>作者</value>
+  </data>
+  <data name="HostLicenses" xml:space="preserve">
+    <value>许可证</value>
   </data>
   <data name="HostUpdates" xml:space="preserve">
     <value>更新</value>
@@ -1674,6 +1704,21 @@
   </data>
   <data name="StartMenu_RecentlyAdded" xml:space="preserve">
     <value>最近添加</value>
+  </data>
+  <data name="StartMenu_RecentlyUsed" xml:space="preserve">
+    <value>最近使用</value>
+  </data>
+  <data name="StartMenu_ShowRecentlyAdded" xml:space="preserve">
+    <value>显示最近添加</value>
+  </data>
+  <data name="StartMenu_ShowRecentlyUsed" xml:space="preserve">
+    <value>显示最近使用</value>
+  </data>
+  <data name="StartMenu_ClearRecentlyUsed" xml:space="preserve">
+    <value>清除最近使用</value>
+  </data>
+  <data name="StartMenu_RecentlyUsedCleared" xml:space="preserve">
+    <value>已清除最近使用记录。</value>
   </data>
   <data name="StartMenu_RemoveFromCurrentContents" xml:space="preserve">
     <value>从当前内容移除</value>

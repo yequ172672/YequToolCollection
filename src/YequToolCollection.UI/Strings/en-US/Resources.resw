@@ -803,7 +803,7 @@
     <value>Beta</value>
   </data>
   <data name="IdleAutoUpdate" xml:space="preserve">
-    <value>Check for updates while idle</value>
+    <value>Install updates while idle</value>
   </data>
   <data name="UpdateRepoHint" xml:space="preserve">
     <value>Enter the owner and repository for GitHub Releases. Leave them blank until a release repository is available.</value>
@@ -1197,6 +1197,36 @@
   </data>
   <data name="StartupTask" xml:space="preserve">
     <value>Scheduled task</value>
+  </data>
+  <data name="HostUpdateInterval" xml:space="preserve">
+    <value>Check interval (hours)</value>
+  </data>
+  <data name="HostUpdateIntervalInvalid" xml:space="preserve">
+    <value>Enter a whole number from 1 to 168.</value>
+  </data>
+  <data name="HostUpdateInstall" xml:space="preserve">
+    <value>Download and restart to install</value>
+  </data>
+  <data name="HostUpdateDownloading" xml:space="preserve">
+    <value>Downloading and verifying the update…</value>
+  </data>
+  <data name="HostUpdateInstalling" xml:space="preserve">
+    <value>Installing the update…</value>
+  </data>
+  <data name="HostUpdateInstallFailed" xml:space="preserve">
+    <value>Could not install the update. Try again or open the release page.</value>
+  </data>
+  <data name="HostProjectInfo" xml:space="preserve">
+    <value>Project Info</value>
+  </data>
+  <data name="HostProjectRepository" xml:space="preserve">
+    <value>Repository</value>
+  </data>
+  <data name="HostProjectAuthor" xml:space="preserve">
+    <value>Author</value>
+  </data>
+  <data name="HostLicenses" xml:space="preserve">
+    <value>Licenses</value>
   </data>
   <data name="HostUpdates" xml:space="preserve">
     <value>Updates</value>
@@ -1674,6 +1704,21 @@
   </data>
   <data name="StartMenu_RecentlyAdded" xml:space="preserve">
     <value>Recently added</value>
+  </data>
+  <data name="StartMenu_RecentlyUsed" xml:space="preserve">
+    <value>Recently used</value>
+  </data>
+  <data name="StartMenu_ShowRecentlyAdded" xml:space="preserve">
+    <value>Show recently added</value>
+  </data>
+  <data name="StartMenu_ShowRecentlyUsed" xml:space="preserve">
+    <value>Show recently used</value>
+  </data>
+  <data name="StartMenu_ClearRecentlyUsed" xml:space="preserve">
+    <value>Clear recently used</value>
+  </data>
+  <data name="StartMenu_RecentlyUsedCleared" xml:space="preserve">
+    <value>Recently used history cleared.</value>
   </data>
   <data name="StartMenu_RemoveFromCurrentContents" xml:space="preserve">
     <value>Remove from current contents</value>

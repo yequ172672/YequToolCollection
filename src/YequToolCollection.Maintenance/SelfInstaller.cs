@@ -10,13 +10,13 @@ namespace YequToolCollection.Maintenance;
 
 internal sealed class SelfInstaller(LaunchOptions options)
 {
-    internal const string Product = "YequToolCollection";
-    internal const string Executable = Product + ".exe";
-    internal const string Uninstaller = "Uninstall.exe";
+    internal const string Product = PayloadLayout.Product;
+    internal const string Executable = PayloadLayout.Executable;
+    internal const string Uninstaller = PayloadLayout.Uninstaller;
     private const string InstallMetadata = ".install";
-    private const string Marker = InstallMetadata + @"\owner";
+    private const string Marker = PayloadLayout.OwnerMarker;
     private const string PendingRemoval = InstallMetadata + @"\pending-removal";
-    private const string LegacyMarker = ".yequ-install";
+    private const string LegacyMarker = PayloadLayout.LegacyMarker;
     private const string LegacyPendingRemoval = ".yequ-uninstall";
     private const string RegistrationRoot = @"Software\Microsoft\Windows\CurrentVersion";
     private readonly string source = GetPayloadRoot();
@@ -104,12 +104,35 @@ internal sealed class SelfInstaller(LaunchOptions options)
         if (Overlaps(source, install))
             throw new InvalidOperationException("The application payload and install directory must be separate.");
         ValidatePayload(source);
-        using (StopPrimary())
+        string staging = StagePayload(source, install);
+        bool stopped = false;
+        try
         {
-            ReplacePayloadAsync(source, install).GetAwaiter().GetResult();
-            Register(registry, shortcut, install);
-            Autostart.Repair(Path.Combine(install, Executable));
+            using (StopPrimary())
+            {
+                stopped = true;
+                CommitPayload(staging, install, () =>
+                {
+                    Register(registry, shortcut, install);
+                    Autostart.Repair(Path.Combine(install, Executable));
+                });
+            }
         }
+        catch
+        {
+            if (stopped && HasInstallMarker(install))
+            {
+                try
+                {
+                    Register(registry, shortcut, install);
+                    Autostart.Repair(Path.Combine(install, Executable));
+                    LaunchInstalled(install);
+                }
+                catch (Exception recovery) { Trace.TraceError(recovery.ToString()); }
+            }
+            throw;
+        }
+        finally { CleanDirectory(staging); }
         LaunchInstalled(install);
         return true;
     }
@@ -130,8 +153,7 @@ internal sealed class SelfInstaller(LaunchOptions options)
             throw new IOException($"The directory is not a YequToolCollection installation: {install}");
     }
 
-    private static bool HasInstallMarker(string path) =>
-        File.Exists(Path.Combine(path, Marker)) || File.Exists(Path.Combine(path, LegacyMarker));
+    private static bool HasInstallMarker(string path) => PayloadLayout.IsInstalled(path);
 
     private static void WriteInstallMarker(string path)
     {
@@ -180,40 +202,59 @@ internal sealed class SelfInstaller(LaunchOptions options)
         }
     }
 
-    internal static void ValidatePayload(string payload)
+    internal static void ValidatePayload(string payload) => PayloadLayout.Validate(payload);
+
+    internal static Task ReplacePayloadAsync(string payload, string install)
     {
-        var rootFiles = Directory.EnumerateFiles(payload).Select(Path.GetFileName);
-        if (!new HashSet<string?>(rootFiles, StringComparer.OrdinalIgnoreCase).SetEquals([Executable, Uninstaller]))
-            throw new IOException("Install from the distribution directory produced by publish.ps1.");
-        foreach (var relativePath in new[] { "UI/YequToolCollection.UIHost.exe", "UI/YequToolCollection.UIHost.pri",
-            "UI/Screenshot/native/Screenshot.Native.dll", "Maintenance/YequToolCollection.Maintenance.exe",
-            "StartMenu/native/TileStart.ShellHook.dll", "StartMenu/native/TileStart.Injector.exe", "Licenses/NOTICE" })
-        {
-            if (!File.Exists(Path.Combine(payload, relativePath)))
-                throw new IOException($"The distribution is missing {relativePath}.");
-        }
+        var staging = StagePayload(payload, install);
+        try { CommitPayload(staging, install); }
+        finally { CleanDirectory(staging); }
+        return Task.CompletedTask;
     }
 
-    internal static async Task ReplacePayloadAsync(string payload, string install)
+    private static string StagePayload(string payload, string install)
     {
         var staging = install + ".stage-" + Guid.NewGuid().ToString("N");
-        var backup = install + ".old-" + Guid.NewGuid().ToString("N");
         try
         {
             CopyDirectory(payload, staging);
             WriteInstallMarker(staging);
-            if (Directory.Exists(install)) await RetryAsync(() => Directory.Move(install, backup));
-            try { Directory.Move(staging, install); }
-            catch
-            {
-                if (Directory.Exists(backup)) Directory.Move(backup, install);
-                throw;
-            }
-            if (Directory.Exists(backup)) await RetryAsync(() => Directory.Delete(backup, true));
+            return staging;
         }
-        finally
+        catch
         {
-            if (Directory.Exists(staging)) Directory.Delete(staging, true);
+            CleanDirectory(staging);
+            throw;
+        }
+    }
+
+    internal static void CommitPayload(string staging, string install, Action? register = null)
+    {
+        var backup = install + ".old-" + Guid.NewGuid().ToString("N");
+        if (Directory.Exists(install)) RetryAsync(() => Directory.Move(install, backup)).GetAwaiter().GetResult();
+        bool moved = false;
+        try
+        {
+            Directory.Move(staging, install);
+            moved = true;
+            register?.Invoke();
+        }
+        catch
+        {
+            if (moved) Directory.Move(install, staging);
+            if (Directory.Exists(backup)) Directory.Move(backup, install);
+            throw;
+        }
+        try { if (Directory.Exists(backup)) RetryAsync(() => Directory.Delete(backup, true)).GetAwaiter().GetResult(); }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException) { Trace.TraceWarning(error.ToString()); }
+    }
+
+    private static void CleanDirectory(string directory)
+    {
+        try { if (Directory.Exists(directory)) Directory.Delete(directory, true); }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException)
+        {
+            Trace.TraceWarning(error.ToString());
         }
     }
 

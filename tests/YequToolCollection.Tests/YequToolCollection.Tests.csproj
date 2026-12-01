@@ -6,7 +6,8 @@
     <IsPackable>false</IsPackable>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="../../src/YequToolCollection.UIHost/GitHubUpdateChecker.cs" Link="GitHubUpdateChecker.cs" />
+    <Compile Include="../../src/YequToolCollection.UIHost/GitHubUpdateChecker.cs;../../src/YequToolCollection.UIHost/HostPreferences.cs;../../src/YequToolCollection.UIHost/UpdateIdleDetector.cs;../../src/YequToolCollection.UIHost/UpdatePackage.cs" Link="%(Filename)%(Extension)" />
+    <Compile Include="../../src/YequToolCollection.UI/ThemeMode.cs" Link="ThemeMode.cs" />
     <ProjectReference Include="../../src/YequToolCollection.Maintenance/YequToolCollection.Maintenance.csproj" />
     <ProjectReference Include="../../src/Compatibility.Wpf/YequToolCollection.Contracts/YequToolCollection.Contracts.csproj" />
     <ProjectReference Include="../../src/Compatibility.Wpf/YequToolCollection.UI/YequToolCollection.UI.csproj" />

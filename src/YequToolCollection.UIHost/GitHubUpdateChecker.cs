@@ -6,34 +6,30 @@ using System.Reflection;
 
 namespace YequToolCollection.UIHost;
 
-public enum UpdateCheckStatus { Unconfigured, NoRelease, UpToDate, Available }
-public sealed record GitHubRelease(string Tag, Uri Url, string? Notes, DateTimeOffset? PublishedAt, bool Prerelease);
+public enum UpdateCheckStatus { NoRelease, UpToDate, Available }
+public sealed record GitHubRelease(string Tag, Uri Url, string? Notes, DateTimeOffset? PublishedAt, bool Prerelease,
+    GitHubReleaseAsset? Package, GitHubReleaseAsset? Checksum);
+public sealed record GitHubReleaseAsset(Uri Url, long Size, string? Digest);
 public sealed record UpdateCheckResult(UpdateCheckStatus Status, GitHubRelease? Release = null);
-public sealed record GitHubUpdateRepository(string Owner = "", string Repository = "", bool IncludePrereleases = false);
 
 internal sealed class GitHubUpdateChecker(HttpClient client)
 {
     private static readonly Assembly ProductAssembly = typeof(GitHubUpdateChecker).Assembly;
+    internal const string Owner = "yequ172672";
+    internal const string Repository = Owner + "/YequToolCollection";
+    internal const string RepositoryUrl = "https://github.com/" + Repository;
+    internal const string PackageName = "YequToolCollection-win-x64.zip";
     internal static string ProductName => "YequToolCollection";
     internal static string InstalledVersion =>
         ProductAssembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion.Split('+')[0] ??
         ProductAssembly.GetName().Version!.ToString(3);
 
-    public async Task<UpdateCheckResult> CheckAsync(string installedVersion, GitHubUpdateRepository? repository = null,
+    public async Task<UpdateCheckResult> CheckAsync(string installedVersion, bool includePrereleases = false,
         CancellationToken cancellationToken = default)
     {
-        string owner = repository?.Owner.Trim() ?? "";
-        string repo = repository?.Repository.Trim() ?? "";
-        if (owner.Length == 0 || repo.Length == 0)
-            return new(UpdateCheckStatus.Unconfigured);
-        if (owner.Length > 39 || repo.Length > 100 || repo is "." or ".." ||
-            owner.Any(ch => !char.IsAsciiLetterOrDigit(ch) && ch != '-') ||
-            repo.Any(ch => !char.IsAsciiLetterOrDigit(ch) && ch is not ('-' or '_' or '.')))
-            throw new ArgumentException("Invalid GitHub repository coordinates.", nameof(repository));
         var installed = ReleaseVersion.Parse(installedVersion) ??
             throw new ArgumentException("Invalid installed version.", nameof(installedVersion));
-        bool includePrereleases = repository!.IncludePrereleases;
-        string releases = $"https://api.github.com/repos/{owner}/{repo}/releases";
+        const string releases = "https://api.github.com/repos/" + Repository + "/releases";
         using var request = new HttpRequestMessage(HttpMethod.Get, releases + (includePrereleases ? "?per_page=100" : "/latest"));
         request.Headers.UserAgent.Add(new ProductInfoHeaderValue(ProductName, InstalledVersion));
         request.Headers.Accept.ParseAdd("application/vnd.github+json");
@@ -60,14 +56,37 @@ internal sealed class GitHubUpdateChecker(HttpClient client)
                 continue;
             DateTimeOffset? date = entry.TryGetProperty("published_at", out var published) &&
                 published.ValueKind == JsonValueKind.String && published.TryGetDateTimeOffset(out var time) ? time : null;
-            best = new(tag, new($"https://github.com/{owner}/{repo}/releases/tag/{Uri.EscapeDataString(tag)}"),
-                Text(entry, "body"), date, isPrerelease);
+            best = new(tag, new($"{RepositoryUrl}/releases/tag/{Uri.EscapeDataString(tag)}"),
+                Text(entry, "body"), date, isPrerelease, Asset(entry, tag, PackageName),
+                Asset(entry, tag, PackageName + ".sha256"));
             bestVersion = version;
         }
         if (bestVersion is null)
             return new(UpdateCheckStatus.NoRelease);
         return new(bestVersion.CompareTo(installed) > 0 ? UpdateCheckStatus.Available : UpdateCheckStatus.UpToDate, best);
     }
+
+    internal static Uri DownloadUrl(string tag, string filename) =>
+        new($"{RepositoryUrl}/releases/download/{Uri.EscapeDataString(tag)}/{filename}");
+
+    private static GitHubReleaseAsset? Asset(JsonElement entry, string tag, string filename)
+    {
+        if (!entry.TryGetProperty("assets", out var assets) || assets.ValueKind != JsonValueKind.Array) return null;
+        var expectedUrl = DownloadUrl(tag, filename);
+        foreach (var asset in assets.EnumerateArray())
+        {
+            if (Text(asset, "name") != filename || Text(asset, "state") != "uploaded" ||
+                !Uri.TryCreate(Text(asset, "browser_download_url"), UriKind.Absolute, out var url) || url != expectedUrl ||
+                !asset.TryGetProperty("size", out var size) || !size.TryGetInt64(out var bytes) || bytes <= 0)
+                continue;
+            return new(expectedUrl, bytes, Text(asset, "digest"));
+        }
+        return null;
+    }
+
+    internal static bool SameVersion(string first, string second) =>
+        ReleaseVersion.Parse(first) is { } version && ReleaseVersion.Parse(second) is { } other &&
+        version.CompareTo(other) == 0;
 
     private static string? Text(JsonElement json, string name) =>
         json.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.String ? value.GetString() : null;

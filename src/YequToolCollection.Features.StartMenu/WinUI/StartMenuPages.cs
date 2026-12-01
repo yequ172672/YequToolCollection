@@ -20,6 +20,8 @@ public sealed class StartMenuPages
     private readonly Func<Task> settingsChanged;
     private readonly List<Action> labels = [];
     private readonly ToggleSwitch takeover = new();
+    private readonly ToggleSwitch showRecentlyAdded = new();
+    private readonly ToggleSwitch showRecentlyUsed = new();
     private readonly ComboBox corners = new() { MinWidth = 220 };
     private readonly Dictionary<string, CheckBox> railChoices = [];
     private TextBlock? backupStatus;
@@ -53,6 +55,27 @@ public sealed class StartMenuPages
         var description = new TextBlock { TextWrapping = TextWrapping.Wrap };
         Translate("TakeoverDescription", text => description.Text = text);
         panel.Children.Add(description);
+        Translate("ShowRecentlyAdded", text => showRecentlyAdded.Header = text);
+        Translate("ShowRecentlyUsed", text => showRecentlyUsed.Header = text);
+        panel.Children.Add(showRecentlyAdded);
+        panel.Children.Add(showRecentlyUsed);
+        var clearUsage = new Button();
+        Translate("ClearRecentlyUsed", text => clearUsage.Content = text);
+        panel.Children.Add(clearUsage);
+        var usageStatus = new TextBlock { TextWrapping = TextWrapping.Wrap };
+        panel.Children.Add(usageStatus);
+        clearUsage.Click += (_, _) =>
+        {
+            try
+            {
+                session.ClearRecentlyUsed();
+                usageStatus.Text = Text("RecentlyUsedCleared");
+            }
+            catch (Exception error)
+            {
+                usageStatus.Text = StartMenuErrors.Describe(error, Text);
+            }
+        };
         Translate("TileCorners", text => corners.Header = text);
         foreach (string key in new[] { "SquareCorners", "RoundedCorners" })
         {
@@ -109,6 +132,8 @@ public sealed class StartMenuPages
             preferences.Save(new AppearancePreferences
             {
                 TakeoverEnabled = takeover.IsOn,
+                ShowRecentlyAdded = showRecentlyAdded.IsOn,
+                ShowRecentlyUsed = showRecentlyUsed.IsOn,
                 ThemeStyle = corners.SelectedIndex == 0 ? AppThemeStyle.Windows10 : AppThemeStyle.Windows11
             });
             await settingsChanged();
@@ -205,6 +230,8 @@ public sealed class StartMenuPages
         var navigation = new Navigation.NavigationPreferencesStore(session.DataRoot).Load();
         foreach (var (key, choice) in railChoices) choice.IsChecked = navigation.IsVisible(key);
         takeover.IsOn = saved.TakeoverEnabled;
+        showRecentlyAdded.IsOn = saved.ShowRecentlyAdded;
+        showRecentlyUsed.IsOn = saved.ShowRecentlyUsed;
         corners.SelectedIndex = saved.ThemeStyle == AppThemeStyle.Windows10 ? 0 : 1;
     }
 

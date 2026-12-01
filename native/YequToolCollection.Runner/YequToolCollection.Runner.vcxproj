@@ -20,6 +20,7 @@
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props"/>
+  <Import Project="../../Directory.Build.props" Condition="'$(YequProductVersion)' == ''"/>
   <PropertyGroup>
     <OutDir>$(MSBuildThisFileDirectory)..\out\$(Configuration)\$(Platform)\</OutDir>
     <IntDir>$(MSBuildThisFileDirectory)..\out\obj\$(ProjectName)\$(Configuration)\$(Platform)\</IntDir>
@@ -42,6 +43,9 @@
     <Manifest>
       <AdditionalManifestFiles>..\..\src\YequToolCollection.UIHost\app.manifest</AdditionalManifestFiles>
     </Manifest>
+    <ResourceCompile>
+      <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp;Instance.cpp;MessageWindows.cpp;Tray.cpp;Hotkeys.cpp;KeyboardGestureState.cpp;MouseGestureState.cpp;MouseGestureHook.cpp;Foreground.cpp;ClipboardListener.cpp;FrameCodec.cpp;ControlServer.cpp;LegacyActivation.cpp;StartMenuBridge.cpp;ChildSupervisor.cpp"/>
@@ -49,4 +53,17 @@
     <ResourceCompile Include="Runner.rc"/>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets"/>
+  <Target Name="WriteRunnerVersion" BeforeTargets="ResourceCompile">
+    <PropertyGroup>
+      <RunnerNumericVersion>$([System.Text.RegularExpressions.Regex]::Match('$(YequProductVersion)', '^\d+\.\d+\.\d+').Value)</RunnerNumericVersion>
+    </PropertyGroup>
+    <Error Condition="'$(RunnerNumericVersion)' == ''" Text="YequProductVersion must begin with major.minor.patch." />
+    <MakeDir Directories="$(IntDir)" />
+    <ItemGroup>
+      <RunnerVersionLine Include="#define YEQU_FILE_VERSION $(RunnerNumericVersion.Replace('.', ',')),0" />
+      <RunnerVersionLine Include="#define YEQU_FILE_VERSION_TEXT &quot;$(RunnerNumericVersion).0&quot;" />
+      <RunnerVersionLine Include="#define YEQU_PRODUCT_VERSION_TEXT &quot;$(YequProductVersion)&quot;" />
+    </ItemGroup>
+    <WriteLinesToFile File="$(IntDir)RunnerVersion.h" Lines="@(RunnerVersionLine)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+  </Target>
 </Project>

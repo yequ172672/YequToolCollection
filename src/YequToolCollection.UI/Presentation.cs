@@ -4,8 +4,6 @@ using Microsoft.Windows.ApplicationModel.Resources;
 
 namespace YequToolCollection.UI;
 
-public enum ThemeMode { System, Light, Dark }
-
 public sealed class Presentation
 {
     private readonly ResourceManager resources;

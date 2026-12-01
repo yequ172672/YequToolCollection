@@ -7,14 +7,12 @@ namespace YequToolCollection.Tests;
 
 public sealed class GitHubUpdateCheckerTests
 {
-    [Theory]
-    [InlineData("", "")]
-    [InlineData("owner", " ")]
-    public async Task Placeholder_update_repository_makes_no_request(string owner, string repository)
+    [Fact]
+    public async Task Missing_public_release_is_reported()
     {
-        using var http = new HttpClient(new FixtureHttp((_, _) => throw new InvalidOperationException("Unexpected network request.")));
+        using var http = new HttpClient(new FixtureHttp((_, _) => Task.FromResult(new HttpResponseMessage(HttpStatusCode.NotFound))));
         var checker = new GitHubUpdateChecker(http);
-        Assert.Equal(UpdateCheckStatus.Unconfigured, (await checker.CheckAsync("1.0", new(owner, repository))).Status);
+        Assert.Equal(UpdateCheckStatus.NoRelease, (await checker.CheckAsync("1.0")).Status);
     }
 
     [Fact]
@@ -26,14 +24,15 @@ public sealed class GitHubUpdateCheckerTests
             Assert.Equal("YequToolCollection", request.Headers.UserAgent.Single().Product!.Name);
             switch (request.RequestUri.AbsolutePath)
             {
-                case "/repos/example/empty/releases/latest":
-                    return Task.FromResult(new HttpResponseMessage(HttpStatusCode.NotFound));
-                case "/repos/example/app/releases/latest":
+                case "/repos/yequ172672/YequToolCollection/releases/latest":
                     return Task.FromResult(Json("""
-                        {"tag_name":"v2.0.0","draft":false,"prerelease":false,"body":"Release notes","published_at":"2026-01-01T00:00:00Z"}
+                        {"tag_name":"v2.0.0","draft":false,"prerelease":false,"body":"Release notes","published_at":"2026-01-01T00:00:00Z",
+                         "assets":[{"name":"YequToolCollection-win-x64.zip","state":"uploaded","size":100,"browser_download_url":"https://example.org/package.zip"},
+                                   {"name":"YequToolCollection-win-x64.zip","state":"uploaded","size":500,"digest":"sha256:sample","browser_download_url":"https://github.com/yequ172672/YequToolCollection/releases/download/v2.0.0/YequToolCollection-win-x64.zip"},
+                                   {"name":"YequToolCollection-win-x64.zip.sha256","state":"uploaded","size":64,"browser_download_url":"https://github.com/yequ172672/YequToolCollection/releases/download/v2.0.0/YequToolCollection-win-x64.zip.sha256"}]}
                         """));
                 default:
-                    Assert.Equal("/repos/example/app/releases?per_page=100", request.RequestUri.PathAndQuery);
+                    Assert.Equal("/repos/yequ172672/YequToolCollection/releases?per_page=100", request.RequestUri.PathAndQuery);
                     return Task.FromResult(Json("""
                         [{"tag_name":"v9.0.0","draft":true},{"tag_name":"v2.1.0-beta.2","prerelease":true},
                          {"tag_name":"v2.1.0-beta.10","prerelease":true},{"tag_name":"not-a-version"}]
@@ -41,16 +40,18 @@ public sealed class GitHubUpdateCheckerTests
             }
         }));
         var checker = new GitHubUpdateChecker(http);
-        Assert.Equal(UpdateCheckStatus.NoRelease, (await checker.CheckAsync("1.0", new("example", "empty"))).Status);
-        var stable = await checker.CheckAsync("2.0.0-rc.1", new("example", "app"));
+        var stable = await checker.CheckAsync("2.0.0-rc.1");
         Assert.Equal(UpdateCheckStatus.Available, stable.Status);
         Assert.Equal("Release notes", stable.Release!.Notes);
-        Assert.Equal("https://github.com/example/app/releases/tag/v2.0.0", stable.Release.Url.AbsoluteUri);
-        Assert.Equal(UpdateCheckStatus.UpToDate, (await checker.CheckAsync("2.0.0+local", new("example", "app"))).Status);
-        var beta = await checker.CheckAsync("2.1.0-beta.9", new("example", "app", true));
+        Assert.Equal(GitHubUpdateChecker.RepositoryUrl + "/releases/tag/v2.0.0", stable.Release.Url.AbsoluteUri);
+        Assert.Equal(500, stable.Release.Package!.Size);
+        Assert.Equal("sha256:sample", stable.Release.Package.Digest);
+        Assert.Equal(64, stable.Release.Checksum!.Size);
+        Assert.Equal(UpdateCheckStatus.UpToDate, (await checker.CheckAsync("2.0.0+local")).Status);
+        var beta = await checker.CheckAsync("2.1.0-beta.9", includePrereleases: true);
         Assert.Equal(UpdateCheckStatus.Available, beta.Status);
         Assert.Equal("v2.1.0-beta.10", beta.Release!.Tag);
-        await Assert.ThrowsAsync<ArgumentException>(() => checker.CheckAsync("1.0", new("example", "../another")));
+        Assert.Null(beta.Release.Package);
     }
 
     private static HttpResponseMessage Json(string body) => new(HttpStatusCode.OK) { Content = new StringContent(body) };
