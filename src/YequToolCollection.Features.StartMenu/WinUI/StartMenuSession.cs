@@ -370,7 +370,7 @@ public sealed class StartMenuSession : IAsyncDisposable
 
     private void EnsureGroupCoordinates() => Win10GroupGridLayout.EnsureCoordinates(Layout, WorkspaceColumns);
 
-    public async Task VerifyWindowAsync(AppEntry fixture)
+    public async Task VerifyWindowAsync(AppEntry fixture, Action activateOutside)
     {
         catalogRead = Task.FromResult<IReadOnlyList<AppEntry>>([AppEntry.Folder("Fixture folder", [fixture])]);
         await PreloadAsync();
@@ -385,7 +385,9 @@ public sealed class StartMenuSession : IAsyncDisposable
             throw new InvalidOperationException("Opening replaced the preloaded window or catalog.");
         if (window is not { IsMenuVisible: true, DisplayedApplicationCount: > 0, RenderedTileGroupCount: > 0 })
             throw new InvalidOperationException("The WinUI Start Menu did not display its application list and tile group.");
-        window.VerifyAppFolder(fixture);
+        await window.VerifyAppFolderAsync(fixture);
+        await window.VerifySearchResetAsync(fixture);
+        await window.VerifyRailExpansionAsync();
         RecordAppLaunch(fixture);
         window.VerifyRecentGroups("RecentlyAdded", "RecentlyUsed");
         ClearRecentlyUsed();
@@ -424,8 +426,10 @@ public sealed class StartMenuSession : IAsyncDisposable
             throw new InvalidOperationException("The Start Menu did not persist moving the children out and removing their empty folder.");
         await ShowAsync(toggle: true);
         await ShowAsync();
+        await warmed.VerifyActivationAsync(activateOutside);
+        await ShowAsync();
         await Task.Delay(350);
-        if (!warmed.IsMenuVisible) throw new InvalidOperationException("An interrupted close hid the reopened Start Menu.");
+        if (!warmed.IsMenuVisible) throw new InvalidOperationException("The reopened Start Menu did not stay visible.");
         await ShowAsync(toggle: true);
         for (int retry = 0; warmed.AppWindow.IsVisible && retry < 100; retry++)
             await Task.Delay(20);

@@ -6,7 +6,7 @@ namespace YequToolCollection.UIHost;
 
 internal sealed partial class ScreenshotEditorWindow
 {
-    private void RestoreWindowSize(OverlappedPresenter presenter, ScreenshotEditorPreferences preferences,
+    private Action RestoreWindowSize(OverlappedPresenter presenter, ScreenshotEditorPreferences preferences,
         Action<Func<ScreenshotEditorPreferences, ScreenshotEditorPreferences>> updatePreferences)
     {
         var bounds = capture.DesktopBounds;
@@ -19,11 +19,19 @@ internal sealed partial class ScreenshotEditorWindow
             AppWindow.MoveAndResize(ScreenshotEditorPlacement.CenterInWorkArea(work, preferences, displayScale), display);
 
         var lastRestoredSize = AppWindow.Size;
-        AppWindow.Changed += (window, change) =>
+        var appWindow = AppWindow;
+        global::Windows.Foundation.TypedEventHandler<AppWindow, AppWindowChangedEventArgs> onChanged = (window, change) =>
         {
             if (change.DidSizeChange) RememberSize(window);
         };
-        AppWindow.Closing += (window, _) => RememberSize(window);
+        global::Windows.Foundation.TypedEventHandler<AppWindow, AppWindowClosingEventArgs> onClosing = (window, _) => RememberSize(window);
+        appWindow.Changed += onChanged;
+        appWindow.Closing += onClosing;
+        return () =>
+        {
+            appWindow.Changed -= onChanged;
+            appWindow.Closing -= onClosing;
+        };
 
         void RememberSize(AppWindow window)
         {

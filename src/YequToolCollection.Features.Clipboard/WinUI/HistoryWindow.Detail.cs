@@ -271,7 +271,16 @@ public sealed partial class HistoryWindow
 
     private async Task<(FrameworkElement Content, ScrollViewer? ImageViewer, Action? CancelPan)> BuildDetailAsync(ClipboardEntry entry)
     {
-        var preview = await ClipboardPreview.CreateAsync(entry, 1000, presentation);
+        string linkHint = presentation.Text("DetailLinkHint");
+        var links = new LinkPreviewCallbacks(
+            span => _ = RunAsync(() => pasteLink(entry, span.RawText)),
+            span => _ = RunAsync(async () =>
+            {
+                OpenWith(span.Url, currentSettings().OpenWith(ClipboardContentType.Url));
+                await RecordOpenedAsync(entry, openedFileLifetime.Token);
+            }),
+            linkHint);
+        var preview = await ClipboardPreview.CreateAsync(entry, 1000, presentation, links);
         var panel = new StackPanel
         {
             Spacing = 6,
@@ -298,12 +307,24 @@ public sealed partial class HistoryWindow
         else
         {
             panel.Children.Add(preview);
+            bool hasLinks = (entry.ContentType.IsText() && WebLinkParser.FindLinks(entry.Content).Count > 0) ||
+                (entry.ContentType == ClipboardContentType.RichText && entry.HtmlContent is { Length: > 0 } html &&
+                 WebLinkParser.FindLinks(ContentPolicy.HtmlText(html)).Count > 0) ||
+                TryGetWebAddress(entry.Content) is not null;
+            if (hasLinks)
+            {
+                var hint = new TextBlock { Text = linkHint, TextWrapping = TextWrapping.Wrap, Opacity = 0.72 };
+                if (Application.Current?.Resources.TryGetValue("CaptionTextBlockStyle", out var styleObj) == true &&
+                    styleObj is Style captionStyle)
+                    hint.Style = captionStyle;
+                panel.Children.Add(hint);
+            }
         }
         if (TryGetWebAddress(entry.Content) is { } webAddress)
         {
             panel.AddHandler(UIElement.PointerPressedEvent, new Microsoft.UI.Xaml.Input.PointerEventHandler(async (_, args) =>
             {
-                if (!args.GetCurrentPoint(panel).Properties.IsMiddleButtonPressed) return;
+                if (args.Handled || !args.GetCurrentPoint(panel).Properties.IsMiddleButtonPressed) return;
                 args.Handled = true;
                 await RunAsync(async () =>
                 {

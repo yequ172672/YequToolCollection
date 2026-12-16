@@ -28,6 +28,33 @@ typedef struct {
     uint32_t isUiElement;
 } ScreenshotSnap;
 
+typedef enum { RecordCodecH264 = 0, RecordCodecHevc = 1 } ScreenshotRecordCodec;
+
+typedef struct {
+    ScreenshotRect region;
+    uint32_t fps;
+    uint32_t captureCursor;
+    uint32_t captureSystemAudio;
+    uint32_t captureMicrophone;
+    uint32_t codec;
+    uint32_t bitrateBps;
+    uint32_t maxBitrateBps;
+    uint32_t quality;
+} ScreenshotRecordConfig;
+
+typedef struct {
+    int64_t elapsed100ns;
+    uint64_t videoFrames;
+    uint32_t isPaused;
+    uint32_t hasSystemAudio;
+    uint32_t hasMicrophone;
+    int32_t lastError;
+} ScreenshotRecordStats;
+
+typedef HRESULT (__cdecl *ScreenshotVideoFrameCallback)(
+    const uint8_t* bgraPixels, int32_t width, int32_t height, int32_t stride,
+    int32_t delayCentiseconds, void* context);
+
 // Synchronous v1 calls borrow all buffers and handles until return. Only S_OK
 // publishes output. cancelEvent is a caller-owned manual-reset event. Escape
 // or a signaled event returns HRESULT_FROM_WIN32(ERROR_CANCELLED).
@@ -60,6 +87,18 @@ SCREENSHOT_API HRESULT __cdecl ScreenshotHitTestV1(
 SCREENSHOT_API HRESULT __cdecl ScreenshotSelectFrameV1(
     uint32_t flags, ScreenshotRect desktop, const uint8_t* pixels, int32_t stride,
     uint32_t capacity, ScreenshotSelection* selection, HANDLE cancelEvent);
+
+// Screen recording lifecycle (WGC/DXGI + Media Foundation H.264/AAC + WASAPI).
+SCREENSHOT_API HRESULT __cdecl ScreenshotRecordStartV1(
+    const ScreenshotRecordConfig* config, const wchar_t* outputPath, void** sessionHandle);
+SCREENSHOT_API HRESULT __cdecl ScreenshotRecordSetPausedV1(void* sessionHandle, uint32_t paused);
+SCREENSHOT_API HRESULT __cdecl ScreenshotRecordGetStatsV1(void* sessionHandle, ScreenshotRecordStats* stats);
+SCREENSHOT_API HRESULT __cdecl ScreenshotRecordStopV1(void* sessionHandle, uint32_t discardOutput);
+
+// Decode an MP4/video file into top-down BGRA32 frames for GIF export.
+SCREENSHOT_API HRESULT __cdecl ScreenshotExtractVideoFramesV1(
+    const wchar_t* mp4Path, uint32_t targetFps, uint32_t maxWidth,
+    ScreenshotVideoFrameCallback callback, void* context, HANDLE cancelEvent);
 
 #ifdef __cplusplus
 }

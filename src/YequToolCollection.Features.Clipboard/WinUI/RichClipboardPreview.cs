@@ -10,10 +10,11 @@ namespace YequToolCollection.Features.Clipboard.WinUI;
 
 internal static partial class RichClipboardPreview
 {
-    internal static RichTextBlock Create(ClipboardEntry item)
+    internal static RichTextBlock Create(ClipboardEntry item, LinkPreviewCallbacks? links = null)
     {
         var document = new RichTextBlock { IsTextSelectionEnabled = true, TextWrapping = TextWrapping.Wrap };
         var paragraph = new Paragraph();
+        var linkMap = new Dictionary<DependencyObject, WebLinkSpan>();
         document.Blocks.Add(paragraph);
         if (item.HtmlContent is { Length: > 0 and <= 500_000 } html)
         {
@@ -43,15 +44,43 @@ internal static partial class RichClipboardPreview
                     }
                 }
             }
-            catch (RegexMatchTimeoutException) { paragraph.Inlines.Clear(); }
+            catch (RegexMatchTimeoutException)
+            {
+                paragraph.Inlines.Clear();
+                linkMap.Clear();
+            }
 
             void AddText(string text)
             {
-                var run = new Run { Text = text };
+                if (links is not null && WebLinkParser.FindLinks(text) is { Count: > 0 } spans)
+                {
+                    int offset = 0;
+                    foreach (var span in spans)
+                    {
+                        if (span.Start > offset)
+                            paragraph.Inlines.Add(CreateRun(text[offset..span.Start]));
+                        var link = new Hyperlink { UnderlineStyle = UnderlineStyle.Single };
+                        var linkRun = CreateRun(span.RawText);
+                        link.Inlines.Add(linkRun);
+                        linkMap[link] = span;
+                        linkMap[linkRun] = span;
+                        paragraph.Inlines.Add(link);
+                        offset = span.Start + span.Length;
+                    }
+                    if (offset < text.Length)
+                        paragraph.Inlines.Add(CreateRun(text[offset..]));
+                    return;
+                }
+                paragraph.Inlines.Add(CreateRun(text));
+            }
+
+            Run CreateRun(string value)
+            {
+                var run = new Run { Text = value };
                 if (bold > 0) run.FontWeight = Microsoft.UI.Text.FontWeights.Bold;
                 if (italic > 0) run.FontStyle = FontStyle.Italic;
                 if (underline > 0) run.TextDecorations = TextDecorations.Underline;
-                paragraph.Inlines.Add(run);
+                return run;
             }
 
             void NewLine()
@@ -59,10 +88,36 @@ internal static partial class RichClipboardPreview
                 if (paragraph.Inlines.Count != 0) paragraph.Inlines.Add(new LineBreak());
             }
         }
-        if (!paragraph.Inlines.OfType<Run>().Any(run => !string.IsNullOrWhiteSpace(run.Text)))
+        if (!paragraph.Inlines.OfType<Run>().Any(run => !string.IsNullOrWhiteSpace(run.Text)) && linkMap.Count == 0)
         {
             paragraph.Inlines.Clear();
-            paragraph.Inlines.Add(new Run { Text = item.Content });
+            if (links is not null && WebLinkParser.FindLinks(item.Content) is { Count: > 0 } fallbackSpans)
+            {
+                int offset = 0;
+                foreach (var span in fallbackSpans)
+                {
+                    if (span.Start > offset)
+                        paragraph.Inlines.Add(new Run { Text = item.Content[offset..span.Start] });
+                    var link = new Hyperlink { UnderlineStyle = UnderlineStyle.Single };
+                    var linkRun = new Run { Text = span.RawText };
+                    link.Inlines.Add(linkRun);
+                    linkMap[link] = span;
+                    linkMap[linkRun] = span;
+                    paragraph.Inlines.Add(link);
+                    offset = span.Start + span.Length;
+                }
+                if (offset < item.Content.Length)
+                    paragraph.Inlines.Add(new Run { Text = item.Content[offset..] });
+            }
+            else
+            {
+                paragraph.Inlines.Add(new Run { Text = item.Content });
+            }
+        }
+        if (links is { } linkHandlers && linkMap.Count > 0)
+        {
+            ClipboardPreview.AttachLinkInteractions(document, linkMap, linkHandlers);
+            ToolTipService.SetToolTip(document, linkHandlers.Hint);
         }
         return document;
     }

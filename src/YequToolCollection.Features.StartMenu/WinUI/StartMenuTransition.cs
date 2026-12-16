@@ -21,6 +21,7 @@ internal sealed class StartMenuTransition
     private double progress, from, duration;
     public bool Closing { get; private set; }
     public bool AtRest { get; private set; }
+    public event Action? Revealed;
 
     public StartMenuTransition(Window window)
     {
@@ -160,6 +161,7 @@ internal sealed class StartMenuTransition
         else AtRest = true;
         Attribute(source, 13, 0);
         EndPreview();
+        if (!Closing) Revealed?.Invoke();
     }
 
     public void SetRestCorners(bool rounded) => Attribute(source, 33, rounded ? 2 : 1);

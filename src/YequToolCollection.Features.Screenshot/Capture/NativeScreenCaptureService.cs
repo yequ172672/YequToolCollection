@@ -37,7 +37,7 @@ public sealed class NativeScreenCaptureService(
 
         var desktopBounds = request.Mode switch
         {
-            CaptureMode.CurrentMonitor => NativeCaptureBridge.GetMonitorBounds(request.Cursor),
+            CaptureMode.CurrentMonitor or CaptureMode.SilentFullscreen => NativeCaptureBridge.GetMonitorBounds(request.Cursor),
             CaptureMode.Region or CaptureMode.Delayed or CaptureMode.Scrolling => request.Region!.Value,
             _ => throw new ArgumentOutOfRangeException(nameof(request))
         };

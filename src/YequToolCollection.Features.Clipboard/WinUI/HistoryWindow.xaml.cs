@@ -20,6 +20,7 @@ public sealed partial class HistoryWindow : Window
     private readonly HistoryViewModel model;
     private readonly Presentation presentation;
     private readonly Func<long?, bool, bool, Task> paste;
+    private readonly Func<ClipboardEntry, string, Task> pasteLink;
     private readonly Func<ClipboardEntry, Task> save;
     private readonly Action showSettings;
     private readonly Func<string, string, Task> saveOption;
@@ -45,7 +46,8 @@ public sealed partial class HistoryWindow : Window
     private HistoryCard? hoverCard;
 
     internal HistoryWindow(HistoryWorkspace workspace, Presentation presentation,
-        Func<long?, bool, bool, Task> paste, Func<ClipboardEntry, Task> save, Action showSettings, Func<AppSettings> currentSettings,
+        Func<long?, bool, bool, Task> paste, Func<ClipboardEntry, string, Task> pasteLink,
+        Func<ClipboardEntry, Task> save, Action showSettings, Func<AppSettings> currentSettings,
         TierStorage profile, Func<ClipboardSnapshot, Task> sendPickerPayload, HistoryPlacement placement,
         Func<string, string, Task> saveOption, PasteQueueService queue, Func<string, Task> copyText,
         Func<uint, uint, long?, string?, Task?> localShortcut)
@@ -53,6 +55,7 @@ public sealed partial class HistoryWindow : Window
         this.workspace = workspace;
         this.presentation = presentation;
         this.paste = paste;
+        this.pasteLink = pasteLink;
         this.save = save;
         this.showSettings = showSettings;
         this.currentSettings = currentSettings;
@@ -72,11 +75,13 @@ public sealed partial class HistoryWindow : Window
             presenter.IsResizable = true;
             presenter.IsAlwaysOnTop = true;
         }
-        AppWindow.Closing += (_, _) =>
+        var appWindow = AppWindow;
+        global::Windows.Foundation.TypedEventHandler<AppWindow, AppWindowClosingEventArgs> onClosing = (_, _) =>
         {
             RememberPlacement();
             ReleaseSettingsWindow();
         };
+        appWindow.Closing += onClosing;
         ConfigureHistoryInput();
         Clips.ItemsSource = model.Items;
         SearchBox.TextCompositionStarted += (_, _) => { composing = true; model.BeginComposition(); };
@@ -87,6 +92,7 @@ public sealed partial class HistoryWindow : Window
         Closed += (_, _) =>
         {
             closed = true;
+            appWindow.Closing -= onClosing;
             StopHover();
             StopOpenedFileWatches();
             foreach (var path in openedFiles) DeleteExport(path);

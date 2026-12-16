@@ -1,20 +1,32 @@
+using Microsoft.UI.Input;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Documents;
+using Microsoft.UI.Xaml.Input;
+using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Imaging;
 using Windows.Storage;
 using Windows.Storage.Streams;
+using Windows.System;
+using Windows.UI.Core;
 using YequToolCollection.Features.Clipboard.Core;
 using YequToolCollection.Features.Clipboard.Infrastructure;
 using YequToolCollection.UI;
 
 namespace YequToolCollection.Features.Clipboard.WinUI;
 
+internal readonly record struct LinkPreviewCallbacks(
+    Action<WebLinkSpan> CtrlClick,
+    Action<WebLinkSpan> MiddleClick,
+    string Hint);
+
 internal static class ClipboardPreview
 {
-    internal static async Task<FrameworkElement> CreateAsync(ClipboardEntry entry, int decodeWidth, Presentation presentation)
+    internal static async Task<FrameworkElement> CreateAsync(ClipboardEntry entry, int decodeWidth,
+        Presentation presentation, LinkPreviewCallbacks? links = null)
     {
         if (entry.ContentType == ClipboardContentType.RichText)
-            return RichClipboardPreview.Create(entry);
+            return RichClipboardPreview.Create(entry, links);
         if (entry.ContentType == ClipboardContentType.Image)
         {
             using var input = await OpenImageAsync(entry.Content);
@@ -41,14 +53,171 @@ internal static class ClipboardPreview
             }
             return panel;
         }
+        if (links is { } linkHandlers && WebLinkParser.FindLinks(entry.Content) is { Count: > 0 } spans)
+            return CreateLinkedTextPreview(entry, spans, linkHandlers);
+
         var text = new TextBox { IsReadOnly = true, AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, Text = entry.Content };
         if (entry.ContentType == ClipboardContentType.Code)
         {
-            text.FontFamily = new Microsoft.UI.Xaml.Media.FontFamily("Consolas");
+            text.FontFamily = new FontFamily("Consolas");
             text.TextWrapping = TextWrapping.NoWrap;
             ScrollViewer.SetHorizontalScrollBarVisibility(text, ScrollBarVisibility.Auto);
         }
         return text;
+    }
+
+    private static FrameworkElement CreateLinkedTextPreview(ClipboardEntry entry, IReadOnlyList<WebLinkSpan> spans,
+        LinkPreviewCallbacks handlers)
+    {
+        bool isCode = entry.ContentType == ClipboardContentType.Code;
+        var document = new RichTextBlock
+        {
+            IsTextSelectionEnabled = true,
+            TextWrapping = isCode ? TextWrapping.NoWrap : TextWrapping.Wrap
+        };
+        if (isCode)
+            document.FontFamily = new FontFamily("Consolas");
+
+        var paragraph = new Paragraph();
+        var linkMap = new Dictionary<DependencyObject, WebLinkSpan>();
+        int offset = 0;
+        foreach (var span in spans)
+        {
+            if (span.Start > offset)
+                paragraph.Inlines.Add(new Run { Text = entry.Content[offset..span.Start] });
+
+            var link = new Hyperlink { UnderlineStyle = UnderlineStyle.Single };
+            var linkRun = new Run { Text = span.RawText };
+            link.Inlines.Add(linkRun);
+            linkMap[link] = span;
+            linkMap[linkRun] = span;
+            paragraph.Inlines.Add(link);
+            offset = span.Start + span.Length;
+        }
+        if (offset < entry.Content.Length)
+            paragraph.Inlines.Add(new Run { Text = entry.Content[offset..] });
+
+        document.Blocks.Add(paragraph);
+        AttachLinkInteractions(document, linkMap, handlers);
+
+        FrameworkElement body = isCode
+            ? new ScrollViewer
+            {
+                Content = document,
+                HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
+                HorizontalScrollMode = ScrollMode.Enabled,
+                VerticalScrollBarVisibility = ScrollBarVisibility.Disabled,
+                VerticalScrollMode = ScrollMode.Disabled
+            }
+            : document;
+
+        var border = new Border
+        {
+            Padding = new Thickness(10, 6, 10, 6),
+            CornerRadius = new CornerRadius(4),
+            BorderThickness = new Thickness(1),
+            Child = body
+        };
+        if (Application.Current is { } app)
+        {
+            if (app.Resources.TryGetValue("TextControlBackground", out var bg) && bg is Brush background)
+                border.Background = background;
+            if (app.Resources.TryGetValue("TextControlBorderBrush", out var brush) && brush is Brush borderBrush)
+                border.BorderBrush = borderBrush;
+        }
+        ToolTipService.SetToolTip(border, handlers.Hint);
+        return border;
+    }
+
+    internal static void AttachLinkInteractions(RichTextBlock document, Dictionary<DependencyObject, WebLinkSpan> linkMap,
+        LinkPreviewCallbacks handlers)
+    {
+        if (linkMap.Count == 0) return;
+
+        static bool IsControlDown() =>
+            (InputKeyboardSource.GetKeyStateForCurrentThread(VirtualKey.Control) & CoreVirtualKeyStates.Down) != 0;
+
+        static bool IsNearRect(global::Windows.Foundation.Point point, global::Windows.Foundation.Rect rect) =>
+            rect.Height > 0 &&
+            point.Y >= rect.Top - 6 && point.Y <= rect.Bottom + 6 &&
+            point.X >= rect.Left - 24 && point.X <= rect.Right + 24;
+
+        static bool TryHitLink(RichTextBlock target, Dictionary<DependencyObject, WebLinkSpan> map,
+            global::Windows.Foundation.Point point, out WebLinkSpan hit)
+        {
+            var pointer = target.GetPositionFromPoint(point);
+            if (pointer?.Parent is { } parent && map.TryGetValue(parent, out hit))
+            {
+                var forward = pointer.GetCharacterRect(LogicalDirection.Forward);
+                var backward = pointer.GetCharacterRect(LogicalDirection.Backward);
+                return IsNearRect(point, forward) || IsNearRect(point, backward);
+            }
+            hit = default;
+            return false;
+        }
+
+        uint? pressedPointerId = null;
+        WebLinkSpan? pressedSpan = null;
+        long lastCtrlTriggerTick = 0;
+
+        void ClearPending()
+        {
+            pressedPointerId = null;
+            pressedSpan = null;
+        }
+
+        document.AddHandler(UIElement.PointerPressedEvent, new PointerEventHandler((_, args) =>
+        {
+            var point = args.GetCurrentPoint(document);
+            if (point.Properties.IsMiddleButtonPressed)
+            {
+                if (TryHitLink(document, linkMap, point.Position, out var middleHit))
+                {
+                    args.Handled = true;
+                    ClearPending();
+                    handlers.MiddleClick(middleHit);
+                }
+                return;
+            }
+
+            if (point.Properties.IsLeftButtonPressed && IsControlDown() &&
+                TryHitLink(document, linkMap, point.Position, out var ctrlHit))
+            {
+                pressedPointerId = args.Pointer.PointerId;
+                pressedSpan = ctrlHit;
+                args.Handled = true;
+            }
+        }), handledEventsToo: true);
+
+        document.AddHandler(UIElement.PointerReleasedEvent, new PointerEventHandler((_, args) =>
+        {
+            if (pressedPointerId != args.Pointer.PointerId || pressedSpan is not { } span)
+                return;
+            ClearPending();
+            var pos = args.GetCurrentPoint(document).Position;
+            bool insideDocument = pos.X >= 0 && pos.Y >= 0 && pos.X <= document.ActualWidth && pos.Y <= document.ActualHeight;
+            if (insideDocument || TryHitLink(document, linkMap, pos, out WebLinkSpan _))
+            {
+                args.Handled = true;
+                lastCtrlTriggerTick = Environment.TickCount64;
+                handlers.CtrlClick(span);
+            }
+        }), handledEventsToo: true);
+
+        document.PointerCanceled += (_, _) => ClearPending();
+        document.PointerCaptureLost += (_, _) => ClearPending();
+
+        foreach (var entry in linkMap)
+        {
+            if (entry.Key is not Hyperlink link) continue;
+            var span = entry.Value;
+            link.Click += (_, _) =>
+            {
+                if (!IsControlDown() || Environment.TickCount64 - lastCtrlTriggerTick <= 150) return;
+                lastCtrlTriggerTick = Environment.TickCount64;
+                handlers.CtrlClick(span);
+            };
+        }
     }
 
     private static async Task<IRandomAccessStream?> OpenImageAsync(string content)

@@ -4,9 +4,13 @@ using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
+using Microsoft.UI.Xaml.Media.Imaging;
 using Microsoft.UI.Xaml.Shapes;
+using System.Runtime.InteropServices.WindowsRuntime;
+using Windows.ApplicationModel.DataTransfer;
 using Windows.Graphics.Imaging;
 using Windows.Storage;
 using Windows.Storage.Pickers;
@@ -30,11 +34,18 @@ internal sealed partial class ScreenshotEditorWindow : Window
     private readonly ScreenshotSettings settings;
     private readonly CancellationTokenSource lifetime = new();
     private readonly Grid root = new() { IsTabStop = true };
+    private readonly ContentControl focusHost = new()
+    {
+        IsTabStop = true,
+        HorizontalContentAlignment = HorizontalAlignment.Stretch,
+        VerticalContentAlignment = VerticalAlignment.Stretch
+    };
     private readonly StackPanel bar = new() { Orientation = Orientation.Horizontal, Spacing = 2 };
     private readonly ScrollViewer actionRow;
-    private readonly Grid surface = new();
+    private readonly CanvasSurface surface = new();
     private readonly Image picture = new() { Stretch = Stretch.Fill };
     private readonly Canvas overlay = new() { IsHitTestVisible = false };
+    private readonly Canvas loupeLayer = new() { IsHitTestVisible = false };
     private readonly ComboBox width = new() { ItemsSource = ScreenshotEditorPreferences.ThicknessOptions };
     private AnnotationTool? Tool;
     private bool selecting;
@@ -46,20 +57,28 @@ internal sealed partial class ScreenshotEditorWindow : Window
     private readonly TextBlock status = new() { TextWrapping = TextWrapping.Wrap };
     private readonly List<PixelPoint> points = [];
     private readonly Button undo, redo, compare;
+    private readonly ToggleButton pickColor;
+    private readonly Func<PixelRect, string?>? startRegionRecording;
     private AnnotationDocument document;
     private CaptureResult capture;
     private TranslationResult? translation;
-    private bool translated, closed, busy;
+    private bool translated, closed, busy, pickingColor;
     private uint? pointer;
     private Shape? guide;
+    private Border? colorLoupe;
+    private WriteableBitmap? loupeBitmap;
+    private Border? loupeSwatch;
+    private TextBlock? loupeHex, loupeCoords;
 
     public ScreenshotEditorWindow(CaptureResult capture, ScreenshotSettings settings, Presentation text,
         ScreenshotPins pins, ScreenshotEditorPreferences preferences,
-        Action<Func<ScreenshotEditorPreferences, ScreenshotEditorPreferences>> updatePreferences)
+        Action<Func<ScreenshotEditorPreferences, ScreenshotEditorPreferences>> updatePreferences,
+        Func<PixelRect, string?>? startRegionRecording = null)
     {
         this.capture = capture;
         this.settings = settings;
         this.text = text;
+        this.startRegionRecording = startRegionRecording;
         document = new(capture.Image);
         Title = T("Editor");
         text.ApplyTo(root);
@@ -87,6 +106,14 @@ internal sealed partial class ScreenshotEditorWindow : Window
             var results = await new ZxingQrCodeService().DecodeAsync(CurrentImage(), lifetime.Token);
             ShowText(string.Join(Environment.NewLine, results.Select(result => result.Text)));
         });
+        pickColor = CommandToggle("PickColor",
+            ToolIcon("M13.5,1.5 L14.5,2.5 A1.4,1.4 0 0 1 14.5,4.5 L12.3,6.7 L13.4,7.8 L12.3,8.9 L10.8,7.4 L5.2,13 L2.6,13.7 L1.5,14.8 L0.8,14.1 L1.9,13 L2.6,10.4 L8.2,4.8 L6.7,3.3 L7.8,2.2 L8.9,3.3 L11.1,1.1 A1.4,1.4 0 0 1 13.5,1.5 Z M4.1,11.1 L3.7,12.3 L4.9,11.9 L9.8,7 L9,6.2 Z"),
+            SetColorPicker, "I");
+        if (startRegionRecording != null)
+        {
+            var recIcon = new FontIcon { Glyph = "\uE7C8", FontSize = 15, Foreground = new SolidColorBrush(Color.FromArgb(255, 232, 56, 79)) };
+            Command("RecordRegion", recIcon, RecordRegion);
+        }
         CommandAsync("Scroll", Symbol.TwoPage, ScrollAsync);
         CommandAsync("Pins", Symbol.Library, () => pins.ChooseAsync(root.XamlRoot, lifetime.Token));
         actionRow = ScrollRow(bar, new Thickness(8, 4, 8, 2));
@@ -137,20 +164,16 @@ internal sealed partial class ScreenshotEditorWindow : Window
         surface.PointerPressed += Press;
         surface.PointerMoved += Move;
         surface.PointerReleased += Release;
+        surface.PointerExited += ExitSurface;
         surface.PointerCaptureLost += (_, e) => { if (e.Pointer.PointerId == pointer) CancelStroke(); };
         surface.PointerCanceled += (_, e) => { if (e.Pointer.PointerId == pointer) CancelStroke(); };
-        Add(new Viewbox { Child = surface, Stretch = Stretch.Uniform, Margin = new Thickness(8) }, 2);
+        var canvasHost = new Grid { Children = { new Viewbox { Child = surface, Stretch = Stretch.Uniform, Margin = new Thickness(8) }, loupeLayer } };
+        Add(canvasHost, 2);
         output.Header = T("Result");
         Add(output, 3);
         status.Margin = new Thickness(8, 2, 8, 4);
         Add(status, 4);
-        var focusHost = new ContentControl
-        {
-            Content = root,
-            IsTabStop = true,
-            HorizontalContentAlignment = HorizontalAlignment.Stretch,
-            VerticalContentAlignment = VerticalAlignment.Stretch
-        };
+        focusHost.Content = root;
         Content = focusHost;
         focusHost.PreviewKeyDown += Shortcut;
         focusHost.Loaded += (_, _) =>
@@ -166,13 +189,27 @@ internal sealed partial class ScreenshotEditorWindow : Window
         var presenter = OverlappedPresenter.Create();
         presenter.IsAlwaysOnTop = true;
         AppWindow.SetPresenter(presenter);
+        var detachPlacement = RestoreWindowSize(presenter, preferences, updatePreferences);
         Closed += (_, _) =>
         {
             closed = true;
+            detachPlacement();
+            surface.PointerPressed -= Press;
+            surface.PointerMoved -= Move;
+            surface.PointerReleased -= Release;
+            surface.PointerExited -= ExitSurface;
+            focusHost.PreviewKeyDown -= Shortcut;
+            loupeLayer.Children.Clear();
+            picture.Source = null;
+            overlay.Children.Clear();
+            Content = null;
+            translation = null;
+            document = null!;
+            capture = null!;
             lifetime.Cancel();
             if (!busy) lifetime.Dispose();
+            MemoryTrim.Schedule(force: true);
         };
-        RestoreWindowSize(presenter, preferences, updatePreferences);
         Refresh();
     }
 
@@ -203,7 +240,41 @@ internal sealed partial class ScreenshotEditorWindow : Window
         if (Down(VirtualKey.Shift)) modifiers |= VirtualKeyModifiers.Shift;
         if (Down(VirtualKey.Menu)) modifiers |= VirtualKeyModifiers.Menu;
         if (Down(VirtualKey.LeftWindows) || Down(VirtualKey.RightWindows)) modifiers |= VirtualKeyModifiers.Windows;
-        if (ScreenshotEditorShortcuts.Resolve(e.Key, modifiers) is not { } command || busy) return;
+        if (pickingColor && e.Key == VirtualKey.Escape && modifiers == VirtualKeyModifiers.None)
+        {
+            e.Handled = true;
+            if (!e.KeyStatus.WasKeyDown)
+            {
+                SetColorPicker(false);
+                Report("");
+            }
+            return;
+        }
+        var focusedElement = FocusManager.GetFocusedElement(root.XamlRoot);
+        var focusedText = focusedElement as TextBox;
+        bool textFocused = focusedText is not null || focusedElement is RichEditBox or PasswordBox;
+        bool textReadOnly = focusedText?.IsReadOnly == true;
+        if (e.Key == VirtualKey.I && modifiers == VirtualKeyModifiers.None && !busy && !textFocused)
+        {
+            e.Handled = true;
+            if (!e.KeyStatus.WasKeyDown) SetColorPicker(!pickingColor);
+            return;
+        }
+        if (ReferenceEquals(focusedText, output) && e.Key == VirtualKey.C && modifiers == VirtualKeyModifiers.Control &&
+            !busy && output.SelectionLength == 0 && !string.IsNullOrEmpty(output.Text))
+        {
+            e.Handled = true;
+            if (!e.KeyStatus.WasKeyDown)
+            {
+                var data = new DataPackage { RequestedOperation = DataPackageOperation.Copy };
+                data.SetText(output.Text);
+                Clipboard.SetContent(data);
+                Clipboard.Flush();
+                Report(T("Copied"));
+            }
+            return;
+        }
+        if (ScreenshotEditorShortcuts.Resolve(e.Key, modifiers, textFocused, textReadOnly) is not { } command || busy) return;
         e.Handled = true;
         if (!e.KeyStatus.WasKeyDown)
             await RunAsync(() => ScreenshotEditorShortcuts.ExecuteAsync(command, CurrentImage, CopyAsync, SaveAsync,
@@ -234,9 +305,10 @@ internal sealed partial class ScreenshotEditorWindow : Window
     }
 
     private BgraImage CurrentImage() => translated && translation != null ? translation.Translated : document.Render();
+    private BgraImage CurrentPreviewImage() => translated && translation != null ? translation.Translated : document.Current;
     private void Refresh()
     {
-        var image = CurrentImage();
+        var image = CurrentPreviewImage();
         picture.Source = ScreenshotSession.Preview(image);
         surface.Width = image.Width;
         surface.Height = image.Height;
@@ -268,6 +340,34 @@ internal sealed partial class ScreenshotEditorWindow : Window
 
     private void Press(object sender, PointerRoutedEventArgs e)
     {
+        if (e.GetCurrentPoint(surface).Properties.IsLeftButtonPressed)
+            focusHost.Focus(FocusState.Programmatic);
+        if (pickingColor)
+        {
+            if (busy) return;
+            var props = e.GetCurrentPoint(surface).Properties;
+            if (props.IsRightButtonPressed)
+            {
+                SetColorPicker(false);
+                Report("");
+                e.Handled = true;
+                return;
+            }
+            if (props.IsLeftButtonPressed)
+            {
+                var p = Position(e);
+                var sampled = SampleColor(p);
+                string hex = $"#{sampled.R:X2}{sampled.G:X2}{sampled.B:X2}";
+                var data = new DataPackage { RequestedOperation = DataPackageOperation.Copy };
+                data.SetText(hex);
+                Clipboard.SetContent(data);
+                Clipboard.Flush();
+                SetColorPicker(false);
+                Report(string.Format(T("ColorCopied"), hex));
+                e.Handled = true;
+            }
+            return;
+        }
         if (busy || pointer.HasValue || !e.GetCurrentPoint(surface).Properties.IsLeftButtonPressed) return;
         if (!surface.CapturePointer(e.Pointer)) return;
         pointer = e.Pointer.PointerId;
@@ -302,6 +402,11 @@ internal sealed partial class ScreenshotEditorWindow : Window
 
     private void Move(object sender, PointerRoutedEventArgs e)
     {
+        if (pickingColor)
+        {
+            UpdateColorLoupe(e);
+            return;
+        }
         if (e.Pointer.PointerId != pointer || guide == null) return;
         var p = Position(e);
         var first = points[0];
@@ -451,5 +556,186 @@ internal sealed partial class ScreenshotEditorWindow : Window
             Edited();
         }
         finally { if (!closed) Activate(); }
+    }
+
+    private void RecordRegion()
+    {
+        if (startRegionRecording is null) return;
+        SetColorPicker(false);
+        var region = RecordingRegion.ResolveDesktopRegion(capture.DesktopBounds, document.Edits);
+        if (startRegionRecording(region) is { } error)
+        {
+            Report(error);
+            return;
+        }
+        Dismiss();
+    }
+
+    private void SetColorPicker(bool enabled)
+    {
+        if (closed) return;
+        if (pickingColor == enabled && pickColor.IsChecked == enabled) return;
+        pickingColor = enabled;
+        pickColor.IsChecked = enabled;
+        CancelStroke();
+        surface.SetCursor(enabled ? InputSystemCursor.Create(InputSystemCursorShape.Cross) : null);
+        if (!enabled)
+        {
+            if (colorLoupe != null) colorLoupe.Visibility = Visibility.Collapsed;
+        }
+        else
+        {
+            Report(T("PickColorHint"));
+        }
+    }
+
+    private void ExitSurface(object sender, PointerRoutedEventArgs e)
+    {
+        if (colorLoupe != null) colorLoupe.Visibility = Visibility.Collapsed;
+    }
+
+    private PixelColor SampleColor(PixelPoint p)
+    {
+        var img = CurrentPreviewImage();
+        int x = Math.Clamp(p.X, 0, img.Width - 1);
+        int y = Math.Clamp(p.Y, 0, img.Height - 1);
+        int offset = y * img.Stride + x * 4;
+        return new PixelColor(img.Pixels[offset], img.Pixels[offset + 1], img.Pixels[offset + 2], img.Pixels[offset + 3]);
+    }
+
+    private void UpdateColorLoupe(PointerRoutedEventArgs e)
+    {
+        EnsureColorLoupe();
+        var img = CurrentPreviewImage();
+        var p = Position(e);
+        var sampled = SampleColor(p);
+        string hex = $"#{sampled.R:X2}{sampled.G:X2}{sampled.B:X2}";
+
+        const int grid = 9;
+        const int cell = 11;
+        const int size = grid * cell;
+        const int half = grid / 2;
+        byte[] buffer = new byte[size * size * 4];
+
+        for (int gy = 0; gy < grid; gy++)
+        {
+            int sy = p.Y + gy - half;
+            for (int gx = 0; gx < grid; gx++)
+            {
+                int sx = p.X + gx - half;
+                byte b = 24, g = 24, r = 24;
+                if (sx >= 0 && sx < img.Width && sy >= 0 && sy < img.Height)
+                {
+                    int off = sy * img.Stride + sx * 4;
+                    b = img.Pixels[off];
+                    g = img.Pixels[off + 1];
+                    r = img.Pixels[off + 2];
+                }
+                else if (((sx + sy) & 1) == 0)
+                {
+                    b = g = r = 38;
+                }
+
+                for (int cy = 0; cy < cell; cy++)
+                {
+                    int dstRow = (gy * cell + cy) * size * 4;
+                    for (int cx = 0; cx < cell; cx++)
+                    {
+                        int dst = dstRow + (gx * cell + cx) * 4;
+                        buffer[dst] = b;
+                        buffer[dst + 1] = g;
+                        buffer[dst + 2] = r;
+                        buffer[dst + 3] = 255;
+                    }
+                }
+            }
+        }
+
+        using (var stream = loupeBitmap!.PixelBuffer.AsStream())
+        {
+            stream.Write(buffer, 0, buffer.Length);
+        }
+        loupeBitmap.Invalidate();
+
+        loupeSwatch!.Background = new SolidColorBrush(Color.FromArgb(255, sampled.R, sampled.G, sampled.B));
+        loupeHex!.Text = hex;
+        loupeCoords!.Text = $"{p.X}, {p.Y}";
+
+        var hostPos = e.GetCurrentPoint(loupeLayer).Position;
+        const double offsetPx = 18;
+        const double loupeW = 114;
+        const double loupeH = 148;
+        double maxW = loupeLayer.ActualWidth > 0 ? loupeLayer.ActualWidth : 400;
+        double maxH = loupeLayer.ActualHeight > 0 ? loupeLayer.ActualHeight : 400;
+        double left = hostPos.X + offsetPx + loupeW > maxW ? Math.Max(4, hostPos.X - offsetPx - loupeW) : hostPos.X + offsetPx;
+        double top = hostPos.Y + offsetPx + loupeH > maxH ? Math.Max(4, hostPos.Y - offsetPx - loupeH) : hostPos.Y + offsetPx;
+        Canvas.SetLeft(colorLoupe!, left);
+        Canvas.SetTop(colorLoupe!, top);
+        colorLoupe!.Visibility = Visibility.Visible;
+    }
+
+    private void EnsureColorLoupe()
+    {
+        if (colorLoupe != null) return;
+        loupeBitmap = new WriteableBitmap(99, 99);
+        var previewImg = new Image { Width = 99, Height = 99, Stretch = Stretch.Fill, Source = loupeBitmap };
+        var outerAim = new Rectangle
+        {
+            Width = 13, Height = 13,
+            Stroke = new SolidColorBrush(Colors.White), StrokeThickness = 1.5,
+            HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center
+        };
+        var innerAim = new Rectangle
+        {
+            Width = 11, Height = 11,
+            Stroke = new SolidColorBrush(Colors.Black), StrokeThickness = 1,
+            HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center
+        };
+        var previewGrid = new Grid
+        {
+            Width = 99, Height = 99, CornerRadius = new CornerRadius(4),
+            Children = { previewImg, outerAim, innerAim }
+        };
+
+        loupeSwatch = new Border
+        {
+            Width = 18, Height = 18, CornerRadius = new CornerRadius(3),
+            BorderThickness = new Thickness(1), BorderBrush = new SolidColorBrush(Color.FromArgb(160, 255, 255, 255))
+        };
+        loupeHex = new TextBlock
+        {
+            FontFamily = new FontFamily("Consolas"), FontSize = 12,
+            FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,
+            Foreground = new SolidColorBrush(Colors.White)
+        };
+        loupeCoords = new TextBlock
+        {
+            FontSize = 10,
+            Foreground = new SolidColorBrush(Color.FromArgb(200, 200, 200, 200))
+        };
+        var textCol = new StackPanel { Children = { loupeHex, loupeCoords } };
+        var footer = new StackPanel
+        {
+            Orientation = Orientation.Horizontal, Spacing = 6,
+            Margin = new Thickness(0, 6, 0, 0),
+            Children = { loupeSwatch, textCol }
+        };
+
+        colorLoupe = new Border
+        {
+            Background = new SolidColorBrush(Color.FromArgb(235, 24, 24, 28)),
+            BorderBrush = new SolidColorBrush(Color.FromArgb(110, 255, 255, 255)),
+            BorderThickness = new Thickness(1),
+            CornerRadius = new CornerRadius(8),
+            Padding = new Thickness(6),
+            Visibility = Visibility.Collapsed,
+            Child = new StackPanel { Children = { previewGrid, footer } }
+        };
+        loupeLayer.Children.Add(colorLoupe);
+    }
+
+    private sealed class CanvasSurface : Grid
+    {
+        public void SetCursor(InputCursor? cursor) => ProtectedCursor = cursor;
     }
 }

@@ -1,9 +1,11 @@
 #include "CaptureInternal.h"
+#include "ScreenRecorder.h"
 
 using namespace screenshot;
 
 static_assert(sizeof(ScreenshotRect) == 16 && sizeof(POINT) == 8 &&
-    sizeof(ScreenshotSelection) == 32 && sizeof(ScreenshotSnap) == 32);
+    sizeof(ScreenshotSelection) == 32 && sizeof(ScreenshotSnap) == 32 &&
+    sizeof(ScreenshotRecordConfig) == 48 && sizeof(ScreenshotRecordStats) == 32);
 
 namespace {
 constexpr uint32_t ValidSelectorFlags = SelectorWindowSnap | SelectorElementSnap | SelectorMagnifier | SelectorColorPicker | SelectorConfirmOnRelease;
@@ -128,5 +130,53 @@ HRESULT __cdecl ScreenshotSelectFrameV1(uint32_t flags, ScreenshotRect desktop, 
         if (FAILED(status)) return status;
         const FrameView frozen{Edges(desktop), pixels, stride};
         return SelectRegion(flags, &frozen, *selection, cancelEvent);
+    });
+}
+
+HRESULT __cdecl ScreenshotRecordStartV1(
+    const ScreenshotRecordConfig* config, const wchar_t* outputPath, void** sessionHandle)
+{
+    if (!config || !outputPath || !sessionHandle) return E_POINTER;
+    *sessionHandle = nullptr;
+    return NativeCall([&]() -> HRESULT {
+        RecordSession* session = nullptr;
+        const HRESULT status = StartRecordSession(*config, outputPath, &session);
+        if (SUCCEEDED(status)) *sessionHandle = session;
+        return status;
+    });
+}
+
+HRESULT __cdecl ScreenshotRecordSetPausedV1(void* sessionHandle, uint32_t paused)
+{
+    if (!sessionHandle) return E_INVALIDARG;
+    return NativeCall([&]() -> HRESULT {
+        return SetRecordSessionPaused(static_cast<RecordSession*>(sessionHandle), paused != 0);
+    });
+}
+
+HRESULT __cdecl ScreenshotRecordGetStatsV1(void* sessionHandle, ScreenshotRecordStats* stats)
+{
+    if (!sessionHandle) return E_INVALIDARG;
+    if (!stats) return E_POINTER;
+    return NativeCall([&]() -> HRESULT {
+        return GetRecordSessionStats(static_cast<RecordSession*>(sessionHandle), stats);
+    });
+}
+
+HRESULT __cdecl ScreenshotRecordStopV1(void* sessionHandle, uint32_t discardOutput)
+{
+    if (!sessionHandle) return E_INVALIDARG;
+    return NativeCall([&]() -> HRESULT {
+        return StopRecordSession(static_cast<RecordSession*>(sessionHandle), discardOutput != 0);
+    });
+}
+
+HRESULT __cdecl ScreenshotExtractVideoFramesV1(
+    const wchar_t* mp4Path, uint32_t targetFps, uint32_t maxWidth,
+    ScreenshotVideoFrameCallback callback, void* context, HANDLE cancelEvent)
+{
+    if (!mp4Path || !callback) return E_POINTER;
+    return NativeCall([&]() -> HRESULT {
+        return ExtractVideoFrames(mp4Path, targetFps, maxWidth, callback, context, cancelEvent);
     });
 }

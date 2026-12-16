@@ -194,7 +194,7 @@ public sealed class Win32ClipboardPort : ITransientClipboardPort, IAsyncDisposab
             {
                 if (formats.Contains(DibV5))
                     dibV5 = CopyGlobal(DibV5, ClipboardImages.MaximumBytes);
-                if (formats.Contains(Dib) || formats.Contains(Bitmap))
+                if (dibV5 is null && (formats.Contains(Dib) || formats.Contains(Bitmap)))
                     dib = CopyGlobal(Dib, ClipboardImages.MaximumBytes);
             }
             byte[]? text = Native.IsClipboardFormatAvailable(UnicodeText) ? CopyGlobal(UnicodeText, MaxTextBytes) : null;

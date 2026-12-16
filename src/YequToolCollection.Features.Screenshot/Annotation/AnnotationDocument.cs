@@ -22,6 +22,7 @@ public sealed class AnnotationDocument
 
     public int Width => current.Width;
     public int Height => current.Height;
+    public BgraImage Current => current;
     public bool CanUndo => cursor > 0;
     public bool CanRedo => cursor + 1 < versions.Count;
     public IReadOnlyList<ImageEdit> Edits => versions[cursor];

@@ -21,6 +21,7 @@ public sealed class ScreenshotModule
     {
         "open" or "capture-region" => CaptureMode.Region,
         "capture-fullscreen" => CaptureMode.CurrentMonitor,
+        "capture-silent-fullscreen" => CaptureMode.SilentFullscreen,
         "capture-window" => CaptureMode.FocusedWindow,
         "capture-delayed" => CaptureMode.Delayed,
         "capture-scroll" => CaptureMode.Scrolling,

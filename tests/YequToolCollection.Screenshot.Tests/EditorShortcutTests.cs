@@ -92,4 +92,23 @@ public sealed class EditorShortcutTests
         Assert.Null(ScreenshotEditorShortcuts.Resolve(VirtualKey.C, 0));
         Assert.Null(ScreenshotEditorShortcuts.Resolve(VirtualKey.S, VirtualKeyModifiers.Control | VirtualKeyModifiers.Menu));
     }
+
+    [Fact]
+    public void TextInputFocusRoutesCopyAndEditingShortcutsToTextControls()
+    {
+        // Read-only result box (QR / OCR): let Ctrl+C copy text, keep Undo/Redo/Save/Close on editor.
+        Assert.Null(ScreenshotEditorShortcuts.Resolve(VirtualKey.C, VirtualKeyModifiers.Control, textInputFocused: true, textInputReadOnly: true));
+        Assert.Equal(EditorCommand.Save, ScreenshotEditorShortcuts.Resolve(VirtualKey.S, VirtualKeyModifiers.Control, textInputFocused: true, textInputReadOnly: true));
+        Assert.Equal(EditorCommand.Undo, ScreenshotEditorShortcuts.Resolve(VirtualKey.Z, VirtualKeyModifiers.Control, textInputFocused: true, textInputReadOnly: true));
+        Assert.Equal(EditorCommand.Redo, ScreenshotEditorShortcuts.Resolve(VirtualKey.Y, VirtualKeyModifiers.Control, textInputFocused: true, textInputReadOnly: true));
+        Assert.Equal(EditorCommand.Close, ScreenshotEditorShortcuts.Resolve(VirtualKey.Escape, 0, textInputFocused: true, textInputReadOnly: true));
+
+        // Editable text box (annotation text): let text box handle Ctrl+C / Ctrl+Z / Ctrl+Y / Ctrl+Shift+Z.
+        Assert.Null(ScreenshotEditorShortcuts.Resolve(VirtualKey.C, VirtualKeyModifiers.Control, textInputFocused: true, textInputReadOnly: false));
+        Assert.Null(ScreenshotEditorShortcuts.Resolve(VirtualKey.Z, VirtualKeyModifiers.Control, textInputFocused: true, textInputReadOnly: false));
+        Assert.Null(ScreenshotEditorShortcuts.Resolve(VirtualKey.Y, VirtualKeyModifiers.Control, textInputFocused: true, textInputReadOnly: false));
+        Assert.Null(ScreenshotEditorShortcuts.Resolve(VirtualKey.Z, VirtualKeyModifiers.Control | VirtualKeyModifiers.Shift, textInputFocused: true, textInputReadOnly: false));
+        Assert.Equal(EditorCommand.Save, ScreenshotEditorShortcuts.Resolve(VirtualKey.S, VirtualKeyModifiers.Control, textInputFocused: true, textInputReadOnly: false));
+        Assert.Equal(EditorCommand.Close, ScreenshotEditorShortcuts.Resolve(VirtualKey.Escape, 0, textInputFocused: true, textInputReadOnly: false));
+    }
 }

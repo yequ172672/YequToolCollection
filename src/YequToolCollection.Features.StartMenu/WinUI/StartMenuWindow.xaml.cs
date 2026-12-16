@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text;
 using System.Runtime.InteropServices;
 using YequToolCollection.Features.StartMenu.Windowing;
 using Microsoft.UI.Xaml.Input;
@@ -40,7 +41,9 @@ public sealed partial class StartMenuWindow : Window
     private AppEntry? draggedApp;
     private TileGroup? draggedGroup;
     private string? openedFolder;
-    private bool hideOnDeactivate;
+    private string appliedQuery = string.Empty;
+    private readonly MenuActivation activation = new();
+    private nint openingForeground;
     private bool dialogOpen;
     private readonly WindowSizeStore sizeStore;
     private WindowSizePreference? savedSize;
@@ -61,6 +64,7 @@ public sealed partial class StartMenuWindow : Window
         Workspace.AddHandler(UIElement.DragOverEvent, new DragEventHandler(ScrollDuringDrag), true);
         WindowChrome.UsePanel(this, Root);
         transition = new(this);
+        transition.Revealed += CompleteActivation;
         if (AppWindow.Presenter is OverlappedPresenter presenter)
         {
             presenter.SetBorderAndTitleBar(true, false);
@@ -68,18 +72,25 @@ public sealed partial class StartMenuWindow : Window
             presenter.IsAlwaysOnTop = true;
         }
         Root.ActualThemeChanged += (_, _) => RenderTiles();
-        Root.KeyDown += (_, args) => { if (args.Key == VirtualKey.Escape && !dialogOpen) HideMenu(); };
+        Root.AddHandler(UIElement.KeyDownEvent, new KeyEventHandler((_, args) =>
+        {
+            if (args.Key != VirtualKey.Escape || dialogOpen) return;
+            args.Handled = true;
+            HideMenu();
+        }), true);
         Activated += (_, args) =>
         {
-            if (args.WindowActivationState == WindowActivationState.Deactivated)
-                DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
-                {
-                    if (!hideOnDeactivate || dialogOpen) return;
-                    nint foreground = GetForegroundWindow();
-                    nint menu = WinRT.Interop.WindowNative.GetWindowHandle(this);
-                    if (foreground == menu || GetAncestor(foreground, 3) == menu) return;
+            if (args.WindowActivationState != WindowActivationState.Deactivated)
+            {
+                activation.ObserveActivation(OwnsForeground(GetForegroundWindow()));
+                return;
+            }
+            if (activation.QueueDismissal() is not { } request) return;
+            DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
+            {
+                if (activation.ShouldDismiss(request, IsMenuVisible, dialogOpen, OwnsForeground(GetForegroundWindow())))
                     HideMenu();
-                });
+            });
         };
         presentation.LanguageChanged += RefreshPresentation;
         presentation.ThemeChanged += RefreshPresentation;
@@ -96,26 +107,76 @@ public sealed partial class StartMenuWindow : Window
 
     internal void ShowMenu()
     {
-        if (AppWindow.IsVisible)
+        if (IsMenuVisible)
         {
-            if (transition.Closing) transition.Show();
-            Activate();
-            Search.Focus(FocusState.Programmatic);
-            hideOnDeactivate = true;
+            if (transition.AtRest)
+            {
+                Activate();
+                CompleteActivation();
+            }
             return;
         }
-        if (Rail.Width != 48)
+
+        ResetSearch();
+        openingForeground = GetForegroundWindow();
+        activation.Begin();
+        if (!AppWindow.IsVisible)
         {
-            Rail.Width = 48;
-            RefreshRail();
+            if (Rail.Width != 48)
+            {
+                Rail.Width = 48;
+                UpdateRailExpansion();
+            }
+            var bounds = GetPlacement(out var button);
+            transition.Prepare(button, bounds);
         }
-        var bounds = GetPlacement(out var button);
-        hideOnDeactivate = false;
-        transition.Prepare(button, bounds);
+        // Use the input foreground grant immediately. DWM can still move focus
+        // away from the cloaked HWND before it becomes interactive.
         Activate();
         transition.Show();
-        Search.Focus(FocusState.Programmatic);
-        DispatcherQueue.TryEnqueue(() => hideOnDeactivate = IsMenuVisible);
+    }
+
+    private void CompleteActivation()
+    {
+        var foreground = GetForegroundWindow();
+        if (!OwnsForeground(foreground) &&
+            (foreground == openingForeground || IsShellHandoff(foreground)))
+        {
+            SetForegroundWindow(WinRT.Interop.WindowNative.GetWindowHandle(this));
+            foreground = GetForegroundWindow();
+        }
+
+        bool ownsForeground = OwnsForeground(foreground);
+        activation.Reveal(ownsForeground);
+        if (ownsForeground) Search.Focus(FocusState.Programmatic);
+    }
+
+    private bool OwnsForeground(nint foreground)
+    {
+        nint menu = WinRT.Interop.WindowNative.GetWindowHandle(this);
+        return foreground == menu || GetAncestor(foreground, 3) == menu;
+    }
+
+    private static bool IsShellHandoff(nint foreground)
+    {
+        if (foreground == 0) return true;
+        var name = new StringBuilder(128);
+        GetClassNameW(foreground, name, name.Capacity);
+        return name.ToString() is "Shell_TrayWnd" or "Shell_SecondaryTrayWnd" || IsStartOrSearchHost(foreground);
+    }
+
+    private static bool IsStartOrSearchHost(nint foreground)
+    {
+        GetWindowThreadProcessId(foreground, out int pid);
+        try
+        {
+            using var process = System.Diagnostics.Process.GetProcessById(pid);
+            return process.ProcessName is "StartMenuExperienceHost" or "SearchHost" or "SearchApp";
+        }
+        catch (Exception error) when (error is ArgumentException or InvalidOperationException or System.ComponentModel.Win32Exception)
+        {
+            return false;
+        }
     }
 
     internal void WarmLayout()
@@ -145,7 +206,7 @@ public sealed partial class StartMenuWindow : Window
     internal void HideMenu()
     {
         if (!IsMenuVisible) return;
-        hideOnDeactivate = false;
+        activation.End();
         var current = AppWindow.Size;
         double listWidth = Root.ColumnDefinitions[1].Width.Value;
         if (transition.AtRest && (current.Width != openingSize.Width || current.Height != openingSize.Height || listWidth != openingListWidth))
@@ -157,6 +218,14 @@ public sealed partial class StartMenuWindow : Window
             sizeStore.Save(savedSize.Value);
         }
         transition.Hide();
+        ResetSearch();
+    }
+
+    private void ResetSearch()
+    {
+        Search.Text = string.Empty;
+        ApplySearchQuery();
+        AppZoom.IsZoomedInViewActive = true;
     }
 
     private void ResizeAppList(object sender, Microsoft.UI.Xaml.Controls.Primitives.DragDeltaEventArgs args)
@@ -179,13 +248,38 @@ public sealed partial class StartMenuWindow : Window
     [DllImport("user32.dll")] private static extern bool ReleaseCapture();
     [DllImport("user32.dll")] private static extern uint GetMessagePos();
     [DllImport("user32.dll")] private static extern nint GetForegroundWindow();
+    [DllImport("user32.dll")] private static extern bool SetForegroundWindow(nint hwnd);
+    [DllImport("user32.dll", ExactSpelling = true, CharSet = CharSet.Unicode)]
+    private static extern int GetClassNameW(nint hwnd, StringBuilder name, int capacity);
+    [DllImport("user32.dll")] private static extern uint GetWindowThreadProcessId(nint hwnd, out int pid);
     [DllImport("user32.dll")] private static extern nint GetAncestor(nint hwnd, uint flags);
     [DllImport("user32.dll")] private static extern nint SendMessageW(nint hwnd, uint message, nint wParam, nint lParam);
 
     internal int DisplayedApplicationCount => Applications.Items.Count;
     internal int RenderedTileGroupCount => Groups.Children.Count;
 
-    internal void VerifyAppFolder(AppEntry fixture)
+    internal async Task VerifyActivationAsync(Action activateOutside)
+    {
+        if (!transition.AtRest)
+        {
+            activateOutside();
+            for (int retry = 0; IsMenuVisible && !transition.AtRest && retry < 100; retry++)
+                await Task.Delay(20);
+            if (!IsMenuVisible || !transition.AtRest)
+                throw new InvalidOperationException("The Start Menu dismissed during its foreground handoff.");
+        }
+
+        ShowMenu();
+        if (!OwnsForeground(GetForegroundWindow()))
+            throw new InvalidOperationException("The Start Menu did not acquire foreground focus.");
+        activateOutside();
+        for (int retry = 0; AppWindow.IsVisible && retry < 100; retry++)
+            await Task.Delay(20);
+        if (AppWindow.IsVisible)
+            throw new InvalidOperationException("The Start Menu stayed open after losing foreground focus.");
+    }
+
+    internal async Task VerifyAppFolderAsync(AppEntry fixture)
     {
         VerifyRecentGroups("RecentlyAdded");
         if (Applications.Items.OfType<StartMenuAppRow>().SingleOrDefault(row => row.Entry.IsFolder) is not { } folder)
@@ -193,16 +287,45 @@ public sealed partial class StartMenuWindow : Window
         ToggleAppFolder(folder);
         if (!Applications.Items.OfType<StartMenuAppRow>().Any(row => row.Entry == fixture && row.Depth == 1))
             throw new InvalidOperationException("The Start Menu did not expand the app folder.");
-        RefreshCatalog(fixture.Name);
+        await EnterSearchAsync(fixture.Name);
         VerifyRecentGroups();
         if (Applications.Items.Count != 1 || Applications.Items[0] is not StartMenuAppRow { Depth: 0 } result || result.Entry != fixture)
             throw new InvalidOperationException("Start Menu search missed the nested app.");
-        RefreshCatalog("");
+        await EnterSearchAsync("");
         VerifyRecentGroups("RecentlyAdded");
         var expanded = Applications.Items.OfType<StartMenuAppRow>().Single(row => row.Entry.IsFolder);
         ToggleAppFolder(expanded);
         if (Applications.Items.OfType<StartMenuAppRow>().Any(row => row.Depth > 0))
             throw new InvalidOperationException("The Start Menu did not collapse the app folder.");
+    }
+
+    internal async Task VerifySearchResetAsync(AppEntry fixture)
+    {
+        await EnterSearchAsync(fixture.Name);
+        AppZoom.IsZoomedInViewActive = false;
+        HideMenu();
+        VerifyUnfiltered();
+
+        // The hidden window can still receive a late update before the next open.
+        await EnterSearchAsync(fixture.Name);
+        ShowMenu();
+        VerifyUnfiltered();
+
+        void VerifyUnfiltered()
+        {
+            if (Search.Text.Length != 0 || !AppZoom.IsZoomedInViewActive ||
+                !Applications.Items.OfType<StartMenuAppRow>().Any(row => row.Entry.IsFolder) ||
+                RenderedTileGroupCount == 0)
+                throw new InvalidOperationException("The Start Menu retained search state across close or reopen.");
+        }
+    }
+
+    private async Task EnterSearchAsync(string query)
+    {
+        Search.Text = query;
+        for (int retry = 0; appliedQuery != query && retry < 50; retry++)
+            await Task.Delay(20);
+        if (appliedQuery != query) throw new InvalidOperationException("The Start Menu did not apply the search query.");
     }
 
     internal void VerifyRecentGroups(params string[] expected)
@@ -250,6 +373,7 @@ public sealed partial class StartMenuWindow : Window
 
     private void RefreshCatalog(string text)
     {
+        appliedQuery = text;
         RefreshAppList(text);
         RenderTiles();
     }
@@ -266,7 +390,8 @@ public sealed partial class StartMenuWindow : Window
             if (appearance.ShowRecentlyUsed) AddRecentGroup("RecentlyUsed", session.RecentlyUsed());
         }
 
-        var entries = text.Length == 0 ? session.Catalog : session.Apps.Where(app => Matches(app.Name, text));
+        var entries = text.Length == 0 ? session.Catalog : StartMenuSearch.FindApps(
+            session.Apps, session.Layout.Groups.SelectMany(group => group.Tiles), text, presentation.Language);
         groups.AddRange(entries
             .OrderBy(app => app.SortName, StringComparer.CurrentCultureIgnoreCase)
             .GroupBy(app => app.SortLetter)
@@ -289,9 +414,15 @@ public sealed partial class StartMenuWindow : Window
 
     private void ToggleRecentSection(object sender, RoutedEventArgs args)
     {
-        if (sender is not Button { DataContext: StartMenuAppGroup { Section: { } section } }) return;
-        if (!expandedRecentSections.Add(section)) expandedRecentSections.Remove(section);
-        RefreshAppList();
+        if (sender is not Button { DataContext: StartMenuAppGroup { Section: { } section } group }) return;
+        var candidates = section == "RecentlyAdded" ? RecentAppLists.Added(session.Apps) : session.RecentlyUsed();
+        bool expanded = expandedRecentSections.Add(section);
+        if (!expanded) expandedRecentSections.Remove(section);
+        int count = expanded ? RecentAppLists.ExpandedCount : RecentAppLists.CollapsedCount;
+        while (group.Count > count) group.RemoveAt(group.Count - 1);
+        foreach (var row in AppRows(candidates.Take(count).Skip(group.Count), section, 0))
+            group.Add(row);
+        group.ExpandLabel = Text(expanded ? "Collapse" : "Expand");
     }
 
     private IEnumerable<StartMenuAppRow> AppRows(IEnumerable<AppEntry> entries, string parent, int depth)
@@ -308,13 +439,28 @@ public sealed partial class StartMenuWindow : Window
 
     private void ToggleAppFolder(StartMenuAppRow folder)
     {
-        if (!expandedAppFolders.Add(folder.Path)) expandedAppFolders.Remove(folder.Path);
-        RefreshCatalog(Search.Text.Trim());
+        if (apps.Source is not List<StartMenuAppGroup> groups ||
+            groups.FirstOrDefault(group => group.Contains(folder)) is not { } group) return;
+
+        bool expanded = expandedAppFolders.Add(folder.Path);
+        if (!expanded) expandedAppFolders.Remove(folder.Path);
+        folder.Expanded = expanded;
+        int index = group.IndexOf(folder) + 1;
+        if (expanded)
+        {
+            foreach (var child in AppRows(folder.Entry.Children, folder.Path, folder.Depth + 1))
+                group.Insert(index++, child);
+        }
+        else
+        {
+            while (index < group.Count && group[index].Depth > folder.Depth) group.RemoveAt(index);
+        }
     }
 
     internal void RefreshLayout()
     {
         tileVisuals.PrepareIcons(session.Layout.Groups, appsByTarget);
+        if (Search.Text.Trim().Length > 0) RefreshAppList();
         RenderTiles();
     }
 
@@ -326,8 +472,8 @@ public sealed partial class StartMenuWindow : Window
         foreach (var folder in session.Layout.Groups.SelectMany(group => group.Tiles).Where(tile => tile.IsTileFolder))
             folder.IsFolderExpanded = folder.Id == openedFolder;
         string filter = Search.Text.Trim();
-        var visible = session.Layout.Groups.Where(group => filter.Length == 0 || group.Tiles.Any(tile =>
-            Matches(tile.Name, filter) || tile.FolderTiles.Any(child => Matches(child.Name, filter))));
+        var visible = session.Layout.Groups.Where(group => filter.Length == 0 ||
+            group.Tiles.Any(tile => StartMenuSearch.MatchesTile(tile, filter)));
         foreach (var row in visible.GroupBy(group => group.GroupRow).OrderBy(group => group.Key))
         {
             var rowCanvas = new Canvas
@@ -410,8 +556,7 @@ public sealed partial class StartMenuWindow : Window
         canvas.Drop += (_, args) => DropOnGroup(group, canvas, args);
         foreach (var tile in group.Tiles)
         {
-            if (filter.Length > 0 && !Matches(tile.Name, filter) &&
-                !tile.FolderTiles.Any(child => Matches(child.Name, filter))) continue;
+            if (!StartMenuSearch.MatchesTile(tile, filter)) continue;
             var button = TileButton(group, tile);
             Canvas.SetLeft(button, Win10TileMetrics.Left(tile.Column));
             Canvas.SetTop(button, tile.DisplayTop);
@@ -440,7 +585,7 @@ public sealed partial class StartMenuWindow : Window
                     Run(() => session.DropOnTile(source.Group, source.Folder, group, source.Tile, expanded, (column, row)));
                 else if (draggedApp is { } app) Run(() => session.DropAppOnTile(app, group, expanded, (column, row)));
             };
-            foreach (var child in expanded.FolderTiles.Where(tile => Matches(tile.Name, filter)))
+            foreach (var child in expanded.FolderTiles.Where(tile => StartMenuSearch.MatchesTile(tile, filter)))
             {
                 var button = TileButton(group, child, expanded);
                 Canvas.SetLeft(button, Win10TileMetrics.Left(child.Column));
@@ -953,7 +1098,13 @@ public sealed partial class StartMenuWindow : Window
         Workspace.ChangeView(Workspace.HorizontalOffset + x, Workspace.VerticalOffset + y, null, true);
     }
 
-    private void SearchChanged(object sender, TextChangedEventArgs args) => RefreshCatalog(Search.Text.Trim());
+    private void SearchChanged(object sender, TextChangedEventArgs args) => ApplySearchQuery();
+
+    private void ApplySearchQuery()
+    {
+        string query = Search.Text.Trim();
+        if (query != appliedQuery) RefreshCatalog(query);
+    }
     private void OpenSettings(object sender, RoutedEventArgs args) { HideMenu(); settings(); }
 
     private void UpdateAppMenu(ListViewBase sender, ContainerContentChangingEventArgs args)
@@ -1039,9 +1190,6 @@ public sealed partial class StartMenuWindow : Window
     }
 
     private string Text(string key) => presentation.Text("StartMenu_" + key);
-    private static bool Matches(string name, string text) =>
-        text.Length == 0 || name.Contains(text, StringComparison.CurrentCultureIgnoreCase);
-
     private static SolidColorBrush? TryBrush(string value)
     {
         if (!value.StartsWith('#') || value.Length is not (7 or 9) ||

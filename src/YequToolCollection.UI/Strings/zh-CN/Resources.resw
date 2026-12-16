@@ -2388,4 +2388,139 @@
   <data name="ScreenshotClosePin" xml:space="preserve">
     <value>关闭贴图</value>
   </data>
+  <data name="ScreenshotSilentFullscreen" xml:space="preserve">
+    <value>静默全屏截图</value>
+  </data>
+  <data name="ScreenshotSilentFullscreenHotkey" xml:space="preserve">
+    <value>静默全屏截图快捷键</value>
+  </data>
+  <data name="ScreenshotSilentFullscreenSaveFolder" xml:space="preserve">
+    <value>保存文件夹（静默截图与录屏共用，留空使用默认目录）</value>
+  </data>
+  <data name="ScreenshotSilentFullscreenCopy" xml:space="preserve">
+    <value>同时复制到剪贴板</value>
+  </data>
+  <data name="ScreenshotSilentFullscreenIndicator" xml:space="preserve">
+    <value>截图完成时在边角显示状态提示</value>
+  </data>
+  <data name="ScreenshotPickColor" xml:space="preserve">
+    <value>取色</value>
+  </data>
+  <data name="ScreenshotPickColorHint" xml:space="preserve">
+    <value>点击图片像素取色并自动复制 HEX 值，右键或 Esc 退出</value>
+  </data>
+  <data name="ScreenshotColorCopied" xml:space="preserve">
+    <value>已复制颜色 {0}</value>
+  </data>
+  <data name="ScreenshotRecordRegion" xml:space="preserve">
+    <value>区域录屏（3秒后开始）</value>
+  </data>
+  <data name="ScreenshotRecordFullscreen" xml:space="preserve">
+    <value>全屏录屏</value>
+  </data>
+  <data name="ScreenshotStopRecording" xml:space="preserve">
+    <value>停止录屏</value>
+  </data>
+  <data name="ScreenshotRecording" xml:space="preserve">
+    <value>屏幕录制</value>
+  </data>
+  <data name="ScreenshotRecordHotkey" xml:space="preserve">
+    <value>全屏录屏快捷键（开始 / 停止）</value>
+  </data>
+  <data name="ScreenshotRecordFrameRate" xml:space="preserve">
+    <value>录屏帧率（FPS）</value>
+  </data>
+  <data name="ScreenshotRecordCursor" xml:space="preserve">
+    <value>录制鼠标指针</value>
+  </data>
+  <data name="ScreenshotRecordSystemAudio" xml:space="preserve">
+    <value>录制系统声音（游戏 / 媒体音频）</value>
+  </data>
+  <data name="ScreenshotRecordMicrophone" xml:space="preserve">
+    <value>录制麦克风</value>
+  </data>
+  <data name="ScreenshotRecordIndicator" xml:space="preserve">
+    <value>全屏录屏时在边角显示录制提示点</value>
+  </data>
+  <data name="ScreenshotRecordCountdown" xml:space="preserve">
+    <value>{0} 秒后开始录屏…</value>
+  </data>
+  <data name="ScreenshotRecordStartNow" xml:space="preserve">
+    <value>立即开始</value>
+  </data>
+  <data name="ScreenshotRecordPause" xml:space="preserve">
+    <value>暂停</value>
+  </data>
+  <data name="ScreenshotRecordResume" xml:space="preserve">
+    <value>继续</value>
+  </data>
+  <data name="ScreenshotRecordStop" xml:space="preserve">
+    <value>停止并保存</value>
+  </data>
+  <data name="ScreenshotRecordDiscard" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="ScreenshotRecordSaved" xml:space="preserve">
+    <value>录屏已保存</value>
+  </data>
+  <data name="ScreenshotExportGif" xml:space="preserve">
+    <value>导出 GIF</value>
+  </data>
+  <data name="ScreenshotExportingGif" xml:space="preserve">
+    <value>正在导出 GIF，请稍候…</value>
+  </data>
+  <data name="ScreenshotGifExported" xml:space="preserve">
+    <value>已导出 GIF：{0}</value>
+  </data>
+  <data name="ScreenshotOpenFolder" xml:space="preserve">
+    <value>打开文件夹</value>
+  </data>
+  <data name="ScreenshotRecordingBusy" xml:space="preserve">
+    <value>已有录屏任务正在进行中</value>
+  </data>
+  <data name="ScreenshotClose" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="ScreenshotRecordCodec" xml:space="preserve">
+    <value>视频编码格式</value>
+  </data>
+  <data name="ScreenshotRecordCodecH264" xml:space="preserve">
+    <value>H.264 / AVC（兼容性最佳，默认）</value>
+  </data>
+  <data name="ScreenshotRecordCodecHevc" xml:space="preserve">
+    <value>H.265 / HEVC（同码率更清晰，不支持时自动回退 H.264）</value>
+  </data>
+  <data name="ScreenshotRecordQuality" xml:space="preserve">
+    <value>录屏画质与码率预设</value>
+  </data>
+  <data name="ScreenshotRecordQualityStandard" xml:space="preserve">
+    <value>标准（体积小巧）</value>
+  </data>
+  <data name="ScreenshotRecordQualityHigh" xml:space="preserve">
+    <value>高清（推荐，文字锐利）</value>
+  </data>
+  <data name="ScreenshotRecordQualityUltra" xml:space="preserve">
+    <value>极清（高码率无感压制）</value>
+  </data>
+  <data name="ScreenshotRecordQualityCustom" xml:space="preserve">
+    <value>自定义码率</value>
+  </data>
+  <data name="ScreenshotRecordBitrate" xml:space="preserve">
+    <value>自定义视频码率（Mbps，2 - 100）</value>
+  </data>
+  <data name="ScreenshotRecordQualityHintStandard" xml:space="preserve">
+    <value>根据分辨率与帧率自动匹配轻量码率（2K 60fps 约 16 Mbps），适合长时间日常录制。</value>
+  </data>
+  <data name="ScreenshotRecordQualityHintHigh" xml:space="preserve">
+    <value>默认推荐（H.264 High + BT.709）：2K 60fps 自动匹配约 32 Mbps，文字与游戏画面清晰锐利。</value>
+  </data>
+  <data name="ScreenshotRecordQualityHintUltra" xml:space="preserve">
+    <value>追求极高画质（2K 60fps 自动匹配约 55 Mbps，4K 最高 70 Mbps），适合高速运动或精细画面。</value>
+  </data>
+  <data name="ScreenshotRecordQualityHintCustom" xml:space="preserve">
+    <value>手动固定目标平均码率（最高峰值 1.5 倍），数值越高画质越清晰、文件体积越大。</value>
+  </data>
+  <data name="DetailLinkHint" xml:space="preserve">
+    <value>Ctrl + 左键粘贴网址，中键在默认浏览器打开</value>
+  </data>
 </root>

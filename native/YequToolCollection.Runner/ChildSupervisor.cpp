@@ -7,7 +7,10 @@ namespace yequ
     {
         if (!job_) Win32Error("CreateJobObject");
         JOBOBJECT_EXTENDED_LIMIT_INFORMATION policy{};
-        policy.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
+        // Allow user-launched external apps (Start Menu, Yanzi, browsers, etc.) spawned by UIHost
+        // to break away automatically so stopping or updating Runner never kills unrelated apps.
+        policy.BasicLimitInformation.LimitFlags =
+            JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE | JOB_OBJECT_LIMIT_SILENT_BREAKAWAY_OK;
         if (!SetInformationJobObject(job_.get(), JobObjectExtendedLimitInformation, &policy, sizeof(policy)))
             Win32Error("SetInformationJobObject");
     }

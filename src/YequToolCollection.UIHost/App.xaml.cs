@@ -42,6 +42,8 @@ public partial class App : Application
     private readonly SemaphoreSlim moduleChanges = new(1);
     private IDisposable? startMenuGesture;
     private IDisposable? screenshotShortcut;
+    private IDisposable? screenshotSilentFullscreenShortcut;
+    private IDisposable? screenshotRecordShortcut;
     private bool startMenuPaused => preferences.IsPaused("startmenu");
     private ContentControl? clipboardSettingsHost;
     private ClipboardSettingsPage? clipboardSettings;
@@ -59,7 +61,8 @@ public partial class App : Application
     protected override async void OnLaunched(LaunchActivatedEventArgs args)
     {
         var commandLine = Environment.GetCommandLineArgs()[1..];
-        string? receipt = commandLine is ["--winui-smoke", var path] ? path : null;
+        bool startMenuSmoke = commandLine is ["--startmenu-smoke", _];
+        string? receipt = commandLine is ["--winui-smoke" or "--startmenu-smoke", var path] ? path : null;
         try
         {
             int profileIndex = Array.IndexOf(commandLine, "--profile");
@@ -77,6 +80,7 @@ public partial class App : Application
             presentation.Apply(preferences.Theme, preferences.Language);
             windows = new(presentation);
             screenshots = new(profile, presentation);
+            screenshots.RecordingStateChanged += OnRecordingStateChanged;
             startMenu = new(profile, presentation, () => OpenSettings("startmenu"));
             if (startMenuPaused) startMenu.SetPaused(true);
 
@@ -102,7 +106,7 @@ public partial class App : Application
             runner = new(RunnerClient.CurrentPipeName());
             await InitializeYanziAsync();
             OpenSettings(commandLine.Contains("--about") ? "about" : "general");
-            if (receipt != null && !settings!.DispatcherQueue.TryEnqueue(() => _ = CompleteSmokeAsync(receipt)))
+            if (receipt != null && !settings!.DispatcherQueue.TryEnqueue(() => _ = CompleteSmokeAsync(receipt, startMenuSmoke)))
                 throw new InvalidOperationException("The WinUI dispatcher stopped during startup.");
         }
         catch (Exception error)
@@ -247,6 +251,10 @@ public partial class App : Application
                 case "screenshot" when paused:
                     screenshotShortcut?.Dispose();
                     screenshotShortcut = null;
+                    screenshotSilentFullscreenShortcut?.Dispose();
+                    screenshotSilentFullscreenShortcut = null;
+                    screenshotRecordShortcut?.Dispose();
+                    screenshotRecordShortcut = null;
                     await screenshots!.CancelAsync();
                     break;
                 case "screenshot":
@@ -277,14 +285,30 @@ public partial class App : Application
 
     private void RegisterScreenshotShortcut()
     {
-        if (input is null || screenshotShortcut != null || screenshotPaused || closing) return;
-        try
+        if (input is null || screenshotPaused || closing) return;
+        if (screenshotShortcut == null)
         {
-            screenshotShortcut = BindScreenshot(screenshots!.Module.Settings);
+            try { screenshotShortcut = BindScreenshot(screenshots!.Module.Settings); }
+            catch (InvalidOperationException error)
+            {
+                Trace.TraceWarning("Screenshot shortcut unavailable: {0}", error.Message);
+            }
         }
-        catch (InvalidOperationException error)
+        if (screenshotSilentFullscreenShortcut == null)
         {
-            Trace.TraceWarning("Screenshot shortcut unavailable: {0}", error.Message);
+            try { screenshotSilentFullscreenShortcut = BindSilentFullscreenScreenshot(screenshots!.Module.Settings); }
+            catch (InvalidOperationException error)
+            {
+                Trace.TraceWarning("Silent fullscreen screenshot shortcut unavailable: {0}", error.Message);
+            }
+        }
+        if (screenshotRecordShortcut == null)
+        {
+            try { screenshotRecordShortcut = BindRecordFullscreenScreenshot(screenshots!.Module.Settings); }
+            catch (InvalidOperationException error)
+            {
+                Trace.TraceWarning("Fullscreen recording shortcut unavailable: {0}", error.Message);
+            }
         }
     }
 
@@ -303,6 +327,22 @@ public partial class App : Application
             catch (Exception error) { Trace.TraceError(error.ToString()); }
         });
 
+    private IDisposable? BindSilentFullscreenScreenshot(ScreenshotSettings value) => value.SilentFullscreenHotkeyKey == 0 ? null :
+        input!.Register(value.SilentFullscreenHotkeyModifiers, value.SilentFullscreenHotkeyKey, async () =>
+        {
+            try { await ActivateScreenshotAsync(new("ActivateModule", "screenshot", "capture-silent-fullscreen")); }
+            catch (OperationCanceledException) when (closing) { }
+            catch (Exception error) { Trace.TraceError(error.ToString()); }
+        });
+
+    private IDisposable? BindRecordFullscreenScreenshot(ScreenshotSettings value) => value.RecordFullscreenHotkeyKey == 0 ? null :
+        input!.Register(value.RecordFullscreenHotkeyModifiers, value.RecordFullscreenHotkeyKey, async () =>
+        {
+            try { await ActivateScreenshotAsync(new("ActivateModule", "screenshot", "record-fullscreen")); }
+            catch (OperationCanceledException) when (closing) { }
+            catch (Exception error) { Trace.TraceError(error.ToString()); }
+        });
+
     private async Task ActivateScreenshotAsync(Wire.Activation command)
     {
         if (closing || screenshotPaused) return;
@@ -311,15 +351,24 @@ public partial class App : Application
             OpenSettings("screenshot");
             return;
         }
+        if (command.Command == "record-fullscreen")
+        {
+            CaptureTarget? recordTarget = Freeze() is { } frozenRecord
+                ? new(frozenRecord.Handle, frozenRecord.ProcessId) : null;
+            try { await screenshots!.ToggleFullscreenRecordingAsync(recordTarget, lifetime.Token); }
+            catch (Exception error) when (!closing) { Trace.TraceError(error.ToString()); }
+            return;
+        }
         if (ScreenshotModule.GetMode(command.Command ?? "open") is not { } mode ||
             screenshots!.IsCapturing)
             return;
-        CaptureTarget? target = mode == CaptureMode.FocusedWindow && Freeze() is { } frozen
+        CaptureTarget? target = mode is CaptureMode.FocusedWindow or CaptureMode.SilentFullscreen && Freeze() is { } frozen
             ? new(frozen.Handle, frozen.ProcessId) : null;
         try { await screenshots.CaptureAsync(mode, target, lifetime.Token); }
         catch (Exception error) when (!closing)
         {
             Trace.TraceError(error.ToString());
+            if (mode == CaptureMode.SilentFullscreen) return;
             OpenSettings("screenshot");
             settings!.Report(error.Message);
         }
@@ -340,6 +389,12 @@ public partial class App : Application
             startMenuGesture = null;
         }
         if (!runnerSmoke) await startMenu!.UpdateShellIntegrationAsync(enabled, distribution);
+    }
+
+    private async void OnRecordingStateChanged()
+    {
+        try { await PublishTrayAsync(); }
+        catch (Exception error) { Trace.TraceWarning("Could not refresh tray state: {0}", error.Message); }
     }
 
     private Task PublishTrayAsync()
@@ -365,6 +420,12 @@ public partial class App : Application
             Pause: new("yanzi", !yanziPaused), Checked: yanziPaused));
         foreach (var (command, label) in ScreenshotSession.CaptureCommands)
             actions.Add(new(presentation.Text(label), new("ActivateModule", "screenshot", command), Enabled: !screenshotPaused));
+        bool isRecording = screenshots?.IsRecording == true;
+        actions.Add(new(
+            presentation.Text(isRecording ? "ScreenshotStopRecording" : "ScreenshotRecordFullscreen"),
+            new("ActivateModule", "screenshot", "record-fullscreen"),
+            Enabled: !screenshotPaused,
+            Checked: isRecording));
         return RequestAsync("tray.replace", new Wire.TrayConfiguration(actions, "YequToolCollection",
             new(presentation.Text("Settings"), presentation.Text("About"), presentation.Text("Exit"))));
     }
@@ -538,31 +599,93 @@ public partial class App : Application
         await PublishTrayAsync();
     }
 
-    private FrameworkElement CreateScreenshotRoute() =>
-        screenshotSettings = new(settings!, screenshots!.Module.Settings, screenshots.Module.Settings.HotkeyKey != 0 && input != null && screenshotShortcut == null && !screenshotPaused);
+    private FrameworkElement CreateScreenshotRoute()
+    {
+        var current = screenshots!.Module.Settings;
+        bool activeInput = input != null && !screenshotPaused;
+        bool mainBusy = current.HotkeyKey != 0 && activeInput && screenshotShortcut == null;
+        bool silentBusy = current.SilentFullscreenHotkeyKey != 0 && activeInput && screenshotSilentFullscreenShortcut == null;
+        bool recordBusy = current.RecordFullscreenHotkeyKey != 0 && activeInput && screenshotRecordShortcut == null;
+        return screenshotSettings = new(settings!, current, mainBusy, silentBusy, recordBusy);
+    }
 
     private async Task ApplyScreenshotAsync(CancellationToken token)
     {
         if (screenshotSettings is not { } page) return;
         var next = await page.PrepareAsync();
+        static bool SameHotkey(uint modA, uint keyA, uint modB, uint keyB) =>
+            keyA != 0 && keyB != 0 && keyA == keyB && modA == modB;
+
+        if (SameHotkey(next.HotkeyModifiers, next.HotkeyKey, next.SilentFullscreenHotkeyModifiers, next.SilentFullscreenHotkeyKey) ||
+            SameHotkey(next.HotkeyModifiers, next.HotkeyKey, next.RecordFullscreenHotkeyModifiers, next.RecordFullscreenHotkeyKey) ||
+            SameHotkey(next.SilentFullscreenHotkeyModifiers, next.SilentFullscreenHotkeyKey, next.RecordFullscreenHotkeyModifiers, next.RecordFullscreenHotkeyKey))
+            throw new InvalidOperationException(presentation.Text("ScreenshotHotkeyBusy"));
+
         var previous = screenshots!.Module.Settings;
+        bool mainChanged = next.HotkeyModifiers != previous.HotkeyModifiers || next.HotkeyKey != previous.HotkeyKey;
+        bool silentChanged = next.SilentFullscreenHotkeyModifiers != previous.SilentFullscreenHotkeyModifiers ||
+            next.SilentFullscreenHotkeyKey != previous.SilentFullscreenHotkeyKey;
+        bool recordChanged = next.RecordFullscreenHotkeyModifiers != previous.RecordFullscreenHotkeyModifiers ||
+            next.RecordFullscreenHotkeyKey != previous.RecordFullscreenHotkeyKey;
+
+        bool rebindMain = input != null && !screenshotPaused && (screenshotShortcut == null || mainChanged);
+        bool rebindSilent = input != null && !screenshotPaused && (screenshotSilentFullscreenShortcut == null || silentChanged);
+        bool rebindRecord = input != null && !screenshotPaused && (screenshotRecordShortcut == null || recordChanged);
+        int rebindCount = (rebindMain ? 1 : 0) + (rebindSilent ? 1 : 0) + (rebindRecord ? 1 : 0);
+        bool swapped = rebindCount >= 2;
+
         IDisposable? replacement = null;
-        if (input != null && !screenshotPaused && (screenshotShortcut == null ||
-            next.HotkeyModifiers != previous.HotkeyModifiers || next.HotkeyKey != previous.HotkeyKey))
+        IDisposable? silentReplacement = null;
+        IDisposable? recordReplacement = null;
+        if (swapped)
         {
-            try { replacement = BindScreenshot(next); }
-            catch (InvalidOperationException error)
-            {
-                throw new InvalidOperationException(presentation.Text("ScreenshotHotkeyBusy"), error);
-            }
+            if (rebindMain) { screenshotShortcut?.Dispose(); screenshotShortcut = null; }
+            if (rebindSilent) { screenshotSilentFullscreenShortcut?.Dispose(); screenshotSilentFullscreenShortcut = null; }
+            if (rebindRecord) { screenshotRecordShortcut?.Dispose(); screenshotRecordShortcut = null; }
         }
+
+        try
+        {
+            if (rebindMain) replacement = BindScreenshot(next);
+            if (rebindSilent) silentReplacement = BindSilentFullscreenScreenshot(next);
+            if (rebindRecord) recordReplacement = BindRecordFullscreenScreenshot(next);
+        }
+        catch (InvalidOperationException error)
+        {
+            replacement?.Dispose();
+            silentReplacement?.Dispose();
+            recordReplacement?.Dispose();
+            if (swapped) RegisterScreenshotShortcut();
+            throw new InvalidOperationException(presentation.Text("ScreenshotHotkeyBusy"), error);
+        }
+
         try { await screenshots.Module.UpdateSettingsAsync(next, token); }
-        catch { replacement?.Dispose(); throw; }
+        catch
+        {
+            replacement?.Dispose();
+            silentReplacement?.Dispose();
+            recordReplacement?.Dispose();
+            if (swapped) RegisterScreenshotShortcut();
+            throw;
+        }
+
         if (replacement != null || next.HotkeyKey == 0)
         {
             screenshotShortcut?.Dispose();
             if (closing || screenshotPaused) replacement?.Dispose();
             else screenshotShortcut = replacement;
+        }
+        if (silentReplacement != null || next.SilentFullscreenHotkeyKey == 0)
+        {
+            screenshotSilentFullscreenShortcut?.Dispose();
+            if (closing || screenshotPaused) silentReplacement?.Dispose();
+            else screenshotSilentFullscreenShortcut = silentReplacement;
+        }
+        if (recordReplacement != null || next.RecordFullscreenHotkeyKey == 0)
+        {
+            screenshotRecordShortcut?.Dispose();
+            if (closing || screenshotPaused) recordReplacement?.Dispose();
+            else screenshotRecordShortcut = recordReplacement;
         }
         page.Applied(next);
     }
@@ -582,7 +705,7 @@ public partial class App : Application
         await PublishTrayAsync();
     }
 
-    private async Task CompleteSmokeAsync(string receipt)
+    private async Task CompleteSmokeAsync(string receipt, bool startMenuSmoke)
     {
         try
         {
@@ -590,6 +713,14 @@ public partial class App : Application
             nint handle = WinRT.Interop.WindowNative.GetWindowHandle(window);
             if (handle == 0 || !IsWindowVisible(handle) || RuntimeInformation.ProcessArchitecture != Architecture.X64)
                 throw new InvalidOperationException("The x64 WinUI settings window did not become visible.");
+
+            if (startMenuSmoke)
+            {
+                await VerifyStartMenuSmokeAsync(receipt, window);
+                File.WriteAllLines(receipt, StartMenuSmokeResults);
+                await StopAsync(0);
+                return;
+            }
             var titles = new List<string>();
             foreach (string language in new[] { "en", "zh", "tw" })
             {
@@ -635,21 +766,7 @@ public partial class App : Application
                     heading.Text != presentation.Text(titleKey) || heading.Text == titleKey)
                     throw new InvalidOperationException($"The WinUI settings route did not load: {section}.");
             }
-            await Task.Run(() => VerifyStartMenuBackup(Path.Combine(Path.GetDirectoryName(Path.GetFullPath(receipt))!, "startmenu-fixture")));
-            string menuProfile = Path.Combine(profile, "startmenu-window-fixture");
-            Directory.CreateDirectory(menuProfile);
-            string tileImage = Path.Combine(menuProfile, "tile.png");
-            File.WriteAllBytes(tileImage, Convert.FromBase64String(
-                "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jR0sAAAAASUVORK5CYII="));
-            new TileLayoutStore(Path.Combine(menuProfile, "startmenu")).Save(new()
-            {
-                Groups = [new() { Name = "Fixture", Tiles = [new()
-                {
-                    Name = "Pinned", LaunchTarget = "shell:AppsFolder", IconPath = tileImage, BackgroundImagePath = tileImage
-                }] }]
-            });
-            await using (var menu = new StartMenuSession(menuProfile, presentation, () => { }))
-                await menu.VerifyWindowAsync(AppEntry.Application("Fixture app", "shell:AppsFolder", DateTime.Now));
+            await VerifyStartMenuSmokeAsync(receipt, window);
             await yanzi!.ActivateAsync("settings", lifetime.Token);
             if (window.CurrentPage is not YanziSettingsPage)
                 throw new InvalidOperationException("Yanzi settings did not open inside the host window.");
@@ -680,10 +797,7 @@ public partial class App : Application
                 "Clipboard toolbar clear passed cancellation and confirmation for untagged and tag-scoped history, and dismissed a pending dialog on hide.",
                 "Clipboard previews marked a missing file and rendered rich text without embedded markup.",
                 "Clipboard history docked to both edges and restored its saved position.",
-                "Start Menu settings and backup loaded. Tile and appearance backup restored.",
-                "Start Menu expanded and collapsed an app folder and found its nested app through search.",
-                "Start Menu displayed its applications and tiles, persisted a group move and tile edit, and loaded both tile images.",
-                "Start Menu layout commands created a folder, repositioned a child, and persisted both children outside the removed folder.",
+                .. StartMenuSmokeResults,
                 "Yanzi settings opened inside UIHost and the packaged ScriptHost executed a fixture extension.",
                 "Screenshot opened localized WinUI settings and exported a fixture PNG."]);
             await StopAsync(0);
@@ -693,6 +807,35 @@ public partial class App : Application
             File.WriteAllText(receipt, error.ToString());
             await StopAsync(1);
         }
+    }
+
+    private static readonly string[] StartMenuSmokeResults =
+    [
+        "Start Menu settings and backup loaded. Tile and appearance backup restored.",
+        "Start Menu expanded and collapsed an app folder and found its nested app through search.",
+        "Start Menu reset search across close and reopen and preserved the navigation rail scroll offset.",
+        "Start Menu stayed open through its foreground handoff and dismissed after losing established focus.",
+        "Start Menu displayed its applications and tiles, persisted a group move and tile edit, and loaded both tile images.",
+        "Start Menu layout commands created a folder, repositioned a child, and persisted both children outside the removed folder.",
+    ];
+
+    private async Task VerifyStartMenuSmokeAsync(string receipt, Window window)
+    {
+        await Task.Run(() => VerifyStartMenuBackup(Path.Combine(Path.GetDirectoryName(Path.GetFullPath(receipt))!, "startmenu-fixture")));
+        string menuProfile = Path.Combine(profile, "startmenu-window-fixture");
+        Directory.CreateDirectory(menuProfile);
+        string tileImage = Path.Combine(menuProfile, "tile.png");
+        File.WriteAllBytes(tileImage, Convert.FromBase64String(
+            "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jR0sAAAAASUVORK5CYII="));
+        new TileLayoutStore(Path.Combine(menuProfile, "startmenu")).Save(new()
+        {
+            Groups = [new() { Name = "Fixture", Tiles = [new()
+            {
+                Name = "Pinned", LaunchTarget = "shell:AppsFolder", IconPath = tileImage, BackgroundImagePath = tileImage
+            }] }]
+        });
+        await using (var menu = new StartMenuSession(menuProfile, presentation, () => { }))
+            await menu.VerifyWindowAsync(AppEntry.Application("Fixture app", "shell:AppsFolder", DateTime.Now), window.Activate);
     }
 
     private async Task VerifyClipboardProfileSwitchAsync(string scratch)
@@ -758,6 +901,8 @@ public partial class App : Application
         closing = true;
         input?.Close();
         screenshotShortcut?.Dispose();
+        screenshotSilentFullscreenShortcut?.Dispose();
+        screenshotRecordShortcut?.Dispose();
         startMenuGesture?.Dispose();
         lifetime.Cancel();
         try

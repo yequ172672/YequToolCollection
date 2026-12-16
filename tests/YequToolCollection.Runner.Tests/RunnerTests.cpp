@@ -108,6 +108,44 @@ namespace
         key(VK_LWIN, true);
         state.CancelCandidate();
         Check(!key(VK_LWIN, false, false, true).suppress, "recording must pass");
+
+        // Typing rollover: previous non-modifier key still down when Win is pressed.
+        key('A', true);
+        Check(!key(VK_LWIN, true).suppress, "rollover Win-down must pass");
+        Check(!key('A', false).suppress, "rollover prior key release must pass");
+        const auto rollover = key(VK_LWIN, false);
+        Check(rollover.suppress && rollover.maskWinRelease && rollover.activate == Gesture::BareWin,
+            "typing rollover must still trigger bare Win");
+
+        // Stuck Win key (e.g. missed keyup during Win+L / UAC) reconciled to physical up state.
+        key(VK_LWIN, true);
+        key('L', true);
+        state.Reconcile([](unsigned) { return false; });
+        const auto plainV = key('V', true);
+        Check(!plainV.suppress && !plainV.activate, "plain V after reconciled stuck Win+L must not fire Win+V");
+        key('V', false);
+        Check(!key(VK_LWIN, true).suppress, "new bare Win down after reconcile");
+        const auto afterStuckWin = key(VK_LWIN, false);
+        Check(afterStuckWin.suppress && afterStuckWin.maskWinRelease && afterStuckWin.activate == Gesture::BareWin,
+            "bare Win after reconciled stuck Win must still intercept");
+
+        // Stuck non-Win modifier (e.g. VK_LMENU) reconciled to physical up state allows bare Win and Win+V.
+        key(VK_LMENU, true);
+        state.Reconcile([](unsigned) { return false; });
+        key(VK_LWIN, true);
+        const auto winVAfterAlt = key('V', true);
+        Check(winVAfterAlt.suppress && winVAfterAlt.activate == Gesture::WinV,
+            "Win+V after reconciled stuck Alt must work");
+        Check(key(VK_LWIN, false).maskWinRelease, "masked Win release before missed V-up");
+        // Missed 'V' up after Win released recovers on next key press.
+        Check(!key('K', true).suppress, "next non-V key clears stale consumedV");
+        key('K', false);
+        Check(!key('V', true).suppress, "plain V after consumedV recovery passes");
+        key('V', false);
+
+        state.Reset();
+        key(VK_LWIN, true);
+        Check(key(VK_LWIN, false).activate == Gesture::BareWin, "Reset restores clean bare Win");
     }
 
     void MouseGestures()

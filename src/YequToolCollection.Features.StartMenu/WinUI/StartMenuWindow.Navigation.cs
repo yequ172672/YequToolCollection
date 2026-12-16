@@ -28,14 +28,46 @@ public sealed partial class StartMenuWindow
     private void ToggleRail(object sender, RoutedEventArgs args)
     {
         Rail.Width = Rail.Width == 48 ? 256 : 48;
-        RefreshRail();
+        UpdateRailExpansion();
+    }
+
+    internal async Task VerifyRailExpansionAsync()
+    {
+        RailScroll.MaxHeight = 100;
+        try
+        {
+            Root.UpdateLayout();
+            var anchor = RailItems.Children.Last();
+            RailScroll.ChangeView(null, RailScroll.ScrollableHeight, null, disableAnimation: true);
+            for (int retry = 0; RailScroll.VerticalOffset == 0 && retry < 50; retry++)
+                await Task.Delay(20);
+            double offset = RailScroll.VerticalOffset;
+            if (offset == 0) throw new InvalidOperationException("The Start Menu rail fixture did not scroll.");
+            ToggleRail(RailToggle, new());
+            Root.UpdateLayout();
+            await Task.Delay(50);
+            if (Math.Abs(RailScroll.VerticalOffset - offset) > 1 ||
+                !ReferenceEquals(anchor, RailItems.Children.Last()))
+                throw new InvalidOperationException("Expanding the Start Menu rail moved its scroll anchor.");
+            ToggleRail(RailToggle, new());
+        }
+        finally { RailScroll.MaxHeight = double.PositiveInfinity; }
+    }
+
+    private void UpdateRailExpansion()
+    {
+        bool expanded = Rail.Width > 48;
+        Rail.Background = expanded ? (Brush)Application.Current.Resources["LayerFillColorDefaultBrush"] : null;
+        foreach (var button in RailItems.Children.OfType<Button>())
+        {
+            var row = (StackPanel)button.Content;
+            row.Children[1].Visibility = expanded ? Visibility.Visible : Visibility.Collapsed;
+        }
     }
 
     private void RefreshRail()
     {
         var preferences = new NavigationPreferencesStore(session.DataRoot).Load();
-        bool expanded = Rail.Width > 48;
-        Rail.Background = expanded ? (Brush)Application.Current.Resources["LayerFillColorDefaultBrush"] : null;
         AutomationProperties.SetName(RailToggle, Text("Start"));
         RailItems.Children.Clear();
         foreach (var (name, glyph, target) in NavigationItems)
@@ -48,7 +80,7 @@ public sealed partial class StartMenuWindow
                 icon.Children.Add(new PersonPicture { ProfilePicture = picture, Width = 20, Height = 20 });
             else icon.Children.Add(new FontIcon { Glyph = glyph, FontSize = 16 });
             row.Children.Add(icon);
-            if (expanded) row.Children.Add(new TextBlock { Text = title, VerticalAlignment = VerticalAlignment.Center });
+            row.Children.Add(new TextBlock { Text = title, VerticalAlignment = VerticalAlignment.Center });
             var button = new Button
             {
                 Content = row, Height = 48, Padding = new Thickness(0), HorizontalContentAlignment = HorizontalAlignment.Left,
@@ -62,6 +94,7 @@ public sealed partial class StartMenuWindow
             else button.Click += (_, _) => Launch(() => AppLauncher.LaunchShellTarget(title, target), title);
             RailItems.Children.Add(button);
         }
+        UpdateRailExpansion();
     }
 
     private MenuFlyout AccountMenu()

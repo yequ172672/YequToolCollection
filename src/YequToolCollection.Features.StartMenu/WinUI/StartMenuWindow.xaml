@@ -12,6 +12,11 @@
                 <SemanticZoom.ZoomedInView>
                     <ListView x:Name="Applications" IsItemClickEnabled="True" SelectionMode="None" ItemClick="LaunchApp"
                               CanDragItems="True" DragItemsStarting="AppDragStarting" DragItemsCompleted="DragFinished">
+                        <ListView.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <ItemsStackPanel ItemsUpdatingScrollMode="KeepScrollOffset" />
+                            </ItemsPanelTemplate>
+                        </ListView.ItemsPanel>
                         <ListView.ItemContainerStyle>
                             <Style TargetType="ListViewItem">
                                 <Setter Property="MinHeight" Value="36"/>
@@ -36,7 +41,7 @@
                             <DataTemplate x:DataType="local:StartMenuAppRow">
                                 <Grid Margin="{x:Bind Indent}" Height="36" ColumnDefinitions="32,*" ColumnSpacing="8">
                                     <Image Source="{x:Bind Icon}" Width="28" Height="28"/>
-                                    <FontIcon Visibility="{x:Bind ChevronVisibility}" Glyph="{x:Bind Glyph}" FontSize="12" AutomationProperties.AccessibilityView="Raw" />
+                                    <FontIcon Visibility="{x:Bind ChevronVisibility}" Glyph="{x:Bind Glyph, Mode=OneWay}" FontSize="12" AutomationProperties.AccessibilityView="Raw" />
                                     <TextBlock Grid.Column="1" VerticalAlignment="Center" Text="{x:Bind Name}" TextTrimming="CharacterEllipsis" />
                                 </Grid>
                             </DataTemplate>
@@ -62,7 +67,7 @@
                DragDelta="ResizeAppList"/>
         <Grid x:Name="Rail" Grid.ColumnSpan="2" Grid.RowSpan="2" HorizontalAlignment="Left" Width="48" RowDefinitions="48,*">
             <Button x:Name="RailToggle" HorizontalAlignment="Left" Width="48" Height="48" Style="{StaticResource SubtleButtonStyle}" Click="ToggleRail"><SymbolIcon Symbol="GlobalNavigationButton"/></Button>
-            <ScrollViewer Grid.Row="1" VerticalAlignment="Bottom" VerticalScrollBarVisibility="Hidden">
+            <ScrollViewer x:Name="RailScroll" Grid.Row="1" VerticalAlignment="Bottom" VerticalScrollBarVisibility="Hidden">
                 <StackPanel x:Name="RailItems"/>
             </ScrollViewer>
         </Grid>

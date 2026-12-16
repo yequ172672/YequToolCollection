@@ -2388,4 +2388,139 @@
   <data name="ScreenshotClosePin" xml:space="preserve">
     <value>關閉貼圖</value>
   </data>
+  <data name="ScreenshotSilentFullscreen" xml:space="preserve">
+    <value>靜默全螢幕截圖</value>
+  </data>
+  <data name="ScreenshotSilentFullscreenHotkey" xml:space="preserve">
+    <value>靜默全螢幕截圖快捷鍵</value>
+  </data>
+  <data name="ScreenshotSilentFullscreenSaveFolder" xml:space="preserve">
+    <value>儲存資料夾（靜默截圖與錄影共用，留空使用預設目錄）</value>
+  </data>
+  <data name="ScreenshotSilentFullscreenCopy" xml:space="preserve">
+    <value>同時複製到剪貼簿</value>
+  </data>
+  <data name="ScreenshotSilentFullscreenIndicator" xml:space="preserve">
+    <value>截圖完成時在邊角顯示狀態提示</value>
+  </data>
+  <data name="ScreenshotPickColor" xml:space="preserve">
+    <value>取色</value>
+  </data>
+  <data name="ScreenshotPickColorHint" xml:space="preserve">
+    <value>點擊圖片像素取色並自動複製 HEX 值，右鍵或 Esc 退出</value>
+  </data>
+  <data name="ScreenshotColorCopied" xml:space="preserve">
+    <value>已複製顏色 {0}</value>
+  </data>
+  <data name="ScreenshotRecordRegion" xml:space="preserve">
+    <value>區域錄影（3秒後開始）</value>
+  </data>
+  <data name="ScreenshotRecordFullscreen" xml:space="preserve">
+    <value>全螢幕錄影</value>
+  </data>
+  <data name="ScreenshotStopRecording" xml:space="preserve">
+    <value>停止錄影</value>
+  </data>
+  <data name="ScreenshotRecording" xml:space="preserve">
+    <value>螢幕錄影</value>
+  </data>
+  <data name="ScreenshotRecordHotkey" xml:space="preserve">
+    <value>全螢幕錄影快捷鍵（開始 / 停止）</value>
+  </data>
+  <data name="ScreenshotRecordFrameRate" xml:space="preserve">
+    <value>錄影幀率（FPS）</value>
+  </data>
+  <data name="ScreenshotRecordCursor" xml:space="preserve">
+    <value>錄製滑鼠游標</value>
+  </data>
+  <data name="ScreenshotRecordSystemAudio" xml:space="preserve">
+    <value>錄製系統聲音（遊戲 / 媒體音訊）</value>
+  </data>
+  <data name="ScreenshotRecordMicrophone" xml:space="preserve">
+    <value>錄製麥克風</value>
+  </data>
+  <data name="ScreenshotRecordIndicator" xml:space="preserve">
+    <value>全螢幕錄影時在邊角顯示錄製提示點</value>
+  </data>
+  <data name="ScreenshotRecordCountdown" xml:space="preserve">
+    <value>{0} 秒後開始錄影…</value>
+  </data>
+  <data name="ScreenshotRecordStartNow" xml:space="preserve">
+    <value>立即開始</value>
+  </data>
+  <data name="ScreenshotRecordPause" xml:space="preserve">
+    <value>暫停</value>
+  </data>
+  <data name="ScreenshotRecordResume" xml:space="preserve">
+    <value>繼續</value>
+  </data>
+  <data name="ScreenshotRecordStop" xml:space="preserve">
+    <value>停止並儲存</value>
+  </data>
+  <data name="ScreenshotRecordDiscard" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="ScreenshotRecordSaved" xml:space="preserve">
+    <value>錄影已儲存</value>
+  </data>
+  <data name="ScreenshotExportGif" xml:space="preserve">
+    <value>匯出 GIF</value>
+  </data>
+  <data name="ScreenshotExportingGif" xml:space="preserve">
+    <value>正在匯出 GIF，請稍候…</value>
+  </data>
+  <data name="ScreenshotGifExported" xml:space="preserve">
+    <value>已匯出 GIF：{0}</value>
+  </data>
+  <data name="ScreenshotOpenFolder" xml:space="preserve">
+    <value>開啟資料夾</value>
+  </data>
+  <data name="ScreenshotRecordingBusy" xml:space="preserve">
+    <value>已有錄影工作正在進行中</value>
+  </data>
+  <data name="ScreenshotClose" xml:space="preserve">
+    <value>關閉</value>
+  </data>
+  <data name="ScreenshotRecordCodec" xml:space="preserve">
+    <value>視訊編碼格式</value>
+  </data>
+  <data name="ScreenshotRecordCodecH264" xml:space="preserve">
+    <value>H.264 / AVC（相容性最佳，預設）</value>
+  </data>
+  <data name="ScreenshotRecordCodecHevc" xml:space="preserve">
+    <value>H.265 / HEVC（同碼率更清晰，不支援時自動回退 H.264）</value>
+  </data>
+  <data name="ScreenshotRecordQuality" xml:space="preserve">
+    <value>錄影畫質與碼率預設</value>
+  </data>
+  <data name="ScreenshotRecordQualityStandard" xml:space="preserve">
+    <value>標準（檔案較小）</value>
+  </data>
+  <data name="ScreenshotRecordQualityHigh" xml:space="preserve">
+    <value>高清（推薦，文字銳利）</value>
+  </data>
+  <data name="ScreenshotRecordQualityUltra" xml:space="preserve">
+    <value>極清（高碼率高畫質）</value>
+  </data>
+  <data name="ScreenshotRecordQualityCustom" xml:space="preserve">
+    <value>自訂碼率</value>
+  </data>
+  <data name="ScreenshotRecordBitrate" xml:space="preserve">
+    <value>自訂視訊碼率（Mbps，2 - 100）</value>
+  </data>
+  <data name="ScreenshotRecordQualityHintStandard" xml:space="preserve">
+    <value>依解析度與幀率自動匹配輕量碼率（2K 60fps 約 16 Mbps），適合長時間日常錄製。</value>
+  </data>
+  <data name="ScreenshotRecordQualityHintHigh" xml:space="preserve">
+    <value>預設推薦（H.264 High + BT.709）：2K 60fps 自動匹配約 32 Mbps，文字與遊戲畫面清晰銳利。</value>
+  </data>
+  <data name="ScreenshotRecordQualityHintUltra" xml:space="preserve">
+    <value>追求極高畫質（2K 60fps 自動匹配約 55 Mbps，4K 最高 70 Mbps），適合高速動態或精細畫面。</value>
+  </data>
+  <data name="ScreenshotRecordQualityHintCustom" xml:space="preserve">
+    <value>手動指定目標平均碼率（最高峰值 1.5 倍），數值越高畫質越清晰、檔案體積越大。</value>
+  </data>
+  <data name="DetailLinkHint" xml:space="preserve">
+    <value>Ctrl + 左鍵貼上網址，中鍵在預設瀏覽器開啟</value>
+  </data>
 </root>

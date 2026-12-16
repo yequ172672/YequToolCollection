@@ -156,9 +156,39 @@ namespace yequ
     {
     public:
         KeyDecision Process(unsigned key, bool pressed, bool injected, bool bareWin, bool winV, bool recording);
-        void CancelCandidate() { candidate_ = false; }
+        void CancelCandidate() noexcept { candidate_ = false; }
+        void Reset() noexcept;
+
+        template <typename IsDown>
+        void Reconcile(IsDown&& isDown) noexcept
+        {
+            for (unsigned vk = 0; vk < std::size(down_); ++vk)
+            {
+                if (!down_[vk] || (vk == 'V' && consumedV_)) continue;
+                if (!isDown(vk))
+                {
+                    down_[vk] = false;
+                    --downCount_;
+                }
+            }
+            if (!down_[VK_LWIN] && !down_[VK_RWIN])
+            {
+                candidate_ = false;
+                maskRelease_ = false;
+            }
+            for (const unsigned mod : { VK_LSHIFT, VK_RSHIFT, VK_LCONTROL, VK_RCONTROL, VK_LMENU, VK_RMENU })
+            {
+                if (!down_[mod] && isDown(mod))
+                {
+                    down_[mod] = true;
+                    ++downCount_;
+                }
+            }
+        }
 
     private:
+        bool NonWinModifierDown() const noexcept;
+
         bool down_[256]{};
         unsigned downCount_ = 0;
         bool candidate_ = false, consumedV_ = false, maskRelease_ = false;
@@ -181,23 +211,29 @@ namespace yequ
         ~Hotkeys();
         void Replace(std::vector<HotkeyBinding> bindings, std::wstring bareWin, std::wstring winV, bool recording);
         void Clear();
+        void ResetGestureState() noexcept;
         std::wstring Pressed(int registration) const;
         const std::wstring& Pressed(Gesture gesture) const;
         bool BareWinEnabled() const { return !bareWin_.empty(); }
 
     private:
         static LRESULT CALLBACK Filter(int code, WPARAM message, LPARAM data);
+        void RunHook() noexcept;
         HWND hwnd_ = nullptr;
         std::function<std::optional<Target>()> freeze_;
         RegisterChord registerChord_;
         UnregisterChord unregisterChord_;
-        HHOOK hook_ = nullptr;
+        Handle ready_, stop_;
+        std::thread worker_;
+        DWORD hookError_ = ERROR_SUCCESS;
         int nextId_ = 0;
-        static Hotkeys* active_;
+        static thread_local Hotkeys* active_;
         KeyboardGestureState state_;
         std::vector<HotkeyBinding> bindings_;
         std::wstring bareWin_, winV_;
-        bool recording_ = false;
+        std::atomic_bool bareWinEnabled_ = false, winVEnabled_ = false, recording_ = false;
+        std::atomic_uint64_t cancelSerial_ = 0, resetSerial_ = 0;
+        std::uint64_t seenCancelSerial_ = 0, seenResetSerial_ = 0;
     };
 
     struct TrayItem

@@ -188,6 +188,7 @@ public sealed class ClipboardSession : IAsyncDisposable
         if (window is null)
         {
             window = new HistoryWindow(history, presentation, (id, plain, copy) => BeginPasteAsync(id, plain, copy),
+                BeginPasteLinkAsync,
                 entry => profile.History.SaveAsync(entry with { SourceApp = "Manual" }, deduplicate: false, lifetime.Token),
                 settingsRoute, () => settings, profile, SendPickerPayloadAsync, placement, SaveOptionAsync, native.PasteQueue,
                 text => native.Clipboard.WritePrivateTextAsync(text, lifetime.Token), RunLocalShortcut);
@@ -340,6 +341,70 @@ public sealed class ClipboardSession : IAsyncDisposable
         }
     }
 
+    private Task BeginPasteLinkAsync(ClipboardEntry entry, string linkText)
+    {
+        if (disposed || string.IsNullOrEmpty(linkText) || pasting is { IsCompleted: false })
+            return Task.CompletedTask;
+        return pasting = PasteLinkCoreAsync(entry, linkText);
+    }
+
+    private async Task PasteLinkCoreAsync(ClipboardEntry entry, string linkText)
+    {
+        var token = lifetime.Token;
+        var destination = window is { IsVisible: true } ? target : native.Foreground.Freeze();
+        var payload = new ClipboardSnapshot(0, linkText);
+        if (destination is null)
+        {
+            await native.Clipboard.WriteAsync(payload, token);
+            window?.SetStatus("Copied");
+            if (entry.Id > 0)
+            {
+                await profile.History.RecordUseAsync(entry.Id, settings.Enabled("app.move_to_top_after_paste"), token);
+                if (window is { IsVisible: true }) ui.Post(_ => { if (!disposed && window is { IsVisible: true }) _ = RunAsync(window.RefreshAsync); }, null);
+            }
+            return;
+        }
+
+        bool hide = window?.WinVPaste == true || !settings.Enabled("app.window_pinned");
+        if (hide) await HideOnUiAsync(token);
+        for (int attempt = 0; attempt < 75 && GetAsyncKeyState(0x11) < 0; attempt++)
+        {
+            token.ThrowIfCancellationRequested();
+            await Task.Delay(20, token);
+        }
+
+        ITransientClipboardWrite? transient = null;
+        try { transient = await native.Clipboard.WriteTransientAsync(payload, token); }
+        catch (IOException error) { Trace.TraceWarning(error.Message); }
+
+        try
+        {
+            uint sequence = transient?.Sequence ?? await native.Clipboard.WriteAsync(payload, token);
+            bool pasted = await native.PasteDispatcher.PasteAsync(destination, settings.ConfiguredPasteMethod, sequence, linkText, token);
+            if (!pasted)
+            {
+                window?.SetStatus("PasteRejected");
+            }
+            else if (entry.Id > 0)
+            {
+                await profile.History.RecordUseAsync(entry.Id, settings.Enabled("app.move_to_top_after_paste"), token);
+                if (window is { IsVisible: true })
+                    ui.Post(_ => { if (!disposed && window is { IsVisible: true }) _ = RunAsync(window.RefreshAsync); }, null);
+            }
+        }
+        finally
+        {
+            if (transient != null)
+            {
+                await Task.Delay(250);
+                await transient.RestoreIfCurrentAsync();
+            }
+        }
+    }
+
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    private static extern short GetAsyncKeyState(int key);
+
     private Task BeginPasteAsync(long? clip, bool plain, bool copy, int? pin = null)
     {
         if (disposed || pasting is { IsCompleted: false }) return Task.CompletedTask;
@@ -390,8 +455,12 @@ public sealed class ClipboardSession : IAsyncDisposable
     {
         if (disposed) return;
         if (change.Error is { } error) { Trace.TraceError(error.ToString()); return; }
-        if (change.Kind == CaptureChangeKind.Saved && settings.Enabled(SettingsViewModel.SequentialMode))
-            native.PasteQueue.Enqueue(change.Id);
+        if (change.Kind == CaptureChangeKind.Saved)
+        {
+            if (settings.Enabled(SettingsViewModel.SequentialMode))
+                native.PasteQueue.Enqueue(change.Id);
+            MemoryTrim.Schedule(TimeSpan.FromSeconds(10));
+        }
         if (window != null) _ = RunAsync(window.RefreshAsync);
     }, null);
 

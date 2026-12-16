@@ -48,7 +48,9 @@ public sealed class UnifiedKeyboardArbitrator : IKeyboardArbitrator, IDisposable
         if (code >= 0)
         {
             var key = Marshal.PtrToStructure<HookKey>(data);
-            var decision = state.Process((int)key.Key, (key.Flags & 0x80) == 0, (key.Flags & 0x10) != 0,
+            bool injected = (key.Flags & 0x10) != 0;
+            if (!injected) state.Reconcile(vk => GetAsyncKeyState(vk) < 0);
+            var decision = state.Process((int)key.Key, (key.Flags & 0x80) == 0, injected,
                 bindings.ContainsKey(ShellGesture.BareWin), bindings.ContainsKey(ShellGesture.WinV), recording > 0);
             if (decision.MaskWinRelease && !SendMaskedRelease((ushort)key.Key))
                 return CallNextHookEx(0, code, message, data);

@@ -70,20 +70,23 @@ internal sealed class ScreenshotPins(string profile, Presentation presentation)
 
     private void Show(PinItemState pin, BgraImage image)
     {
+        int imageWidth = image.Width, imageHeight = image.Height;
         var picture = new Image { Source = ScreenshotSession.Preview(image) };
         var window = new Window { Title = presentation.Text("ScreenshotPin"), Content = picture };
         var presenter = OverlappedPresenter.Create();
         presenter.IsAlwaysOnTop = true;
         presenter.IsResizable = !pin.Locked;
-        window.AppWindow.SetPresenter(presenter);
-        window.AppWindow.MoveAndResize(new(pin.Bounds.X, pin.Bounds.Y, Math.Max(96, pin.Bounds.Width), Math.Max(96, pin.Bounds.Height)));
-        window.AppWindow.Changed += (sender, change) =>
+        var appWindow = window.AppWindow;
+        appWindow.SetPresenter(presenter);
+        appWindow.MoveAndResize(new(pin.Bounds.X, pin.Bounds.Y, Math.Max(96, pin.Bounds.Width), Math.Max(96, pin.Bounds.Height)));
+        global::Windows.Foundation.TypedEventHandler<AppWindow, AppWindowChangedEventArgs> onChanged = (sender, change) =>
         {
             if (!(change.DidPositionChange || change.DidSizeChange) || presenter.State == OverlappedPresenterState.Minimized) return;
             var pos = sender.Position;
             var size = sender.Size;
             if (size.Width > 0 && size.Height > 0) pin = pin with { Bounds = new(pos.X, pos.Y, size.Width, size.Height) };
         };
+        appWindow.Changed += onChanged;
         var menu = new MenuFlyout();
         foreach (double zoom in new[] { 0.5, 1, 1.5, 2 })
         {
@@ -92,7 +95,7 @@ internal sealed class ScreenshotPins(string profile, Presentation presentation)
             {
                 if (pin.Locked) return;
                 pin = pin with { Zoom = zoom };
-                window.AppWindow.ResizeClient(new(Math.Max(1, (int)(image.Width * zoom)), Math.Max(1, (int)(image.Height * zoom))));
+                appWindow.ResizeClient(new(Math.Max(1, (int)(imageWidth * zoom)), Math.Max(1, (int)(imageHeight * zoom))));
             };
             menu.Items.Add(item);
         }
@@ -109,6 +112,10 @@ internal sealed class ScreenshotPins(string profile, Presentation presentation)
         picture.ContextFlyout = menu;
         window.Closed += (_, _) =>
         {
+            appWindow.Changed -= onChanged;
+            picture.ContextFlyout = null;
+            picture.Source = null;
+            window.Content = null;
             windows.Remove(pin.Id);
             try
             {
@@ -116,6 +123,7 @@ internal sealed class ScreenshotPins(string profile, Presentation presentation)
                 if (!shuttingDown) store.Value.Close(pin.Id);
             }
             catch (Exception error) { System.Diagnostics.Trace.TraceError(error.ToString()); }
+            MemoryTrim.Schedule(force: true);
         };
         windows.Add(pin.Id, window);
         window.Activate();

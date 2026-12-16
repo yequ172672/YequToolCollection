@@ -30,7 +30,7 @@
 - **📋 Clipboard History (`clipboard`)**
   - Captures text, rich text (HTML / RTF), images, files, links, code snippets, and videos with local SQLite persistence.
   - Press `Win + V` and start typing immediately to search (with Pinyin matching and `tag:` / `note:` filters).
-  - Left-click an entry to restore focus to the previous window and auto-paste; right-click for the context menu. Preview pane supports **middle-clicking detected web links to open in the default browser**.
+  - Left-click an entry to restore focus to the previous window and auto-paste; right-click for the context menu. Preview pane highlights web links with **`Ctrl + click` to paste URLs** and **middle-click to open in the default browser**.
   - Includes tag management, pinning, entry editing, notes, translation, and an icon-driven toolbar.
 
 - **🪟 Tile Start Menu (`startmenu`)**
@@ -40,7 +40,7 @@
 - **📸 Screenshot & Annotation (`screenshot`)**
   - High-performance screen capture and annotation editor powered by a native `DXGI / Direct2D` bridge.
   - Tools include Select/Move, Rectangle, Ellipse, Arrow, Line, Pen, Highlighter, Text, Step Numbering, Mosaic, Blur, and Crop, with persisted tool parameters (color, stroke width) and window size.
-  - Supports OCR text recognition, translation, barcode/QR decoding, screen pinning, hotkey copy, and PNG export.
+  - Supports screen recording (MP4 / GIF with quality presets), silent fullscreen capture, a color-picker loupe, OCR text recognition, translation, barcode/QR decoding, screen pinning, hotkey copy, and PNG export.
 
 - **🚀 Yanzi Launcher (`yanzi`)**
   - Press `Alt + Space` for instant application and workflow search powered by the Start Menu catalog.
@@ -128,6 +128,7 @@ For example, `--activate yanzi open` opens the Yanzi launcher (`open`, `panel`, 
 
 | Date | Milestone / Summary | Status |
 | --- | --- | --- |
+| `2026-12-16` | Released `v1.1.0` Pre-release: added screen recording (MP4/GIF + quality presets), silent fullscreen capture, color-picker loupe, and inline Clipboard link highlighting with `Ctrl+click` transient paste; moved the Win-key hook to a dedicated thread with OS key-state reconciliation and fixed screenshot text-box `Ctrl+C` routing | ✅ Done |
 | `2026-11-30` | Published repository to GitHub with bilingual README and early-beta maintainer callout | ✅ Done |
 | `2026-11-30` | Merged `tech_selection_refactoring` into `main`: C++20 Runner + WinUI 3 UIHost, consolidated Clipboard, StartMenu, Screenshot, and Yanzi modules, and resolved UX/rendering issues | ✅ Done |
 | `2026-11-29` | Finalized `C++ + C# + WinUI 3` architecture selection and `Contracts` / `Runner v1` IPC design | ✅ Done |

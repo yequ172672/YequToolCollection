@@ -7,13 +7,15 @@ internal enum EditorCommand { Copy, Save, Undo, Redo, Close }
 
 internal static class ScreenshotEditorShortcuts
 {
-    public static EditorCommand? Resolve(VirtualKey key, VirtualKeyModifiers modifiers) => (key, modifiers) switch
+    public static EditorCommand? Resolve(VirtualKey key, VirtualKeyModifiers modifiers,
+        bool textInputFocused = false, bool textInputReadOnly = false) => (key, modifiers) switch
     {
-        (VirtualKey.C, VirtualKeyModifiers.Control) => EditorCommand.Copy,
+        (VirtualKey.C, VirtualKeyModifiers.Control) => textInputFocused ? null : EditorCommand.Copy,
         (VirtualKey.S, VirtualKeyModifiers.Control) => EditorCommand.Save,
-        (VirtualKey.Z, VirtualKeyModifiers.Control) => EditorCommand.Undo,
+        (VirtualKey.Z, VirtualKeyModifiers.Control) => textInputFocused && !textInputReadOnly ? null : EditorCommand.Undo,
         (VirtualKey.Y, VirtualKeyModifiers.Control) or
-        (VirtualKey.Z, VirtualKeyModifiers.Control | VirtualKeyModifiers.Shift) => EditorCommand.Redo,
+        (VirtualKey.Z, VirtualKeyModifiers.Control | VirtualKeyModifiers.Shift) =>
+            textInputFocused && !textInputReadOnly ? null : EditorCommand.Redo,
         (VirtualKey.Escape, VirtualKeyModifiers.None) => EditorCommand.Close,
         _ => null
     };

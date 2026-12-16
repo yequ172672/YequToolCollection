@@ -12,6 +12,9 @@ internal sealed partial class ScreenshotEditorWindow
     private Button Command(string key, Symbol icon, Action action, string? shortcut = null) =>
         CommandAsync(key, icon, () => { action(); return Task.CompletedTask; }, shortcut);
 
+    private Button Command(string key, IconElement icon, Action action, string? shortcut = null) =>
+        CommandAsync(key, icon, () => { action(); return Task.CompletedTask; }, shortcut);
+
     private Button CommandAsync(string key, Symbol icon, Func<Task> action, string? shortcut = null) =>
         CommandAsync(key, new SymbolIcon(icon), action, shortcut);
 
@@ -20,6 +23,15 @@ internal sealed partial class ScreenshotEditorWindow
         var button = new Button();
         ConfigureIconButton(button, icon, T(key), "Screenshot" + key, shortcut);
         button.Click += async (_, _) => await RunAsync(action);
+        bar.Children.Add(button);
+        return button;
+    }
+
+    private ToggleButton CommandToggle(string key, IconElement icon, Action<bool> onChanged, string? shortcut = null)
+    {
+        var button = new ToggleButton();
+        ConfigureIconButton(button, icon, T(key), "Screenshot" + key, shortcut);
+        button.Click += (_, _) => onChanged(button.IsChecked == true);
         bar.Children.Add(button);
         return button;
     }

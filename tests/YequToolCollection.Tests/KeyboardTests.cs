@@ -88,4 +88,41 @@ public class KeyboardTests
         Assert.Equal(default, state.Process(0x5b, true, false, false, false, false));
         Assert.Equal(default, state.Process(0x5b, false, false, false, false, false));
     }
+
+    [Fact]
+    public void TypingRolloverStillInterceptsBareWin()
+    {
+        Assert.Equal(default, Key('A'));
+        Assert.Equal(default, Key(0x5b));
+        Assert.Equal(default, Key('A', down: false));
+        Assert.Equal(new(true, ShellGesture.BareWin, true), Key(0x5b, down: false));
+    }
+
+    [Fact]
+    public void ReconcileClearsStuckKeysAndAllowsCleanBareWinAndPlainV()
+    {
+        Key(0x5b);
+        Key('L');
+        state.Reconcile(_ => false);
+
+        Assert.Equal(default, Key(0x56));
+        Assert.Equal(default, Key(0x56, down: false));
+
+        Assert.Equal(default, Key(0x5b));
+        Assert.Equal(new(true, ShellGesture.BareWin, true), Key(0x5b, down: false));
+
+        Key(0xa4); // VK_LMENU stuck
+        state.Reconcile(_ => false);
+        Key(0x5b);
+        Assert.Equal(new(true, ShellGesture.WinV), Key(0x56));
+        Assert.Equal(new(true, MaskWinRelease: true), Key(0x5b, down: false));
+        Assert.Equal(default, Key('K'));
+        Assert.Equal(default, Key('K', down: false));
+        Assert.Equal(default, Key(0x56));
+        Assert.Equal(default, Key(0x56, down: false));
+
+        state.Reset();
+        Key(0x5b);
+        Assert.Equal(new(true, ShellGesture.BareWin, true), Key(0x5b, down: false));
+    }
 }

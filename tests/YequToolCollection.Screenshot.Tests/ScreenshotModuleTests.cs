@@ -60,4 +60,45 @@ public sealed class ScreenshotModuleTests
         }
         finally { profile.Delete(true); }
     }
+
+    [Fact]
+    public async Task SilentFullscreenCommandSettingsAndSaveFolderDefaultsWork()
+    {
+        Assert.Equal(CaptureMode.SilentFullscreen, Features.Screenshot.ScreenshotModule.GetMode("capture-silent-fullscreen"));
+
+        var defaults = new ScreenshotSettings();
+        Assert.Equal(3u, defaults.SilentFullscreenHotkeyModifiers);
+        Assert.Equal((uint)'S', defaults.SilentFullscreenHotkeyKey);
+        Assert.Null(defaults.SilentFullscreenSaveFolder);
+        Assert.True(defaults.SilentFullscreenCopyToClipboard);
+        Assert.True(defaults.SilentFullscreenShowIndicator);
+        Assert.Equal(ScreenshotSettings.GetDefaultSilentFullscreenSaveFolder(), defaults.ResolveSilentFullscreenSaveFolder());
+
+        var profile = Directory.CreateTempSubdirectory();
+        try
+        {
+            string customFolder = Path.Combine(profile.FullName, "captures");
+            var store = new ScreenshotSettingsStore(profile.FullName);
+            var customized = defaults with
+            {
+                SilentFullscreenHotkeyModifiers = 6,
+                SilentFullscreenHotkeyKey = 0x2C,
+                SilentFullscreenSaveFolder = customFolder,
+                SilentFullscreenCopyToClipboard = false,
+                SilentFullscreenShowIndicator = false
+            };
+            Assert.Equal(Path.GetFullPath(customFolder), customized.ResolveSilentFullscreenSaveFolder());
+            Assert.Equal(Path.Combine(Path.GetFullPath(customFolder), "桌面"), customized.ResolveSilentFullscreenSaveFolder(null));
+            Assert.Equal(Path.Combine(Path.GetFullPath(customFolder), "桌面"), customized.ResolveSilentFullscreenSaveFolder("   "));
+            Assert.Equal(Path.Combine(Path.GetFullPath(customFolder), "Black Myth_ Wukong"),
+                customized.ResolveSilentFullscreenSaveFolder("Black Myth: Wukong..."));
+            Assert.Equal("_CON", ScreenshotSettings.SanitizeFolderName("CON"));
+            Assert.Equal("桌面", ScreenshotSettings.SanitizeFolderName("///..."));
+
+            await store.SaveAsync(customized, default);
+            var reloaded = new ScreenshotSettingsStore(profile.FullName).Load();
+            Assert.Equal(customized, reloaded);
+        }
+        finally { profile.Delete(true); }
+    }
 }

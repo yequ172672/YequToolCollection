@@ -153,4 +153,37 @@ public sealed class CorePolicyTests
         Assert.Equal(malformed, RichClipboardFormats.Unpack(malformed).Html);
         Assert.Empty(RichClipboardFormats.Unpack(malformed).Formats);
     }
+
+    [Fact]
+    public void Web_link_parser_extracts_baidu_share_bare_www_and_balanced_urls()
+    {
+        const string baiduSpaced = "通过网盘分享的文件: 怪物替换\n链接: https://pan.baidu.com/s/1GrKl-Sb-g7L_MJ53fJxQFg?pwd=wctq 提取码: wctq";
+        var baidu = Assert.Single(WebLinkParser.FindLinks(baiduSpaced));
+        Assert.Equal("https://pan.baidu.com/s/1GrKl-Sb-g7L_MJ53fJxQFg?pwd=wctq", baidu.RawText);
+        Assert.Equal("https://pan.baidu.com/s/1GrKl-Sb-g7L_MJ53fJxQFg?pwd=wctq", baidu.Url);
+
+        foreach (string compact in new[] { "链接:https://pan.baidu.com/s/abc?pwd=1234", "链接：https://pan.baidu.com/s/abc" })
+        {
+            var hit = Assert.Single(WebLinkParser.FindLinks(compact));
+            Assert.StartsWith("https://pan.baidu.com/s/", hit.RawText);
+        }
+
+        var local = Assert.Single(WebLinkParser.FindLinks("open http://localhost:3001 now"));
+        Assert.Equal("http://localhost:3001", local.RawText);
+        Assert.Equal("http://localhost:3001/", local.Url);
+
+        var bareWww = Assert.Single(WebLinkParser.FindLinks("visit www.example.com/path."));
+        Assert.Equal("www.example.com/path", bareWww.RawText);
+        Assert.Equal("https://www.example.com/path", bareWww.Url);
+
+        var multi = WebLinkParser.FindLinks("first https://example.com/a., and (https://en.wikipedia.org/wiki/Foo_(bar))");
+        Assert.Equal(2, multi.Count);
+        Assert.Equal("https://example.com/a", multi[0].RawText);
+        Assert.Equal("https://en.wikipedia.org/wiki/Foo_(bar)", multi[1].RawText);
+
+        Assert.Null(WebLinkParser.ToWebUrl("ftp://example.com"));
+        Assert.Null(WebLinkParser.ToWebUrl("https:///bad"));
+        Assert.Null(WebLinkParser.ToWebUrl(@"https://example.com\bad"));
+        Assert.Null(WebLinkParser.ToWebUrl("https://example.com/a b"));
+    }
 }

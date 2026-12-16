@@ -1,6 +1,6 @@
 namespace YequToolCollection.Features.Screenshot.Models;
 
-public enum CaptureMode { Region, FocusedWindow, CurrentMonitor, Delayed, Scrolling }
+public enum CaptureMode { Region, FocusedWindow, CurrentMonitor, Delayed, Scrolling, SilentFullscreen }
 
 public sealed record CaptureTarget(nint Handle, uint ProcessId);
 

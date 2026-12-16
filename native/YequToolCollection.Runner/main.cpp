@@ -1,5 +1,6 @@
 #include "Ipc.h"
 #include "MouseGesture.h"
+#include <wtsapi32.h>
 #include <cmath>
 #include <set>
 
@@ -98,6 +99,7 @@ namespace yequ
                     false, available, shellRequest);
                 alias_ = StartStartMenuBridge(instance, L"TileStart.Host", true, available, shellRequest);
                 if (!options.background || options.activation.kind == L"ActivateModule") Activate(options.activation);
+                wtsRegistered_ = WTSRegisterSessionNotification(windows_.broadcast(), NOTIFY_FOR_THIS_SESSION) != FALSE;
                 if (!SetTimer(windows_.input(), Timer, 250, nullptr)) Win32Error("SetTimer");
                 child_.Tick();
             }
@@ -105,6 +107,7 @@ namespace yequ
             ~Runner()
             {
                 closing_ = true;
+                if (wtsRegistered_) WTSUnRegisterSessionNotification(windows_.broadcast());
                 mouseHook_.Enable(false);
                 KillTimer(windows_.input(), Timer);
                 KillTimer(windows_.input(), MouseTimer);
@@ -183,6 +186,19 @@ namespace yequ
                     if (wparam) Quit();
                     return 0;
                 case WM_CLOSE: Quit(); return 0;
+                case WM_WTSSESSION_CHANGE:
+                    switch (wparam)
+                    {
+                    case WTS_SESSION_LOCK:
+                    case WTS_SESSION_UNLOCK:
+                    case WTS_CONSOLE_CONNECT:
+                    case WTS_CONSOLE_DISCONNECT:
+                    case WTS_REMOTE_CONNECT:
+                    case WTS_REMOTE_DISCONNECT:
+                        hotkeys_.ResetGestureState();
+                        break;
+                    }
+                    return 0;
                 case TrayMessageId:
                     if (auto item = tray_.Handle(wparam, lparam))
                     {
@@ -612,7 +628,7 @@ namespace yequ
             MouseGestureState mouseState_;
             std::optional<MouseHoldSettings> mouseHold_;
             std::optional<std::uint64_t> inputRevision_;
-            bool mouseTimer_ = false, recording_ = false, mouseDeliveryFailed_ = false;
+            bool mouseTimer_ = false, recording_ = false, mouseDeliveryFailed_ = false, wtsRegistered_ = false;
             std::unique_ptr<ControlServer> control_;
             std::unique_ptr<PipeServer> legacy_, startMenu_, alias_;
             bool hello_ = false, ready_ = false, startMenuReady_ = false;

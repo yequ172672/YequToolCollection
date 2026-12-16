@@ -26,17 +26,19 @@
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
       <RuntimeLibrary Condition="'$(Configuration)' == 'Debug'">MultiThreadedDebug</RuntimeLibrary>
     </ClCompile>
-    <Link><AdditionalDependencies>d3d11.lib;dxgi.lib;dwmapi.lib;d2d1.lib;dwrite.lib;runtimeobject.lib;%(AdditionalDependencies)</AdditionalDependencies></Link>
+    <Link><AdditionalDependencies>d3d11.lib;dxgi.lib;dwmapi.lib;d2d1.lib;dwrite.lib;runtimeobject.lib;mfplat.lib;mfreadwrite.lib;mfuuid.lib;ole32.lib;mmdevapi.lib;%(AdditionalDependencies)</AdditionalDependencies></Link>
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="ScreenshotNative.h" />
     <ClInclude Include="CaptureInternal.h" />
     <ClInclude Include="GpuCapture.h" />
+    <ClInclude Include="ScreenRecorder.h" />
     <ClCompile Include="ScreenshotNative.cpp" />
     <ClCompile Include="DesktopCapture.cpp" />
     <ClCompile Include="GpuCapture.cpp" />
     <ClCompile Include="WindowCapture.cpp" />
     <ClCompile Include="RegionSelector.cpp" />
+    <ClCompile Include="ScreenRecorder.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>

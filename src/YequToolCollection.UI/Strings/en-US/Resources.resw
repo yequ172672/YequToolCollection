@@ -2388,4 +2388,139 @@
   <data name="ScreenshotClosePin" xml:space="preserve">
     <value>Close pin</value>
   </data>
+  <data name="ScreenshotSilentFullscreen" xml:space="preserve">
+    <value>Silent fullscreen screenshot</value>
+  </data>
+  <data name="ScreenshotSilentFullscreenHotkey" xml:space="preserve">
+    <value>Silent fullscreen shortcut</value>
+  </data>
+  <data name="ScreenshotSilentFullscreenSaveFolder" xml:space="preserve">
+    <value>Save folder for silent screenshots &amp; recordings (blank uses default)</value>
+  </data>
+  <data name="ScreenshotSilentFullscreenCopy" xml:space="preserve">
+    <value>Also copy to clipboard</value>
+  </data>
+  <data name="ScreenshotSilentFullscreenIndicator" xml:space="preserve">
+    <value>Show corner status dot when captured</value>
+  </data>
+  <data name="ScreenshotPickColor" xml:space="preserve">
+    <value>Color picker</value>
+  </data>
+  <data name="ScreenshotPickColorHint" xml:space="preserve">
+    <value>Click any pixel to copy HEX color, right-click or Esc to exit</value>
+  </data>
+  <data name="ScreenshotColorCopied" xml:space="preserve">
+    <value>Copied color {0}</value>
+  </data>
+  <data name="ScreenshotRecordRegion" xml:space="preserve">
+    <value>Record region (3s countdown)</value>
+  </data>
+  <data name="ScreenshotRecordFullscreen" xml:space="preserve">
+    <value>Fullscreen screen recording</value>
+  </data>
+  <data name="ScreenshotStopRecording" xml:space="preserve">
+    <value>Stop recording</value>
+  </data>
+  <data name="ScreenshotRecording" xml:space="preserve">
+    <value>Screen recording</value>
+  </data>
+  <data name="ScreenshotRecordHotkey" xml:space="preserve">
+    <value>Fullscreen recording shortcut (start / stop)</value>
+  </data>
+  <data name="ScreenshotRecordFrameRate" xml:space="preserve">
+    <value>Recording frame rate (FPS)</value>
+  </data>
+  <data name="ScreenshotRecordCursor" xml:space="preserve">
+    <value>Capture mouse cursor</value>
+  </data>
+  <data name="ScreenshotRecordSystemAudio" xml:space="preserve">
+    <value>Record system audio (game / media)</value>
+  </data>
+  <data name="ScreenshotRecordMicrophone" xml:space="preserve">
+    <value>Record microphone</value>
+  </data>
+  <data name="ScreenshotRecordIndicator" xml:space="preserve">
+    <value>Show corner recording dot during fullscreen recording</value>
+  </data>
+  <data name="ScreenshotRecordCountdown" xml:space="preserve">
+    <value>Recording in {0}s…</value>
+  </data>
+  <data name="ScreenshotRecordStartNow" xml:space="preserve">
+    <value>Start now</value>
+  </data>
+  <data name="ScreenshotRecordPause" xml:space="preserve">
+    <value>Pause</value>
+  </data>
+  <data name="ScreenshotRecordResume" xml:space="preserve">
+    <value>Resume</value>
+  </data>
+  <data name="ScreenshotRecordStop" xml:space="preserve">
+    <value>Stop &amp; save</value>
+  </data>
+  <data name="ScreenshotRecordDiscard" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="ScreenshotRecordSaved" xml:space="preserve">
+    <value>Recording saved</value>
+  </data>
+  <data name="ScreenshotExportGif" xml:space="preserve">
+    <value>Export GIF</value>
+  </data>
+  <data name="ScreenshotExportingGif" xml:space="preserve">
+    <value>Exporting GIF…</value>
+  </data>
+  <data name="ScreenshotGifExported" xml:space="preserve">
+    <value>Exported GIF: {0}</value>
+  </data>
+  <data name="ScreenshotOpenFolder" xml:space="preserve">
+    <value>Open folder</value>
+  </data>
+  <data name="ScreenshotRecordingBusy" xml:space="preserve">
+    <value>A recording session is already active</value>
+  </data>
+  <data name="ScreenshotClose" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="ScreenshotRecordCodec" xml:space="preserve">
+    <value>Video codec</value>
+  </data>
+  <data name="ScreenshotRecordCodecH264" xml:space="preserve">
+    <value>H.264 / AVC (Best compatibility, default)</value>
+  </data>
+  <data name="ScreenshotRecordCodecHevc" xml:space="preserve">
+    <value>H.265 / HEVC (Higher efficiency, auto-falls back to H.264)</value>
+  </data>
+  <data name="ScreenshotRecordQuality" xml:space="preserve">
+    <value>Recording quality &amp; bitrate preset</value>
+  </data>
+  <data name="ScreenshotRecordQualityStandard" xml:space="preserve">
+    <value>Standard (Compact size)</value>
+  </data>
+  <data name="ScreenshotRecordQualityHigh" xml:space="preserve">
+    <value>High (Recommended, sharp text)</value>
+  </data>
+  <data name="ScreenshotRecordQualityUltra" xml:space="preserve">
+    <value>Ultra (High bitrate)</value>
+  </data>
+  <data name="ScreenshotRecordQualityCustom" xml:space="preserve">
+    <value>Custom bitrate</value>
+  </data>
+  <data name="ScreenshotRecordBitrate" xml:space="preserve">
+    <value>Custom video bitrate (Mbps, 2 - 100)</value>
+  </data>
+  <data name="ScreenshotRecordQualityHintStandard" xml:space="preserve">
+    <value>Scales bitrate lightly with resolution and FPS (~16 Mbps at 2K 60fps) for smaller recordings.</value>
+  </data>
+  <data name="ScreenshotRecordQualityHintHigh" xml:space="preserve">
+    <value>Recommended default (H.264 High + BT.709): ~32 Mbps at 2K 60fps for crisp text and gameplay.</value>
+  </data>
+  <data name="ScreenshotRecordQualityHintUltra" xml:space="preserve">
+    <value>Maximum detail (~55 Mbps at 2K 60fps, up to 70 Mbps at 4K) for fast motion and fine detail.</value>
+  </data>
+  <data name="ScreenshotRecordQualityHintCustom" xml:space="preserve">
+    <value>Sets a manual target average bitrate (1.5x peak); higher values improve clarity at larger file sizes.</value>
+  </data>
+  <data name="DetailLinkHint" xml:space="preserve">
+    <value>Ctrl + click to paste the URL. Middle-click to open in default browser.</value>
+  </data>
 </root>

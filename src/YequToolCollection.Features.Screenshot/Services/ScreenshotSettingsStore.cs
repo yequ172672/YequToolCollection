@@ -11,7 +11,12 @@ public sealed class ScreenshotSettingsStore(string profileDirectory)
     private static readonly JsonSerializerOptions Json = new()
     {
         WriteIndented = true,
-        Converters = { new JsonStringEnumConverter<TranslationProviderKind>() }
+        Converters =
+        {
+            new JsonStringEnumConverter<TranslationProviderKind>(),
+            new JsonStringEnumConverter<RecordingVideoCodec>(),
+            new JsonStringEnumConverter<RecordingQualityPreset>()
+        }
     };
 
     public ScreenshotSettings Load()
@@ -23,6 +28,9 @@ public sealed class ScreenshotSettingsStore(string profileDirectory)
             return settings with
             {
                 DelaySeconds = Math.Clamp(settings.DelaySeconds, 0, 60),
+                RecordFrameRate = Math.Clamp(settings.RecordFrameRate, 10, 60),
+                RecordBitrateMbps = Math.Clamp(settings.RecordBitrateMbps,
+                    RecordingEncoding.MinBitrateMbps, RecordingEncoding.MaxBitrateMbps),
                 MaxConcurrentBatches = Math.Clamp(settings.MaxConcurrentBatches, 1, 16)
             };
         }

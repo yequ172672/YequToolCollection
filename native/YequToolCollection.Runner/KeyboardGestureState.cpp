@@ -2,6 +2,25 @@
 
 namespace yequ
 {
+    void KeyboardGestureState::Reset() noexcept
+    {
+        std::fill(std::begin(down_), std::end(down_), false);
+        downCount_ = 0;
+        candidate_ = false;
+        consumedV_ = false;
+        maskRelease_ = false;
+    }
+
+    bool KeyboardGestureState::NonWinModifierDown() const noexcept
+    {
+        for (const unsigned mod : { VK_SHIFT, VK_LSHIFT, VK_RSHIFT, VK_CONTROL, VK_LCONTROL, VK_RCONTROL,
+            VK_MENU, VK_LMENU, VK_RMENU })
+        {
+            if (down_[mod]) return true;
+        }
+        return false;
+    }
+
     KeyDecision KeyboardGestureState::Process(unsigned key, bool pressed, bool injected, bool bareWin,
         bool winV, bool recording)
     {
@@ -22,13 +41,23 @@ namespace yequ
             if (!pressed) consumedV_ = false;
             return { true, {}, false };
         }
+        if (consumedV_ && pressed && !winDown() && key != VK_LWIN && key != VK_RWIN)
+        {
+            consumedV_ = false;
+            if (down_['V'])
+            {
+                down_['V'] = false;
+                --downCount_;
+            }
+        }
         if (!changed) return {};
 
         if (key == VK_LWIN || key == VK_RWIN)
         {
             if (pressed)
             {
-                candidate_ = downCount_ == 1 && !recording;
+                const bool otherWinDown = (key == VK_LWIN ? down_[VK_RWIN] : down_[VK_LWIN]);
+                candidate_ = !recording && !otherWinDown && !NonWinModifierDown();
                 return {};
             }
 
@@ -41,7 +70,8 @@ namespace yequ
         }
 
         if (!pressed || !winWasDown) return {};
-        const bool capture = downCount_ == 2 && key == 'V' && winV && !recording;
+        const bool onlyOneWinDown = down_[VK_LWIN] != down_[VK_RWIN];
+        const bool capture = key == 'V' && winV && !recording && onlyOneWinDown && !NonWinModifierDown();
         candidate_ = false;
         if (!capture) return {};
         maskRelease_ = consumedV_ = true;
